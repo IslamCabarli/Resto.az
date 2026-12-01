@@ -20,5 +20,9 @@
   "errorStorage": "Could not save data on this device. Please try again.",
   "errorSession": "Your session expired. Please sign in again.",
   "errorRateLimit": "Too many attempts. Please try again later.",
-  "errorValidation": "Check the information you entered."
+  "errorValidation": "Check the information you entered.",
+  "languageAz": "Azərbaycan dili",
+  "languageEn": "English",
+  "languageRu": "Русский",
+  "phoneHint": "50 123 45 67"
 }

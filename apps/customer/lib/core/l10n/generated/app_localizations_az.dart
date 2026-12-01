@@ -74,4 +74,16 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get errorValidation => 'Daxil etdiyiniz məlumatı yoxlayın.';
+
+  @override
+  String get languageAz => 'Azərbaycan dili';
+
+  @override
+  String get languageEn => 'English';
+
+  @override
+  String get languageRu => 'Русский';
+
+  @override
+  String get phoneHint => '50 123 45 67';
 }

@@ -20,5 +20,9 @@
   "errorStorage": "Не удалось сохранить данные на устройстве. Попробуйте ещё раз.",
   "errorSession": "Сессия истекла. Войдите снова.",
   "errorRateLimit": "Слишком много попыток. Попробуйте позже.",
-  "errorValidation": "Проверьте введённые данные."
+  "errorValidation": "Проверьте введённые данные.",
+  "languageAz": "Azərbaycan dili",
+  "languageEn": "English",
+  "languageRu": "Русский",
+  "phoneHint": "50 123 45 67"
 }

@@ -16,13 +16,14 @@ class _LanguagePickerState extends ConsumerState<LanguagePicker> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return DropdownButtonFormField<String>(
+      isExpanded: true,
       key: ValueKey(ref.watch(localeProvider).languageCode),
       initialValue: ref.watch(localeProvider).languageCode,
       decoration: InputDecoration(labelText: l10n.language),
-      items: const [
-        DropdownMenuItem(value: 'az', child: Text('Azərbaycan dili')),
-        DropdownMenuItem(value: 'en', child: Text('English')),
-        DropdownMenuItem(value: 'ru', child: Text('Русский')),
+      items: [
+        DropdownMenuItem(value: 'az', child: Text(l10n.languageAz)),
+        DropdownMenuItem(value: 'en', child: Text(l10n.languageEn)),
+        DropdownMenuItem(value: 'ru', child: Text(l10n.languageRu)),
       ],
       onChanged: _saving
           ? null

@@ -225,6 +225,30 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Daxil etdiyiniz məlumatı yoxlayın.'**
   String get errorValidation;
+
+  /// No description provided for @languageAz.
+  ///
+  /// In az, this message translates to:
+  /// **'Azərbaycan dili'**
+  String get languageAz;
+
+  /// No description provided for @languageEn.
+  ///
+  /// In az, this message translates to:
+  /// **'English'**
+  String get languageEn;
+
+  /// No description provided for @languageRu.
+  ///
+  /// In az, this message translates to:
+  /// **'Русский'**
+  String get languageRu;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In az, this message translates to:
+  /// **'50 123 45 67'**
+  String get phoneHint;
 }
 
 class _AppLocalizationsDelegate
