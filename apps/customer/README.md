@@ -70,7 +70,8 @@ to the release-prep task. Missing Visual Studio is irrelevant for this mobile ap
 
 ## OTP auth (separate PR; depends on foundation)
 
-Phone entry uses +994 and nine national digits. OTP entry accepts six digits.
+Phone entry uses +994 and nine national digits; a pasted full +994 number is
+normalized without silently truncating a foreign or overlong number. OTP entry accepts six digits.
 Resend is locked for 60 elapsed seconds, including time spent in the background.
 Busy guards block duplicate request and verify calls. No sample OTP is hardcoded
 in production logic. Prism returns contract examples and does NOT validate real

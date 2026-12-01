@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +6,7 @@ import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/l10n/error_message.dart';
 import '../domain/phone.dart';
 import 'otp_controller.dart';
+import 'az_phone_formatter.dart';
 
 class PhoneScreen extends ConsumerStatefulWidget {
   const PhoneScreen({super.key});
@@ -74,10 +74,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
                 keyboardType: TextInputType.phone,
                 textInputAction: TextInputAction.done,
                 autofillHints: const [AutofillHints.telephoneNumberNational],
-                inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly,
-                  LengthLimitingTextInputFormatter(9),
-                ],
+                inputFormatters: const [AzPhoneFormatter()],
                 decoration: InputDecoration(
                   labelText: l.phoneLabel,
                   prefixText: '+994 ',

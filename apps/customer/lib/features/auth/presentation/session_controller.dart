@@ -24,6 +24,7 @@ class SessionController extends AsyncNotifier<AuthUser?> {
     } catch (_) {
       throw const AppError('storage');
     }
+    if (!ref.mounted) throw const AppError('cancelled');
     if (token == null || token.isEmpty) return null;
     try {
       return await ref.read(authRepositoryProvider).me();
