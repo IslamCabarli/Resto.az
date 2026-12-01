@@ -1,0 +1,23 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'core/l10n/generated/app_localizations.dart';
+import 'core/l10n/locale_controller.dart';
+import 'core/router/app_router.dart';
+import 'core/theme/app_theme.dart';
+
+class RestoApp extends ConsumerWidget {
+  const RestoApp({super.key});
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
+    onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+    theme: AppTheme.light,
+    locale: ref.watch(localeProvider),
+    localizationsDelegates: const [
+      AppLocalizations.delegate,
+      ...GlobalMaterialLocalizations.delegates,
+    ],
+    supportedLocales: AppLocalizations.supportedLocales,
+    routerConfig: ref.watch(routerProvider),
+  );
+}

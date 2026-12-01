@@ -2,7 +2,7 @@
 // Start Prism first; see ../README.md. These requests only target a local mock.
 import assert from 'node:assert/strict';
 
-const base = process.env.MOCK_BASE_URL ?? 'http://127.0.0.1:4010';
+const base = process.env.MOCK_BASE_URL ?? 'http://127.0.0.1:4010/api/v1';
 assert.equal(new URL(base).hostname, '127.0.0.1', 'Only a local mock is allowed');
 
 const cases = [
