@@ -5,19 +5,24 @@ import 'core/l10n/generated/app_localizations.dart';
 import 'core/l10n/locale_controller.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/auth/presentation/session_controller.dart';
 
 class RestoApp extends ConsumerWidget {
   const RestoApp({super.key});
   @override
-  Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
-    onGenerateTitle: (context) => AppLocalizations.of(context).appName,
-    theme: AppTheme.light,
-    locale: ref.watch(localeProvider),
-    localizationsDelegates: const [
-      AppLocalizations.delegate,
-      ...GlobalMaterialLocalizations.delegates,
-    ],
-    supportedLocales: AppLocalizations.supportedLocales,
-    routerConfig: ref.watch(routerProvider),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Restore /me only when a token exists; public browsing is never blocked.
+    ref.watch(sessionProvider);
+    return MaterialApp.router(
+      onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+      theme: AppTheme.light,
+      locale: ref.watch(localeProvider),
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
+      routerConfig: ref.watch(routerProvider),
+    );
+  }
 }

@@ -225,6 +225,138 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Daxil etdiyiniz məlumatı yoxlayın.'**
   String get errorValidation;
+
+  /// No description provided for @phoneTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon nömrəniz'**
+  String get phoneTitle;
+
+  /// No description provided for @phoneBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Giriş üçün sizə SMS təsdiq kodu göndərəcəyik.'**
+  String get phoneBody;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon nömrəsi'**
+  String get phoneLabel;
+
+  /// No description provided for @phoneInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'9 rəqəmli Azərbaycan nömrəsi daxil edin.'**
+  String get phoneInvalid;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In az, this message translates to:
+  /// **'Kod göndər'**
+  String get sendCode;
+
+  /// No description provided for @continueGuest.
+  ///
+  /// In az, this message translates to:
+  /// **'Qonaq kimi davam et'**
+  String get continueGuest;
+
+  /// No description provided for @pleaseWait.
+  ///
+  /// In az, this message translates to:
+  /// **'Gözləyin…'**
+  String get pleaseWait;
+
+  /// No description provided for @otpTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'SMS kodunu daxil edin'**
+  String get otpTitle;
+
+  /// No description provided for @codeSentTo.
+  ///
+  /// In az, this message translates to:
+  /// **'Kod {phone} nömrəsinə göndərildi.'**
+  String codeSentTo(String phone);
+
+  /// No description provided for @codeLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'6 rəqəmli kod'**
+  String get codeLabel;
+
+  /// No description provided for @codeInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'6 rəqəmli kod daxil edin.'**
+  String get codeInvalid;
+
+  /// No description provided for @resendIn.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən göndər: {seconds} san.'**
+  String resendIn(int seconds);
+
+  /// No description provided for @resendCode.
+  ///
+  /// In az, this message translates to:
+  /// **'Kodu yenidən göndər'**
+  String get resendCode;
+
+  /// No description provided for @changePhone.
+  ///
+  /// In az, this message translates to:
+  /// **'Nömrəni dəyiş'**
+  String get changePhone;
+
+  /// No description provided for @retry.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən cəhd et'**
+  String get retry;
+
+  /// No description provided for @logout.
+  ///
+  /// In az, this message translates to:
+  /// **'Çıxış'**
+  String get logout;
+
+  /// No description provided for @guestName.
+  ///
+  /// In az, this message translates to:
+  /// **'Qonaq'**
+  String get guestName;
+
+  /// No description provided for @backHome.
+  ///
+  /// In az, this message translates to:
+  /// **'Ana səhifə'**
+  String get backHome;
+
+  /// No description provided for @languageAz.
+  ///
+  /// In az, this message translates to:
+  /// **'Azərbaycan dili'**
+  String get languageAz;
+
+  /// No description provided for @languageEn.
+  ///
+  /// In az, this message translates to:
+  /// **'English'**
+  String get languageEn;
+
+  /// No description provided for @languageRu.
+  ///
+  /// In az, this message translates to:
+  /// **'Русский'**
+  String get languageRu;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In az, this message translates to:
+  /// **'50 123 45 67'**
+  String get phoneHint;
 }
 
 class _AppLocalizationsDelegate

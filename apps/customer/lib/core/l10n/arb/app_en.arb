@@ -20,5 +20,41 @@
   "errorStorage": "Could not save data on this device. Please try again.",
   "errorSession": "Your session expired. Please sign in again.",
   "errorRateLimit": "Too many attempts. Please try again later.",
-  "errorValidation": "Check the information you entered."
+  "errorValidation": "Check the information you entered.",
+  "phoneTitle": "Your phone number",
+  "phoneBody": "We will send you a verification code by SMS.",
+  "phoneLabel": "Phone number",
+  "phoneInvalid": "Enter a 9-digit Azerbaijan phone number.",
+  "sendCode": "Send code",
+  "continueGuest": "Continue as guest",
+  "pleaseWait": "Please wait…",
+  "otpTitle": "Enter the SMS code",
+  "codeSentTo": "Code sent to {phone}.",
+  "codeLabel": "6-digit code",
+  "codeInvalid": "Enter a 6-digit code.",
+  "resendIn": "Resend in {seconds}s",
+  "resendCode": "Resend code",
+  "changePhone": "Change number",
+  "retry": "Try again",
+  "logout": "Sign out",
+  "guestName": "Guest",
+  "backHome": "Home",
+  "@codeSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "languageAz": "Azərbaycan dili",
+  "languageEn": "English",
+  "languageRu": "Русский",
+  "phoneHint": "50 123 45 67"
 }

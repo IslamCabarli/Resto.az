@@ -1,9 +1,16 @@
 import 'package:dio/dio.dart';
 
 class AppError implements Exception {
-  const AppError(this.code, {this.status, this.fields = const {}});
+  const AppError(
+    this.code, {
+    this.status,
+    this.serverMessage,
+    this.fields = const {},
+  });
   final String code;
   final int? status;
+  // Preserved for structured diagnostics, not displayed verbatim or logged.
+  final String? serverMessage;
   // Server validation metadata; never display raw exception/body text in the UI.
   final Map<String, List<String>> fields;
 
@@ -31,6 +38,13 @@ class AppError implements Exception {
             ? body['code'] as String
             : 'unexpected',
     };
-    return AppError(code, status: status, fields: fields);
+    return AppError(
+      code,
+      status: status,
+      fields: fields,
+      serverMessage: body is Map && body['message'] is String
+          ? body['message'] as String
+          : null,
+    );
   }
 }

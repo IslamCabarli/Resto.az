@@ -68,6 +68,55 @@ iOS runtime requires macOS/Xcode and has not been tested on Windows. The generat
 release signing is debug-only: do not publish it. Real production signing belongs
 to the release-prep task. Missing Visual Studio is irrelevant for this mobile app.
 
+## OTP auth (separate PR; depends on foundation)
+
+Phone entry uses +994 and nine national digits. OTP entry accepts six digits.
+Resend is locked for 60 elapsed seconds, including time spent in the background.
+Busy guards block duplicate request and verify calls. No sample OTP is hardcoded
+in production logic. Prism returns contract examples and does NOT validate real
+SMS codes; negative-code behavior is covered with test fakes until backend auth
+is available.
+
+Session token is written to flutter_secure_storage before displaying a signed-in
+user. At launch a saved token is checked with GET /me. A 401 clears that token;
+a network/server failure preserves it and shows retry/local logout options.
+Login/logout storage writes are serialized. Android backup is disabled to avoid
+restoring encrypted preferences without their keys. No token is logged.
+Logout clears this device token only: v0 has no server revocation endpoint.
+Locale stays a device preference; editing the server profile belongs to week 4.
+
+Run the real-HTTP/mock device tests in this order (mock server must be running):
+
+```sh
+flutter drive --driver=test_driver/integration_test.dart --target=integration_test/auth_device_test.dart -d emulator-5554
+flutter test integration_test/session_restart_test.dart -d emulator-5554
+```
+
+The first command signs in against Prism and saves screenshots under verification/.
+The second independently seeds a mock login, creates a fresh app root, restores
+/me, then logs out. Some Flutter test install/cleanup paths remove app data, so
+a separate force-stop/start test below checks a real process restart without
+reinstalling the APK:
+
+```sh
+flutter build apk --debug --target=integration_test/persistence_device_test.dart
+adb install -r build/app/outputs/flutter-apk/app-debug.apk
+adb logcat -c
+adb shell am start -n az.resto.customer/.MainActivity
+# Wait for RESTO_PROCESS_LOGIN_SAVED_PASS in: adb logcat -d -s flutter
+adb shell am force-stop az.resto.customer
+adb logcat -c
+adb shell am start -n az.resto.customer/.MainActivity
+# Wait for RESTO_PROCESS_RESTORE_AND_LOGOUT_PASS in: adb logcat -d -s flutter
+```
+
+Both phases passed on Android 16 with the SAME installed APK and different app
+process IDs. Build/run the normal lib/main.dart app afterwards; do not distribute
+a test-entrypoint APK.
+Do not run these destructive session-reset tests against a production account.
+Real backend integration is pending Islam's auth endpoints (absent on current
+develop); iOS secure storage and runtime still require a Mac for verification.
+
 ## Git
 
 One feature per app/<topic> branch from develop; PRs into develop only. Do not edit
