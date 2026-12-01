@@ -44,4 +44,27 @@ void main() {
     expect(find.text('Discover the taste of Baku'), findsOneWidget);
     expect(storage.values[StorageKeys.locale], 'en');
   });
+  for (final locale in ['az', 'en', 'ru']) {
+    testWidgets('Foundation fits 320 px in $locale', (tester) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            storageProvider.overrideWithValue(MemoryStorage()),
+            initialLocaleProvider.overrideWithValue(locale),
+          ],
+          child: const RestoApp(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byType(DropdownButtonFormField<String>),
+        120,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
 }
