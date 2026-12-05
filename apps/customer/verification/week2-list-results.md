@@ -20,13 +20,16 @@ main or develop was performed. Backend, infra and OpenAPI were not edited.
   page termination, preserved cards with page-error retry, pull-to-refresh, empty
   and initial error states. Filter/locale changes cancel stale requests and reset
   page 1; a late old page cannot overwrite the new result set.
+- Main Android manifest declares Internet permission for release as well as debug.
+- Money/rating display follows the active locale; `formatMoney(3500)` without a
+  locale remains `35.00 ₼`. Only integer arithmetic is used for monetary units.
 - AZ/EN/RU Flutter strings and iOS permission rationale resources. iOS OS prompts
   follow the device's app language, not the Flutter in-app language override.
 
 ## Actually run (Windows / Flutter 3.50.1, Dart 3.14.0)
 
 - `flutter analyze`: no issues.
-- `flutter test`: **49 tests pass**, including the existing OTP/foundation tests.
+- `flutter test`: **50 tests pass**, including the existing OTP/foundation tests.
   New cases cover exact contract queries/public headers, integer money, malformed
   payloads, 400ms debounce, filter validation, paging/deduplication/retry/races,
   locale refetch, optional location denial, 320px width and 1.4 text scale in all

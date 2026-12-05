@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
@@ -18,6 +19,7 @@ class RestaurantCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final r = restaurant;
+    final locale = Localizations.localeOf(context).languageCode;
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -45,7 +47,11 @@ class RestaurantCard extends StatelessWidget {
                     runSpacing: 8,
                     children: [
                       if (r.rating != null)
-                        Text(l.restaurantRating(r.rating!.toStringAsFixed(1))),
+                        Text(
+                          l.restaurantRating(
+                            NumberFormat('0.0', locale).format(r.rating!),
+                          ),
+                        ),
                       if (r.reviewsCount != null)
                         Text(l.reviewCount(r.reviewsCount!)),
                       if (showDistance && r.distanceM != null)
@@ -56,7 +62,9 @@ class RestaurantCard extends StatelessWidget {
                   Text(
                     r.averageMinor == null
                         ? l.priceUnavailable
-                        : l.perPerson(formatMoney(r.averageMinor!)),
+                        : l.perPerson(
+                            formatMoney(r.averageMinor!, locale: locale),
+                          ),
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.primary,
                       fontWeight: FontWeight.w600,
