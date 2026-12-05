@@ -41,3 +41,8 @@
 - Nə edildi: Yalnız göstərilən GitHub branch-ləri silindi: `Murad` (`1b85f56`), `app/setup` (`af5c83d`), `app/setup-verification` (`a3372ee`); başqa şəxsin branch-i dəyişdirilmədi.
 - Necə yoxlandı: Silmədən əvvəl ref SHA-ları yoxlandı, Murad main-də və setup develop-da mövcuddur; API DELETE uğurlu oldu, `git ls-remote` həmin üç remote ref üçün boş qayıtdı; lokal ehtiyat branch-lər saxlanılıb.
 - İslama sual: Qoruma hələ aktiv deyil: cari hesab push=true, admin=false; protection PUT 404 qaytardı — QUESTIONS.md, Q1. Backend növbəsinə başlanmayıb.
+
+## 2026-12-05 — PR #12, app/handoff-log → develop
+- Nə edildi: Hər PR üçün üçsətirlik təhvil qeydi və açıq suallar ayrıca sənəd PR-ı ilə təqdim edildi: https://github.com/IslamCabarli/Resto.az/pull/12.
+- Necə yoxlandı: Birləşmiş develop üzərində analyze təmiz, 72 test; bu PR yalnız iki docs/handoff faylına toxunur; main SHA və backend/infra/OpenAPI dəyişməzliyi yoxlanıb.
+- İslama sual: Əvvəl Q1-dəki admin qorumasını, sonra Q2–Q8-dəki kontrakt/dizayn/cihaz suallarını həll et; backend növbəsi hələ başlanmayıb.
