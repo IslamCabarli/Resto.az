@@ -26,7 +26,7 @@ main or develop was performed. Backend, infra and OpenAPI were not edited.
 ## Actually run (Windows / Flutter 3.50.1, Dart 3.14.0)
 
 - `flutter analyze`: no issues.
-- `flutter test`: **45 tests pass**, including the existing OTP/foundation tests.
+- `flutter test`: **49 tests pass**, including the existing OTP/foundation tests.
   New cases cover exact contract queries/public headers, integer money, malformed
   payloads, 400ms debounce, filter validation, paging/deduplication/retry/races,
   locale refetch, optional location denial, 320px width and 1.4 text scale in all
@@ -48,9 +48,14 @@ main or develop was performed. Backend, infra and OpenAPI were not edited.
   forever. Successful multi-page filtering is exercised by deterministic test
   fakes, NOT proved against a real server. Live integration awaits backend work.
 - The example CDN photo is not guaranteed to resolve; a neutral fallback is used.
-- Native location success/OS permission dialogs have not yet been exercised in this
-  verification run. Permission-denied behavior is covered by widget tests; the
-  plugin and manifest compile on Android. No background location permission exists.
+- Native foreground location was additionally verified on the same Android 16
+  emulator using pregranted location permissions and an injected Baku GPS fix.
+  `RESTO_NATIVE_PHASE_4_LOCATION_PASS` was observed. The reusable probe is supplied
+  by the separate detail PR. An initial network-provider timeout led to using
+  Android’s native location manager; no Google location-accuracy/crowdsourcing
+  opt-in is required. Four additional plugin-fake tests cover settings, permission
+  rejection/permanent denial, disabled services and timeout. The OS permission
+  dialog choice and iOS location are not yet verified; no background permission exists.
 - iOS build/runtime needs Mac/Xcode and was not tested. With this Flutter-generated
   Swift Package Manager project, use `BYPASS_PERMISSION_LOCATION_ALWAYS=1 flutter
   build ios` (per geolocator documentation) for foreground-only plugin compilation.
