@@ -609,6 +609,102 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'Bütün nəticələr göstərildi'**
   String get endOfResults;
+
+  /// No description provided for @loadingRestaurant.
+  ///
+  /// In az, this message translates to:
+  /// **'Restoran yüklənir'**
+  String get loadingRestaurant;
+
+  /// No description provided for @restaurantNotFound.
+  ///
+  /// In az, this message translates to:
+  /// **'Restoran tapılmadı.'**
+  String get restaurantNotFound;
+
+  /// No description provided for @address.
+  ///
+  /// In az, this message translates to:
+  /// **'Ünvan'**
+  String get address;
+
+  /// No description provided for @addressUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Ünvan göstərilməyib.'**
+  String get addressUnavailable;
+
+  /// No description provided for @phoneUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Telefon göstərilməyib.'**
+  String get phoneUnavailable;
+
+  /// No description provided for @callRestaurant.
+  ///
+  /// In az, this message translates to:
+  /// **'Zəng et'**
+  String get callRestaurant;
+
+  /// No description provided for @directions.
+  ///
+  /// In az, this message translates to:
+  /// **'Yol tap'**
+  String get directions;
+
+  /// No description provided for @googleMaps.
+  ///
+  /// In az, this message translates to:
+  /// **'Google Maps'**
+  String get googleMaps;
+
+  /// No description provided for @waze.
+  ///
+  /// In az, this message translates to:
+  /// **'Waze'**
+  String get waze;
+
+  /// No description provided for @coordinatesUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Xəritə üçün koordinatlar yoxdur.'**
+  String get coordinatesUnavailable;
+
+  /// No description provided for @viewMenu.
+  ///
+  /// In az, this message translates to:
+  /// **'Menyuya bax'**
+  String get viewMenu;
+
+  /// No description provided for @recentReviews.
+  ///
+  /// In az, this message translates to:
+  /// **'Son rəylər'**
+  String get recentReviews;
+
+  /// No description provided for @loadingReviews.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəylər yüklənir'**
+  String get loadingReviews;
+
+  /// No description provided for @retryReviews.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəyləri yenilə'**
+  String get retryReviews;
+
+  /// No description provided for @noReviews.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ rəy yoxdur.'**
+  String get noReviews;
+
+  /// No description provided for @linkUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Keçid açılmadı. Uyğun tətbiq və ya brauzer quraşdırıldığını yoxlayın.'**
+  String get linkUnavailable;
 }
 
 class _AppLocalizationsDelegate

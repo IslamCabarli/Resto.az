@@ -286,4 +286,53 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get endOfResults => 'Все результаты показаны';
+
+  @override
+  String get loadingRestaurant => 'Загрузка ресторана';
+
+  @override
+  String get restaurantNotFound => 'Ресторан не найден.';
+
+  @override
+  String get address => 'Адрес';
+
+  @override
+  String get addressUnavailable => 'Адрес не указан.';
+
+  @override
+  String get phoneUnavailable => 'Телефон не указан.';
+
+  @override
+  String get callRestaurant => 'Позвонить';
+
+  @override
+  String get directions => 'Как добраться';
+
+  @override
+  String get googleMaps => 'Google Maps';
+
+  @override
+  String get waze => 'Waze';
+
+  @override
+  String get coordinatesUnavailable => 'Координаты для маршрута не указаны.';
+
+  @override
+  String get viewMenu => 'Посмотреть меню';
+
+  @override
+  String get recentReviews => 'Последние отзывы';
+
+  @override
+  String get loadingReviews => 'Загрузка отзывов';
+
+  @override
+  String get retryReviews => 'Повторить загрузку отзывов';
+
+  @override
+  String get noReviews => 'Пока нет отзывов.';
+
+  @override
+  String get linkUnavailable =>
+      'Не удалось открыть ссылку. Проверьте, установлено ли подходящее приложение или браузер.';
 }

@@ -133,5 +133,21 @@
         "type": "int"
       }
     }
-  }
+  },
+  "loadingRestaurant": "Загрузка ресторана",
+  "restaurantNotFound": "Ресторан не найден.",
+  "address": "Адрес",
+  "addressUnavailable": "Адрес не указан.",
+  "phoneUnavailable": "Телефон не указан.",
+  "callRestaurant": "Позвонить",
+  "directions": "Как добраться",
+  "googleMaps": "Google Maps",
+  "waze": "Waze",
+  "coordinatesUnavailable": "Координаты для маршрута не указаны.",
+  "viewMenu": "Посмотреть меню",
+  "recentReviews": "Последние отзывы",
+  "loadingReviews": "Загрузка отзывов",
+  "retryReviews": "Повторить загрузку отзывов",
+  "noReviews": "Пока нет отзывов.",
+  "linkUnavailable": "Не удалось открыть ссылку. Проверьте, установлено ли подходящее приложение или браузер."
 }

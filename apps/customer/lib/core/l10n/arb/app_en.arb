@@ -133,5 +133,21 @@
         "type": "int"
       }
     }
-  }
+  },
+  "loadingRestaurant": "Loading restaurant",
+  "restaurantNotFound": "Restaurant not found.",
+  "address": "Address",
+  "addressUnavailable": "No address provided.",
+  "phoneUnavailable": "No phone number provided.",
+  "callRestaurant": "Call restaurant",
+  "directions": "Get directions",
+  "googleMaps": "Google Maps",
+  "waze": "Waze",
+  "coordinatesUnavailable": "Coordinates unavailable for directions.",
+  "viewMenu": "View menu",
+  "recentReviews": "Recent reviews",
+  "loadingReviews": "Loading reviews",
+  "retryReviews": "Retry reviews",
+  "noReviews": "No reviews yet.",
+  "linkUnavailable": "Unable to open the link. Check that a compatible app or browser is installed."
 }

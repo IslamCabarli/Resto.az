@@ -133,5 +133,21 @@
         "type": "int"
       }
     }
-  }
+  },
+  "loadingRestaurant": "Restoran yüklənir",
+  "restaurantNotFound": "Restoran tapılmadı.",
+  "address": "Ünvan",
+  "addressUnavailable": "Ünvan göstərilməyib.",
+  "phoneUnavailable": "Telefon göstərilməyib.",
+  "callRestaurant": "Zəng et",
+  "directions": "Yol tap",
+  "googleMaps": "Google Maps",
+  "waze": "Waze",
+  "coordinatesUnavailable": "Xəritə üçün koordinatlar yoxdur.",
+  "viewMenu": "Menyuya bax",
+  "recentReviews": "Son rəylər",
+  "loadingReviews": "Rəylər yüklənir",
+  "retryReviews": "Rəyləri yenilə",
+  "noReviews": "Hələ rəy yoxdur.",
+  "linkUnavailable": "Keçid açılmadı. Uyğun tətbiq və ya brauzer quraşdırıldığını yoxlayın."
 }

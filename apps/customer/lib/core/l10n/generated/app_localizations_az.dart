@@ -286,4 +286,53 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get endOfResults => 'Bütün nəticələr göstərildi';
+
+  @override
+  String get loadingRestaurant => 'Restoran yüklənir';
+
+  @override
+  String get restaurantNotFound => 'Restoran tapılmadı.';
+
+  @override
+  String get address => 'Ünvan';
+
+  @override
+  String get addressUnavailable => 'Ünvan göstərilməyib.';
+
+  @override
+  String get phoneUnavailable => 'Telefon göstərilməyib.';
+
+  @override
+  String get callRestaurant => 'Zəng et';
+
+  @override
+  String get directions => 'Yol tap';
+
+  @override
+  String get googleMaps => 'Google Maps';
+
+  @override
+  String get waze => 'Waze';
+
+  @override
+  String get coordinatesUnavailable => 'Xəritə üçün koordinatlar yoxdur.';
+
+  @override
+  String get viewMenu => 'Menyuya bax';
+
+  @override
+  String get recentReviews => 'Son rəylər';
+
+  @override
+  String get loadingReviews => 'Rəylər yüklənir';
+
+  @override
+  String get retryReviews => 'Rəyləri yenilə';
+
+  @override
+  String get noReviews => 'Hələ rəy yoxdur.';
+
+  @override
+  String get linkUnavailable =>
+      'Keçid açılmadı. Uyğun tətbiq və ya brauzer quraşdırıldığını yoxlayın.';
 }
