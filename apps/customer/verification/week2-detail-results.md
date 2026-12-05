@@ -28,11 +28,14 @@ develop/main. Backend, infra and OpenAPI remain unchanged.
 ## Actually verified
 
 - `flutter analyze`: no issues.
-- `flutter test`: **64 tests pass** including all previous auth/foundation/list
+- `flutter test`: **72 tests pass** including all previous auth/foundation/list
   tests. Detail tests check exact public requests/envelopes, invalid IDs/ratings,
   first-page review order/limit, app/browser fallback including exceptions, safe
   dialer input, missing contact data, independent reviews retry, duplicate taps,
-  menu navigation and 320px/1.4x text in AZ/EN/RU.
+  menu navigation and 320px/1.4x text in AZ/EN/RU. The merged list review fixes
+  add eight regressions for concurrent location/filter changes, sort edits before
+  and after GPS completion, late GPS after reset, overlapping advancing pages and
+  all four sort labels at 320px/200% text (including clipping bounds).
 - Android 16 API 36 / Resto_API_36: the list and detail real-HTTP Prism integration
   tests both pass. Detail test follows list → detail → reviews → Week 3 menu
   placeholder → back to the same search. The PNGs `restaurant-detail-az.png` and
