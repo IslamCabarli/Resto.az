@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -37,12 +38,18 @@ class DeviceLocationService implements LocationService {
         throw const LocationFailure(LocationIssue.denied);
       }
       final position = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          // A single foreground GPS fix also works without a network provider.
-          // Approximate-only OS grants remain respected by the native plugin.
-          accuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 15),
-        ),
+        // Use Android's native manager: no Play Services accuracy/crowdsourcing
+        // opt-in is needed for a foreground restaurant proximity lookup.
+        locationSettings: defaultTargetPlatform == TargetPlatform.android
+            ? AndroidSettings(
+                forceLocationManager: true,
+                accuracy: LocationAccuracy.high,
+                timeLimit: const Duration(seconds: 15),
+              )
+            : const LocationSettings(
+                accuracy: LocationAccuracy.high,
+                timeLimit: Duration(seconds: 15),
+              ),
       );
       return Coordinates(position.latitude, position.longitude);
     } on LocationFailure {
