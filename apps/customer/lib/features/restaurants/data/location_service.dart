@@ -38,7 +38,9 @@ class DeviceLocationService implements LocationService {
       }
       final position = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.low,
+          // A single foreground GPS fix also works without a network provider.
+          // Approximate-only OS grants remain respected by the native plugin.
+          accuracy: LocationAccuracy.high,
           timeLimit: Duration(seconds: 15),
         ),
       );
