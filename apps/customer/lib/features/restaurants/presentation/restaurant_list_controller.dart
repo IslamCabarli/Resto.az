@@ -85,7 +85,9 @@ class RestaurantListController extends AsyncNotifier<RestaurantListData> {
             List.unmodifiable([...current.page.items, ...additions]),
             page.meta,
           ),
-          exhausted: additions.isEmpty,
+          // A valid advancing page may overlap entirely while rankings change.
+          // Empty server pages terminate; duplicate IDs alone do not hide page 3.
+          exhausted: page.items.isEmpty,
         ),
       );
     } catch (error) {

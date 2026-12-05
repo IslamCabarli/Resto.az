@@ -78,7 +78,9 @@ class RestaurantFilters {
     maxMinor: maxMinor,
     cuisine: cuisine,
     discountOnly: discountOnly,
-    sort: value == null && sort == RestaurantSort.distance
+    sort: value != null
+        ? RestaurantSort.distance
+        : sort == RestaurantSort.distance
         ? RestaurantSort.rating
         : sort,
     location: value,

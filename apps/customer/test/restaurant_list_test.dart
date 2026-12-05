@@ -20,6 +20,9 @@ void main() {
     'AZN input is converted to exact integer qepik, invalid input rejected',
     () {
       expect(parseBudgetMinor('20,50'), 2050);
+      expect(parseBudgetMinor('0'), 0);
+      expect(parseBudgetMinor('12,5'), 1250);
+      expect(parseBudgetMinor('9999999.99'), 999999999);
       expect(parseBudgetMinor('0.01'), 1);
       expect(parseBudgetMinor('35'), 3500);
       expect(parseBudgetMinor('  '), isNull);

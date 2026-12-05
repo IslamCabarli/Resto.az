@@ -27,9 +27,11 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
   );
   Timer? _debounce;
   bool _locating = false;
+  int _locationRequest = 0;
   LocationIssue? _locationIssue;
   @override
   void dispose() {
+    _locationRequest++;
     _debounce?.cancel();
     _query.dispose();
     super.dispose();
@@ -55,7 +57,7 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
   }
 
   Future<void> _filters() async {
-    final result = await showModalBottomSheet<RestaurantFilters>(
+    final result = await showModalBottomSheet<RestaurantFilterSelection>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
@@ -63,11 +65,17 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
           RestaurantFiltersSheet(filters: ref.read(restaurantFiltersProvider)),
     );
     if (result != null && mounted) {
-      // Search typed during the 400ms debounce must not be lost on filter apply.
+      // Neither a pending search nor a completed location lookup belongs to
+      // the sheet snapshot. Merge only the fields the sheet actually edits.
       _debounce?.cancel();
       ref
           .read(restaurantFiltersProvider.notifier)
-          .set(result.withQuery(_query.text));
+          .set(
+            result.applyTo(
+              ref.read(restaurantFiltersProvider),
+              query: _query.text,
+            ),
+          );
     }
   }
 
@@ -81,23 +89,41 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
       setState(() => _locationIssue = null);
       return;
     }
+    final request = ++_locationRequest;
     setState(() {
       _locating = true;
       _locationIssue = null;
     });
     try {
       final coordinates = await ref.read(locationServiceProvider).locate();
-      if (!mounted) return;
+      if (!mounted || request != _locationRequest) return;
       ref
           .read(restaurantFiltersProvider.notifier)
           .set(ref.read(restaurantFiltersProvider).withLocation(coordinates));
     } on LocationFailure catch (failure) {
-      if (mounted) setState(() => _locationIssue = failure.issue);
+      if (mounted && request == _locationRequest) {
+        setState(() => _locationIssue = failure.issue);
+      }
     } catch (_) {
-      if (mounted) setState(() => _locationIssue = LocationIssue.unavailable);
+      if (mounted && request == _locationRequest) {
+        setState(() => _locationIssue = LocationIssue.unavailable);
+      }
     } finally {
-      if (mounted) setState(() => _locating = false);
+      if (mounted && request == _locationRequest) {
+        setState(() => _locating = false);
+      }
     }
+  }
+
+  void _resetSearch() {
+    _query.clear();
+    _debounce?.cancel();
+    setState(() {
+      _locationRequest++; // Ignore a GPS result arriving after explicit reset.
+      _locating = false;
+      _locationIssue = null;
+    });
+    ref.read(restaurantFiltersProvider.notifier).set(const RestaurantFilters());
   }
 
   @override
@@ -274,13 +300,7 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
                           l.noRestaurants,
                           Icons.search_off,
                           l.resetSearch,
-                          () {
-                            _query.clear();
-                            _debounce?.cancel();
-                            ref
-                                .read(restaurantFiltersProvider.notifier)
-                                .set(const RestaurantFilters());
-                          },
+                          _resetSearch,
                         ),
                       ]
                     : [
