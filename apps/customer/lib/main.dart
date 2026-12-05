@@ -1,19 +1,22 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() {
-  runApp(const RestoApp());
-}
+import 'app.dart';
+import 'core/l10n/locale_controller.dart';
+import 'core/storage/app_storage.dart';
 
-class RestoApp extends StatelessWidget {
-  const RestoApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      title: 'Resto.az',
-      home: Scaffold(
-        body: SafeArea(child: Center(child: Text('Resto.az'))),
-      ),
-    );
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  String locale = 'az';
+  try {
+    locale = await const SecureAppStorage().read(StorageKeys.locale) ?? 'az';
+  } catch (_) {
+    // A locale read failure must not prevent public browsing.
   }
+  runApp(
+    ProviderScope(
+      overrides: [initialLocaleProvider.overrideWithValue(locale)],
+      child: const RestoApp(),
+    ),
+  );
 }
