@@ -16,6 +16,35 @@ String sortLabel(AppLocalizations l, RestaurantSort sort) => switch (sort) {
   RestaurantSort.distance => l.sortDistance,
 };
 
+/// Only editable sheet values: location/query are merged from current state.
+class RestaurantFilterSelection {
+  const RestaurantFilterSelection({
+    this.minMinor,
+    this.maxMinor,
+    this.cuisine,
+    this.discountOnly = false,
+    this.sort,
+  });
+  final int? minMinor, maxMinor;
+  final String? cuisine;
+  final bool discountOnly;
+  // Null means sorting was not edited; preserve a concurrent Near me opt-in.
+  final RestaurantSort? sort;
+
+  RestaurantFilters applyTo(
+    RestaurantFilters current, {
+    required String query,
+  }) => RestaurantFilters(
+    query: query,
+    minMinor: minMinor,
+    maxMinor: maxMinor,
+    cuisine: cuisine,
+    discountOnly: discountOnly,
+    sort: sort ?? current.sort,
+    location: current.location,
+  );
+}
+
 class RestaurantFiltersSheet extends StatefulWidget {
   const RestaurantFiltersSheet({super.key, required this.filters});
   final RestaurantFilters filters;
@@ -34,6 +63,7 @@ class _RestaurantFiltersSheetState extends State<RestaurantFiltersSheet> {
   late String? _cuisine = widget.filters.cuisine;
   late bool _discount = widget.filters.discountOnly;
   late RestaurantSort _sort = widget.filters.sort;
+  bool _sortChanged = false;
   @override
   void dispose() {
     _min.dispose();
@@ -60,14 +90,12 @@ class _RestaurantFiltersSheetState extends State<RestaurantFiltersSheet> {
     }
     Navigator.pop(
       context,
-      RestaurantFilters(
-        query: widget.filters.query,
+      RestaurantFilterSelection(
         minMinor: min,
         maxMinor: max,
         cuisine: _cuisine,
         discountOnly: _discount,
-        sort: _sort,
-        location: widget.filters.location,
+        sort: _sortChanged ? _sort : null,
       ),
     );
   }
@@ -177,6 +205,8 @@ class _RestaurantFiltersSheetState extends State<RestaurantFiltersSheet> {
                 const SizedBox(height: 8),
                 DropdownButtonFormField<RestaurantSort>(
                   initialValue: _sort,
+                  itemHeight: null,
+                  isDense: false,
                   decoration: InputDecoration(labelText: l.sortBy),
                   isExpanded: true,
                   items: [
@@ -184,12 +214,18 @@ class _RestaurantFiltersSheetState extends State<RestaurantFiltersSheet> {
                       if (sort != RestaurantSort.distance ||
                           widget.filters.location != null)
                         DropdownMenuItem(
+                          key: ValueKey('sort-option-${sort.name}'),
                           value: sort,
                           child: Text(sortLabel(l, sort)),
                         ),
                   ],
                   onChanged: (v) {
-                    if (v != null) setState(() => _sort = v);
+                    if (v != null) {
+                      setState(() {
+                        _sort = v;
+                        _sortChanged = true;
+                      });
+                    }
                   },
                 ),
                 const SizedBox(height: 24),
@@ -205,9 +241,8 @@ class _RestaurantFiltersSheetState extends State<RestaurantFiltersSheet> {
                   child: TextButton(
                     onPressed: () => Navigator.pop(
                       context,
-                      RestaurantFilters(
-                        query: widget.filters.query,
-                        location: widget.filters.location,
+                      const RestaurantFilterSelection(
+                        sort: RestaurantSort.rating,
                       ),
                     ),
                     child: Text(l.resetFilters),

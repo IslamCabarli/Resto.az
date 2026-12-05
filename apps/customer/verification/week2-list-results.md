@@ -15,11 +15,16 @@ main or develop was performed. Backend, infra and OpenAPI were not edited.
   average budget and discount marker. Distance is shown only with opted-in location.
 - Optional foreground, one-shot location lookup. Never requested at startup,
   persisted or logged. Disabled/denied/permanently-denied/timeout states allow
-  browsing without location. Turning location off removes lat/lng and distance sort.
+  browsing without location. Near me selects the documented `sort=distance`.
+  Turning location off removes lat/lng and distance sort. Filter apply preserves
+  coordinates resolved while the sheet was open; untouched sorting also keeps the
+  concurrent nearby-first choice, while explicit sort edits are respected. Reset
+  search ignores a late location result rather than sending its coordinates.
 - Explicit load-more pagination, duplicate-request guard, ID deduplication, empty
   page termination, preserved cards with page-error retry, pull-to-refresh, empty
   and initial error states. Filter/locale changes cancel stale requests and reset
-  page 1; a late old page cannot overwrite the new result set.
+  page 1; a late old page cannot overwrite the new result set. Advancing pages
+  that overlap entirely are deduplicated without hiding later unique results.
 - Main Android manifest declares Internet permission for release as well as debug.
 - Money/rating display follows the active locale; `formatMoney(3500)` without a
   locale remains `35.00 ₼`. Only integer arithmetic is used for monetary units.
@@ -29,11 +34,14 @@ main or develop was performed. Backend, infra and OpenAPI were not edited.
 ## Actually run (Windows / Flutter 3.50.1, Dart 3.14.0)
 
 - `flutter analyze`: no issues.
-- `flutter test`: **51 tests pass**, including the existing OTP/foundation tests.
+- `flutter test`: **58 tests pass**, including the existing OTP/foundation tests.
   New cases cover exact contract queries/public headers, integer money, malformed
   payloads, 400ms debounce, filter validation, paging/deduplication/retry/races,
   locale refetch, optional location denial, 320px width and 1.4 text scale in all
-  three languages.
+  three languages. Seven late-review regressions additionally cover the location/
+  filter race (with and without an explicit sort edit), late GPS after reset,
+  fully overlapping advancing pages, and all four sort labels at 320px/200% text
+  in AZ/EN/RU. Menu-row and selected-label bounds are checked for clipping.
 - Existing `bun tool/mock_smoke_test.mjs`: **19 checks pass**.
 - Android 16 API 36 / Resto_API_36 emulator:
   `flutter drive --driver=test_driver/integration_test.dart --target=integration_test/restaurant_list_device_test.dart -d emulator-5554`

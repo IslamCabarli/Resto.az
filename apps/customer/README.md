@@ -128,7 +128,10 @@ needs an agreed contract rather than an invented endpoint.
 
 `geolocator` 14.1.2 was checked on pub.dev before adding it. Location is requested
 only after **Near me**, used once in foreground, held in memory only, and can be
-turned off. Normal browsing never needs permission. Android uses its native
+turned off. Near me selects distance sorting; filter apply preserves a concurrent
+location result, and search reset ignores late GPS results. Advancing overlapping
+pages are deduplicated without hiding the next page. Sort controls support 200%
+text at 320px. Normal browsing never needs permission. Android uses its native
 location manager without requiring Google’s location-accuracy sharing opt-in.
 No background access is used.
 iOS permission rationale is localized in az/en/ru; SPM builds must use
