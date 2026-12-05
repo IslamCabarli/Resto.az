@@ -285,4 +285,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get endOfResults => 'All results shown';
+
+  @override
+  String get loadingRestaurant => 'Loading restaurant';
+
+  @override
+  String get restaurantNotFound => 'Restaurant not found.';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get addressUnavailable => 'No address provided.';
+
+  @override
+  String get phoneUnavailable => 'No phone number provided.';
+
+  @override
+  String get callRestaurant => 'Call restaurant';
+
+  @override
+  String get directions => 'Get directions';
+
+  @override
+  String get googleMaps => 'Google Maps';
+
+  @override
+  String get waze => 'Waze';
+
+  @override
+  String get coordinatesUnavailable =>
+      'Coordinates unavailable for directions.';
+
+  @override
+  String get viewMenu => 'View menu';
+
+  @override
+  String get recentReviews => 'Recent reviews';
+
+  @override
+  String get loadingReviews => 'Loading reviews';
+
+  @override
+  String get retryReviews => 'Retry reviews';
+
+  @override
+  String get noReviews => 'No reviews yet.';
+
+  @override
+  String get linkUnavailable =>
+      'Unable to open the link. Check that a compatible app or browser is installed.';
 }

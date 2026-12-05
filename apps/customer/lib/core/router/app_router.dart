@@ -5,6 +5,7 @@ import '../../features/auth/presentation/phone_screen.dart';
 import '../../features/auth/presentation/otp_screen.dart';
 import '../../features/auth/presentation/profile_screen.dart';
 import '../../features/shell/presentation/home_screen.dart';
+import '../../features/restaurants/presentation/restaurant_detail_screen.dart';
 import '../../features/shell/presentation/placeholder_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -24,7 +25,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/restaurants/:id',
         name: 'restaurant',
-        builder: (_, _) => PlaceholderScreen(title: (l) => l.restaurant),
+        builder: (_, state) => RestaurantDetailScreen(
+          id: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
       ),
       GoRoute(
         path: '/restaurants/:id/menu',

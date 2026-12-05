@@ -146,7 +146,29 @@ See `verification/week2-list-results.md` and `verification/restaurants-*.png` fo
 actual emulator evidence and limitations. Prism does NOT really search/filter or
 paginate: its repeated page-1 response is detected and shown as a retry error.
 Multi-page behavior is covered by test fakes until the backend is available.
-Restaurant detail is a separate Week 2 task; the menu is Week 3.
+
+### Restaurant detail (separate Week 2 PR)
+
+Tap a restaurant for its public details, address/phone, menu route and up to five
+reviews from the first review page. Reviews have independent loading/error/retry
+states. Phone opens the dialer; Google Maps/Waze first try a native app link and
+then an external browser. Directions use the restaurant coordinates and never
+request the user’s location. Missing contact/coordinates disable the action.
+
+`url_launcher` 6.3.3 was checked on pub.dev. Android 11+ queries are declared.
+The main Android manifest includes Internet permission for release too; cleartext
+API access is still debug-only and release API configuration requires HTTPS.
+
+```sh
+flutter drive --driver=test_driver/integration_test.dart --target=integration_test/restaurant_detail_device_test.dart -d emulator-5554
+flutter run --target=lib/main.dart -d emulator-5554
+```
+
+See `verification/week2-detail-results.md`, `verification/week2-native-android.md`
+and `verification/restaurant-{detail,reviews}-az.png`. Installed Android Maps,
+Maps-disabled/Waze-absent browser fallback, dialer and pregranted native GPS were
+verified. Real installed Waze and iOS still need device testing. The menu route
+is intentionally a Week 3 placeholder; do not confuse it with a completed menu.
 
 ## Git
 
