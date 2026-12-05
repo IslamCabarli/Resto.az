@@ -29,7 +29,7 @@ main or develop was performed. Backend, infra and OpenAPI were not edited.
 ## Actually run (Windows / Flutter 3.50.1, Dart 3.14.0)
 
 - `flutter analyze`: no issues.
-- `flutter test`: **50 tests pass**, including the existing OTP/foundation tests.
+- `flutter test`: **51 tests pass**, including the existing OTP/foundation tests.
   New cases cover exact contract queries/public headers, integer money, malformed
   payloads, 400ms debounce, filter validation, paging/deduplication/retry/races,
   locale refetch, optional location denial, 320px width and 1.4 text scale in all
@@ -50,7 +50,7 @@ main or develop was performed. Backend, infra and OpenAPI were not edited.
   deliberately displays a retry error rather than append the same restaurant
   forever. Successful multi-page filtering is exercised by deterministic test
   fakes, NOT proved against a real server. Live integration awaits backend work.
-- The example CDN photo is not guaranteed to resolve; a neutral fallback is used.
+- The example CDN photo is not guaranteed to resolve; a visible neutral icon\n  remains both before the first decoded frame and after an image error.
 - Native foreground location was additionally verified on the same Android 16
   emulator using pregranted location permissions and an injected Baku GPS fix.
   `RESTO_NATIVE_PHASE_4_LOCATION_PASS` was observed. The reusable probe is supplied

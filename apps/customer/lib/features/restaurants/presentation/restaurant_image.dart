@@ -36,6 +36,10 @@ class RestaurantImage extends StatelessWidget {
               : Image.network(
                   uri.toString(),
                   fit: BoxFit.cover,
+                  // Null progress can also mean 'not started': keep a visible
+                  // placeholder until the first decoded frame is available.
+                  frameBuilder: (_, child, frame, _) =>
+                      frame == null ? placeholder() : child,
                   errorBuilder: (_, _, _) => placeholder(),
                   loadingBuilder: (_, child, progress) =>
                       progress == null ? child : placeholder(),
