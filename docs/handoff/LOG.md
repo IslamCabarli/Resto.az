@@ -1,0 +1,43 @@
+# İslam üçün iş jurnalı
+
+2026-12-05: Muradın göndərdiyi müvəqqəti səlahiyyət qaydası ilə açıq app PR-ları `develop`-a birləşdirildi. Bu toplu qeyd əvvəlki PR-ların təhvil tarixçəsini tamamlayır; sonrakı hər PR öz üçsətirlik qeydini əlavə etməlidir. Lokal yoxlamalar Muradın Windows kompüterində AI tərəfindən aparılıb; bunlar müstəqil insan baxışı və ya GitHub CI nəticəsi deyil.
+
+## 2026-12-05 — PR #6, app/foundation → develop (`6e08cd6`)
+- Nə edildi: Riverpod, go_router, Dio, təhlükəsiz yaddaş, AZ/EN/RU və integer qəpik infrastrukturu merge edildi: https://github.com/IslamCabarli/Resto.az/pull/6.
+- Necə yoxlandı: Dəqiq PR head-i `2292b9e` üzərində Flutter 3.50.1 ilə `flutter analyze` təmiz, `flutter test` — 12 test; backend/infra/kontrakt dəyişməyib.
+- İslama sual: Branch qoruması üçün admin lazımdır — QUESTIONS.md, Q1; tətbiq bazası üzrə əlavə sual yoxdur.
+
+## 2026-12-05 — PR #7, app/auth-otp → develop (`2528ae8`)
+- Nə edildi: Telefon/OTP girişi, token saxlanması, sessiyanın bərpası və cihazdaxili çıxış merge edildi: https://github.com/IslamCabarli/Resto.az/pull/7.
+- Necə yoxlandı: Head `61189ee` üzərində analyze təmiz, 30 test; əvvəlki real-HTTP Prism/Android sessiya sübutları `apps/customer/verification/week1-results.md`-dədir; real SMS yoxlanılmayıb.
+- İslama sual: Real auth endpoint-ləri və server token ləğvi hələ yoxdur; AuthToken cavab zərfi və logout sərhədi üçün QUESTIONS.md, Q3–Q4.
+
+## 2026-12-05 — PR #8, app/design → develop (`6c07be0`)
+- Nə edildi: Yalnız `docs/design/`: 8 mobil maket, logo/palet/ümumi görüntü və renderer dizayn təklifi kimi merge edildi: https://github.com/IslamCabarli/Resto.az/pull/8.
+- Necə yoxlandı: Dəyişən yolların yalnız docs/design olması, 11 PNG-nin başlıq/ölçüləri yoxlandı; auth + design sınaq birləşməsində analyze təmiz, 30 test; tam birləşmədə 72 test.
+- İslama sual: Vizual istiqamət/branding təsdiqi hələ İslamdadır; merge vizual təsdiq demək deyil — QUESTIONS.md, Q8.
+
+## 2026-12-05 — PR #10, app/restaurant-list → develop (`be164b6`)
+- Nə edildi: 400 ms axtarış, integer büdcə, mətbəx/endirim filtrləri, səhifələmə və istəyə bağlı məkan; məkan/filtr yarışları, sıralama və böyük mətn düzəlişləri merge edildi: https://github.com/IslamCabarli/Resto.az/pull/10.
+- Necə yoxlandı: Head `79e5d2a` üzərində analyze təmiz, 59 test; Android/Prism ekranları və sınaq məhdudiyyətləri `apps/customer/verification/week2-list-results.md`-dədir.
+- İslama sual: Real restoran axtarışı/filtrləmə/səhifələmə backend-i gözləyir; Prism filtr icra etmir və səhifə 1-i təkrarlayır — QUESTIONS.md, Q5.
+
+## 2026-12-05 — PR #11, app/restaurant-detail → develop (`abc9883`)
+- Nə edildi: Restoran məlumatları, birinci səhifədən rəylər, təhlükəsiz zəng ekranı, Maps/Waze tətbiq→brauzer keçidləri merge edildi: https://github.com/IslamCabarli/Resto.az/pull/11.
+- Necə yoxlandı: Head `bf619fe` və bütün app + design sınaq birləşməsində analyze təmiz, 72 test; Android/HTTP/native sübutları `apps/customer/verification/week2-detail-results.md` və `week2-native-android.md`-dədir.
+- İslama sual: Rəylərin server sıralaması və qalan iOS/quraşdırılmış Waze yoxlamaları — QUESTIONS.md, Q6–Q7; menyu məzmunu həftə 3 placeholder-ıdır.
+
+## 2026-12-05 — PR #3, app/setup-verification bağlandı, merge edilmədi
+- Nə edildi: Muradın göstərişi ilə artıq əvəzlənən README/mock sınaq PR-ı bağlandı: https://github.com/IslamCabarli/Resto.az/pull/3.
+- Necə yoxlandı: Dəyişən iki fayl müqayisə edildi; smoke sınaqları və daha yeni /api/v1 mock adapteri #7-də mövcuddur; #7-nin 30 testi keçdi; #3 ayrıca merge edilmədi.
+- İslama sual: Yoxdur; bu, funksional əvəzlənmə qeydi və açıq siyahının təmizlənməsidir, #3-ün merge edildiyi iddiası deyil.
+
+## 2026-12-05 — PR #5, main → develop bağlandı, merge edilmədi
+- Nə edildi: Sənəddə yanlış istiqamətli göstərilən PR merge edilmədən bağlandı: https://github.com/IslamCabarli/Resto.az/pull/5.
+- Necə yoxlandı: GitHub state=closed, merged=false; `main` əvvəl və sonra `4f6a38688e59f7ef7e398ee7ac13577b200d2306` olaraq qalıb; force push və main-ə commit edilməyib.
+- İslama sual: Gələcək develop → main konfliktinə ayrıca baxılmalıdır; main üzrə başqa əməliyyat aparılmayıb.
+
+## 2026-12-05 — Köhnə remote branch-lərin təmizlənməsi
+- Nə edildi: Yalnız göstərilən GitHub branch-ləri silindi: `Murad` (`1b85f56`), `app/setup` (`af5c83d`), `app/setup-verification` (`a3372ee`); başqa şəxsin branch-i dəyişdirilmədi.
+- Necə yoxlandı: Silmədən əvvəl ref SHA-ları yoxlandı, Murad main-də və setup develop-da mövcuddur; API DELETE uğurlu oldu, `git ls-remote` həmin üç remote ref üçün boş qayıtdı; lokal ehtiyat branch-lər saxlanılıb.
+- İslama sual: Qoruma hələ aktiv deyil: cari hesab push=true, admin=false; protection PUT 404 qaytardı — QUESTIONS.md, Q1. Backend növbəsinə başlanmayıb.
