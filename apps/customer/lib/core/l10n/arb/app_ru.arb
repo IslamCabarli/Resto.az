@@ -21,6 +21,38 @@
   "errorSession": "Сессия истекла. Войдите снова.",
   "errorRateLimit": "Слишком много попыток. Попробуйте позже.",
   "errorValidation": "Проверьте введённые данные.",
+  "phoneTitle": "Ваш номер телефона",
+  "phoneBody": "Мы отправим вам код подтверждения по SMS.",
+  "phoneLabel": "Номер телефона",
+  "phoneInvalid": "Введите 9-значный номер Азербайджана.",
+  "sendCode": "Отправить код",
+  "continueGuest": "Продолжить как гость",
+  "pleaseWait": "Подождите…",
+  "otpTitle": "Введите код из SMS",
+  "codeSentTo": "Код отправлен на {phone}.",
+  "codeLabel": "6-значный код",
+  "codeInvalid": "Введите 6-значный код.",
+  "resendIn": "Повторить через {seconds} с",
+  "resendCode": "Отправить код повторно",
+  "changePhone": "Изменить номер",
+  "retry": "Повторить",
+  "logout": "Выйти",
+  "guestName": "Гость",
+  "backHome": "Главная",
+  "@codeSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "languageAz": "Azərbaycan dili",
   "languageEn": "English",
   "languageRu": "Русский",

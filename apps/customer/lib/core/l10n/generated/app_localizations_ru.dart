@@ -76,6 +76,64 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errorValidation => 'Проверьте введённые данные.';
 
   @override
+  String get phoneTitle => 'Ваш номер телефона';
+
+  @override
+  String get phoneBody => 'Мы отправим вам код подтверждения по SMS.';
+
+  @override
+  String get phoneLabel => 'Номер телефона';
+
+  @override
+  String get phoneInvalid => 'Введите 9-значный номер Азербайджана.';
+
+  @override
+  String get sendCode => 'Отправить код';
+
+  @override
+  String get continueGuest => 'Продолжить как гость';
+
+  @override
+  String get pleaseWait => 'Подождите…';
+
+  @override
+  String get otpTitle => 'Введите код из SMS';
+
+  @override
+  String codeSentTo(String phone) {
+    return 'Код отправлен на $phone.';
+  }
+
+  @override
+  String get codeLabel => '6-значный код';
+
+  @override
+  String get codeInvalid => 'Введите 6-значный код.';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Повторить через $seconds с';
+  }
+
+  @override
+  String get resendCode => 'Отправить код повторно';
+
+  @override
+  String get changePhone => 'Изменить номер';
+
+  @override
+  String get retry => 'Повторить';
+
+  @override
+  String get logout => 'Выйти';
+
+  @override
+  String get guestName => 'Гость';
+
+  @override
+  String get backHome => 'Главная';
+
+  @override
   String get languageAz => 'Azərbaycan dili';
 
   @override

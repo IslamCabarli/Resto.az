@@ -19,6 +19,6 @@ class LocaleController extends Notifier<Locale> {
   Future<void> select(String code) async {
     if (!supported.contains(code)) throw ArgumentError.value(code);
     await ref.read(storageProvider).write(StorageKeys.locale, code);
-    state = Locale(code);
+    if (ref.mounted) state = Locale(code);
   }
 }

@@ -75,6 +75,64 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorValidation => 'Check the information you entered.';
 
   @override
+  String get phoneTitle => 'Your phone number';
+
+  @override
+  String get phoneBody => 'We will send you a verification code by SMS.';
+
+  @override
+  String get phoneLabel => 'Phone number';
+
+  @override
+  String get phoneInvalid => 'Enter a 9-digit Azerbaijan phone number.';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get continueGuest => 'Continue as guest';
+
+  @override
+  String get pleaseWait => 'Please wait…';
+
+  @override
+  String get otpTitle => 'Enter the SMS code';
+
+  @override
+  String codeSentTo(String phone) {
+    return 'Code sent to $phone.';
+  }
+
+  @override
+  String get codeLabel => '6-digit code';
+
+  @override
+  String get codeInvalid => 'Enter a 6-digit code.';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String get changePhone => 'Change number';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get logout => 'Sign out';
+
+  @override
+  String get guestName => 'Guest';
+
+  @override
+  String get backHome => 'Home';
+
+  @override
   String get languageAz => 'Azərbaycan dili';
 
   @override

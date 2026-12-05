@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/auth/presentation/phone_screen.dart';
+import '../../features/auth/presentation/otp_screen.dart';
+import '../../features/auth/presentation/profile_screen.dart';
 import '../../features/shell/presentation/home_screen.dart';
 import '../../features/shell/presentation/placeholder_screen.dart';
 
@@ -15,13 +18,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/sign-in',
         name: 'phone',
-        builder: (_, _) => PlaceholderScreen(title: (l) => l.signIn),
+        builder: (_, _) => const PhoneScreen(),
       ),
-      GoRoute(
-        path: '/otp',
-        name: 'otp',
-        builder: (_, _) => PlaceholderScreen(title: (l) => l.verifyCode),
-      ),
+      GoRoute(path: '/otp', name: 'otp', builder: (_, _) => const OtpScreen()),
       GoRoute(
         path: '/restaurants/:id',
         name: 'restaurant',
@@ -50,7 +49,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/profile',
         name: 'profile',
-        builder: (_, _) => PlaceholderScreen(title: (l) => l.profile),
+        builder: (_, _) => const ProfileScreen(),
       ),
     ],
     errorBuilder: (_, _) => PlaceholderScreen(title: (l) => l.pageNotFound),

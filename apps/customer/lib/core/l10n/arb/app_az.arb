@@ -21,6 +21,38 @@
   "errorSession": "Sessiya bitib. Yenidən daxil olun.",
   "errorRateLimit": "Çox cəhd etdiniz. Bir az sonra yenidən yoxlayın.",
   "errorValidation": "Daxil etdiyiniz məlumatı yoxlayın.",
+  "phoneTitle": "Telefon nömrəniz",
+  "phoneBody": "Giriş üçün sizə SMS təsdiq kodu göndərəcəyik.",
+  "phoneLabel": "Telefon nömrəsi",
+  "phoneInvalid": "9 rəqəmli Azərbaycan nömrəsi daxil edin.",
+  "sendCode": "Kod göndər",
+  "continueGuest": "Qonaq kimi davam et",
+  "pleaseWait": "Gözləyin…",
+  "otpTitle": "SMS kodunu daxil edin",
+  "codeSentTo": "Kod {phone} nömrəsinə göndərildi.",
+  "codeLabel": "6 rəqəmli kod",
+  "codeInvalid": "6 rəqəmli kod daxil edin.",
+  "resendIn": "Yenidən göndər: {seconds} san.",
+  "resendCode": "Kodu yenidən göndər",
+  "changePhone": "Nömrəni dəyiş",
+  "retry": "Yenidən cəhd et",
+  "logout": "Çıxış",
+  "guestName": "Qonaq",
+  "backHome": "Ana səhifə",
+  "@codeSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "languageAz": "Azərbaycan dili",
   "languageEn": "English",
   "languageRu": "Русский",
