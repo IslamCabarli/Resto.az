@@ -100,6 +100,40 @@ void main() {
     );
   }
 
+  testWidgets(
+    'An explicit sort applied before the GPS result is not overwritten',
+    (tester) async {
+      final location = DeferredLocation();
+      final repo = FakeRestaurants();
+      await mountList(tester, repo, location);
+      await tester.tap(find.text('Yaxınımda'));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('open-filters')));
+      await tester.pump(const Duration(milliseconds: 500));
+      final dropdown = find.byType(DropdownButtonFormField<RestaurantSort>);
+      await tester.ensureVisible(dropdown);
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(dropdown);
+      await tester.pump(const Duration(milliseconds: 500));
+      final choice = find.byKey(const ValueKey('sort-option-priceAsc')).last;
+      await tester.ensureVisible(choice);
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(choice);
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.ensureVisible(find.byKey(const ValueKey('apply-filters')));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.byKey(const ValueKey('apply-filters')));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(repo.calls.last.filters.sort, RestaurantSort.priceAsc);
+      expect(repo.calls.last.filters.location, isNull);
+      location.result.complete(Coordinates(40.3777, 49.892));
+      await tester.pumpAndSettle();
+      expect(repo.calls.last.filters.location!.latitude, 40.3777);
+      expect(repo.calls.last.filters.parameters(1)['sort'], 'price_asc');
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   testWidgets('Reset search ignores a late GPS result and never sends it', (
     tester,
   ) async {

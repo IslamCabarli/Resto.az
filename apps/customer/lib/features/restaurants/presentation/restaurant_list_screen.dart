@@ -28,6 +28,7 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
   Timer? _debounce;
   bool _locating = false;
   int _locationRequest = 0;
+  int _sortRevision = 0;
   LocationIssue? _locationIssue;
   @override
   void dispose() {
@@ -68,6 +69,9 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
       // Neither a pending search nor a completed location lookup belongs to
       // the sheet snapshot. Merge only the fields the sheet actually edits.
       _debounce?.cancel();
+      if (result.sort != null) {
+        _sortRevision++;
+      }
       ref
           .read(restaurantFiltersProvider.notifier)
           .set(
@@ -90,6 +94,7 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
       return;
     }
     final request = ++_locationRequest;
+    final sortRevision = _sortRevision;
     setState(() {
       _locating = true;
       _locationIssue = null;
@@ -99,7 +104,15 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
       if (!mounted || request != _locationRequest) return;
       ref
           .read(restaurantFiltersProvider.notifier)
-          .set(ref.read(restaurantFiltersProvider).withLocation(coordinates));
+          .set(
+            ref
+                .read(restaurantFiltersProvider)
+                .withLocation(
+                  coordinates,
+                  // A sort explicitly applied after Near me must win over its late fix.
+                  nearbyFirst: sortRevision == _sortRevision,
+                ),
+          );
     } on LocationFailure catch (failure) {
       if (mounted && request == _locationRequest) {
         setState(() => _locationIssue = failure.issue);

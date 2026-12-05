@@ -72,15 +72,18 @@ class RestaurantFilters {
     sort: sort,
     location: location,
   );
-  RestaurantFilters withLocation(Coordinates? value) => RestaurantFilters(
+  RestaurantFilters withLocation(
+    Coordinates? value, {
+    bool nearbyFirst = true,
+  }) => RestaurantFilters(
     query: query,
     minMinor: minMinor,
     maxMinor: maxMinor,
     cuisine: cuisine,
     discountOnly: discountOnly,
-    sort: value != null
+    sort: value != null && nearbyFirst
         ? RestaurantSort.distance
-        : sort == RestaurantSort.distance
+        : value == null && sort == RestaurantSort.distance
         ? RestaurantSort.rating
         : sort,
     location: value,
