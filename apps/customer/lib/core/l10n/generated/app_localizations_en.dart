@@ -143,4 +143,146 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneHint => '50 123 45 67';
+
+  @override
+  String get restaurantPhoto => 'Restaurant photo';
+
+  @override
+  String restaurantRating(String rating) {
+    return '★ $rating';
+  }
+
+  @override
+  String reviewCount(int count) {
+    return '$count reviews';
+  }
+
+  @override
+  String distanceMeters(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String get priceUnavailable => 'Budget unavailable';
+
+  @override
+  String perPerson(String price) {
+    return 'Per person ~$price';
+  }
+
+  @override
+  String get hasDiscount => 'Offers available';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get budgetPerPerson => 'Budget per person (AZN)';
+
+  @override
+  String get budgetMin => 'Minimum';
+
+  @override
+  String get budgetMax => 'Maximum';
+
+  @override
+  String get budgetInvalid => 'Enter an amount, e.g. 20.50.';
+
+  @override
+  String get budgetRangeInvalid => 'Minimum cannot exceed maximum.';
+
+  @override
+  String get cuisine => 'Cuisine';
+
+  @override
+  String get allCuisines => 'All';
+
+  @override
+  String get cuisineAzerbaijani => 'Azerbaijani';
+
+  @override
+  String get cuisineGrill => 'Grill';
+
+  @override
+  String get discountsOnly => 'Offers only';
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String get sortRating => 'Top rated';
+
+  @override
+  String get sortPriceAsc => 'Price: low to high';
+
+  @override
+  String get sortPriceDesc => 'Price: high to low';
+
+  @override
+  String get sortDistance => 'Distance';
+
+  @override
+  String get applyFilters => 'Apply filters';
+
+  @override
+  String get resetFilters => 'Reset filters';
+
+  @override
+  String get searchRestaurants => 'Search restaurants or dishes';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get nearMe => 'Near me';
+
+  @override
+  String get locationEnabled => 'Location on · turn off';
+
+  @override
+  String get filtersActive => 'Filters active';
+
+  @override
+  String get locationDisabled =>
+      'Location services are off. You can enable them in device settings.';
+
+  @override
+  String get locationDenied =>
+      'Location permission was denied. You can still browse restaurants.';
+
+  @override
+  String get locationDeniedForever =>
+      'Enable location in the app’s device settings if you wish. Browsing is still available.';
+
+  @override
+  String get locationUnavailable =>
+      'Location unavailable. Try again or continue without it.';
+
+  @override
+  String get locationOptional =>
+      'Location sharing is optional and only used to find nearby restaurants.';
+
+  @override
+  String get loadingRestaurants => 'Loading restaurants';
+
+  @override
+  String get noRestaurants =>
+      'No matching restaurants. Try changing your search or filters.';
+
+  @override
+  String get resetSearch => 'Reset search';
+
+  @override
+  String restaurantsFound(int count) {
+    return '$count restaurants';
+  }
+
+  @override
+  String get loadMore => 'Load more';
+
+  @override
+  String get endOfResults => 'All results shown';
 }

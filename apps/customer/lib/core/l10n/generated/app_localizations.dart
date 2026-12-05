@@ -357,6 +357,258 @@ abstract class AppLocalizations {
   /// In az, this message translates to:
   /// **'50 123 45 67'**
   String get phoneHint;
+
+  /// No description provided for @restaurantPhoto.
+  ///
+  /// In az, this message translates to:
+  /// **'Restoran şəkli'**
+  String get restaurantPhoto;
+
+  /// No description provided for @restaurantRating.
+  ///
+  /// In az, this message translates to:
+  /// **'★ {rating}'**
+  String restaurantRating(String rating);
+
+  /// No description provided for @reviewCount.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} rəy'**
+  String reviewCount(int count);
+
+  /// No description provided for @distanceMeters.
+  ///
+  /// In az, this message translates to:
+  /// **'{meters} m'**
+  String distanceMeters(int meters);
+
+  /// No description provided for @priceUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Büdcə məlumatı yoxdur'**
+  String get priceUnavailable;
+
+  /// No description provided for @perPerson.
+  ///
+  /// In az, this message translates to:
+  /// **'Adambaşı ~{price}'**
+  String perPerson(String price);
+
+  /// No description provided for @hasDiscount.
+  ///
+  /// In az, this message translates to:
+  /// **'Endirim var'**
+  String get hasDiscount;
+
+  /// No description provided for @filters.
+  ///
+  /// In az, this message translates to:
+  /// **'Filtrlər'**
+  String get filters;
+
+  /// No description provided for @close.
+  ///
+  /// In az, this message translates to:
+  /// **'Bağla'**
+  String get close;
+
+  /// No description provided for @budgetPerPerson.
+  ///
+  /// In az, this message translates to:
+  /// **'Adambaşı büdcə (AZN)'**
+  String get budgetPerPerson;
+
+  /// No description provided for @budgetMin.
+  ///
+  /// In az, this message translates to:
+  /// **'Minimum'**
+  String get budgetMin;
+
+  /// No description provided for @budgetMax.
+  ///
+  /// In az, this message translates to:
+  /// **'Maksimum'**
+  String get budgetMax;
+
+  /// No description provided for @budgetInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'Düzgün məbləğ yazın (məsələn, 20,50).'**
+  String get budgetInvalid;
+
+  /// No description provided for @budgetRangeInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'Minimum maksimumdan böyük ola bilməz.'**
+  String get budgetRangeInvalid;
+
+  /// No description provided for @cuisine.
+  ///
+  /// In az, this message translates to:
+  /// **'Mətbəx'**
+  String get cuisine;
+
+  /// No description provided for @allCuisines.
+  ///
+  /// In az, this message translates to:
+  /// **'Hamısı'**
+  String get allCuisines;
+
+  /// No description provided for @cuisineAzerbaijani.
+  ///
+  /// In az, this message translates to:
+  /// **'Azərbaycan'**
+  String get cuisineAzerbaijani;
+
+  /// No description provided for @cuisineGrill.
+  ///
+  /// In az, this message translates to:
+  /// **'Qril'**
+  String get cuisineGrill;
+
+  /// No description provided for @discountsOnly.
+  ///
+  /// In az, this message translates to:
+  /// **'Yalnız endirimli'**
+  String get discountsOnly;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In az, this message translates to:
+  /// **'Sıralama'**
+  String get sortBy;
+
+  /// No description provided for @sortRating.
+  ///
+  /// In az, this message translates to:
+  /// **'Reytinqə görə'**
+  String get sortRating;
+
+  /// No description provided for @sortPriceAsc.
+  ///
+  /// In az, this message translates to:
+  /// **'Ucuzdan bahaya'**
+  String get sortPriceAsc;
+
+  /// No description provided for @sortPriceDesc.
+  ///
+  /// In az, this message translates to:
+  /// **'Bahadan ucuza'**
+  String get sortPriceDesc;
+
+  /// No description provided for @sortDistance.
+  ///
+  /// In az, this message translates to:
+  /// **'Məsafəyə görə'**
+  String get sortDistance;
+
+  /// No description provided for @applyFilters.
+  ///
+  /// In az, this message translates to:
+  /// **'Tətbiq et'**
+  String get applyFilters;
+
+  /// No description provided for @resetFilters.
+  ///
+  /// In az, this message translates to:
+  /// **'Filtrləri sıfırla'**
+  String get resetFilters;
+
+  /// No description provided for @searchRestaurants.
+  ///
+  /// In az, this message translates to:
+  /// **'Restoran və ya yemək axtar'**
+  String get searchRestaurants;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In az, this message translates to:
+  /// **'Axtarışı təmizlə'**
+  String get clearSearch;
+
+  /// No description provided for @nearMe.
+  ///
+  /// In az, this message translates to:
+  /// **'Yaxınımda'**
+  String get nearMe;
+
+  /// No description provided for @locationEnabled.
+  ///
+  /// In az, this message translates to:
+  /// **'Məkan aktivdir · söndür'**
+  String get locationEnabled;
+
+  /// No description provided for @filtersActive.
+  ///
+  /// In az, this message translates to:
+  /// **'Filtrlər aktivdir'**
+  String get filtersActive;
+
+  /// No description provided for @locationDisabled.
+  ///
+  /// In az, this message translates to:
+  /// **'Məkan xidməti sönülüdür. İstəsəniz cihaz ayarlarından aktiv edin.'**
+  String get locationDisabled;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In az, this message translates to:
+  /// **'Məkan icazəsi verilmədi. Restoranlara yenə baxa bilərsiniz.'**
+  String get locationDenied;
+
+  /// No description provided for @locationDeniedForever.
+  ///
+  /// In az, this message translates to:
+  /// **'Məkan icazəsini cihazın tətbiq ayarlarından aça bilərsiniz. Baxış açıqdır.'**
+  String get locationDeniedForever;
+
+  /// No description provided for @locationUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Məkan tapılmadı. Yenidən cəhd edin və ya məkansız davam edin.'**
+  String get locationUnavailable;
+
+  /// No description provided for @locationOptional.
+  ///
+  /// In az, this message translates to:
+  /// **'Məkan paylaşımı istəyə bağlıdır; yalnız yaxınlıqdakı restoranları tapmaq üçündür.'**
+  String get locationOptional;
+
+  /// No description provided for @loadingRestaurants.
+  ///
+  /// In az, this message translates to:
+  /// **'Restoranlar yüklənir'**
+  String get loadingRestaurants;
+
+  /// No description provided for @noRestaurants.
+  ///
+  /// In az, this message translates to:
+  /// **'Uyğun restoran tapılmadı. Axtarışı və filtrləri dəyişin.'**
+  String get noRestaurants;
+
+  /// No description provided for @resetSearch.
+  ///
+  /// In az, this message translates to:
+  /// **'Axtarışı sıfırla'**
+  String get resetSearch;
+
+  /// No description provided for @restaurantsFound.
+  ///
+  /// In az, this message translates to:
+  /// **'{count} restoran'**
+  String restaurantsFound(int count);
+
+  /// No description provided for @loadMore.
+  ///
+  /// In az, this message translates to:
+  /// **'Daha çox göstər'**
+  String get loadMore;
+
+  /// No description provided for @endOfResults.
+  ///
+  /// In az, this message translates to:
+  /// **'Bütün nəticələr göstərildi'**
+  String get endOfResults;
 }
 
 class _AppLocalizationsDelegate

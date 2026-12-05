@@ -144,4 +144,146 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get phoneHint => '50 123 45 67';
+
+  @override
+  String get restaurantPhoto => 'Restoran şəkli';
+
+  @override
+  String restaurantRating(String rating) {
+    return '★ $rating';
+  }
+
+  @override
+  String reviewCount(int count) {
+    return '$count rəy';
+  }
+
+  @override
+  String distanceMeters(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String get priceUnavailable => 'Büdcə məlumatı yoxdur';
+
+  @override
+  String perPerson(String price) {
+    return 'Adambaşı ~$price';
+  }
+
+  @override
+  String get hasDiscount => 'Endirim var';
+
+  @override
+  String get filters => 'Filtrlər';
+
+  @override
+  String get close => 'Bağla';
+
+  @override
+  String get budgetPerPerson => 'Adambaşı büdcə (AZN)';
+
+  @override
+  String get budgetMin => 'Minimum';
+
+  @override
+  String get budgetMax => 'Maksimum';
+
+  @override
+  String get budgetInvalid => 'Düzgün məbləğ yazın (məsələn, 20,50).';
+
+  @override
+  String get budgetRangeInvalid => 'Minimum maksimumdan böyük ola bilməz.';
+
+  @override
+  String get cuisine => 'Mətbəx';
+
+  @override
+  String get allCuisines => 'Hamısı';
+
+  @override
+  String get cuisineAzerbaijani => 'Azərbaycan';
+
+  @override
+  String get cuisineGrill => 'Qril';
+
+  @override
+  String get discountsOnly => 'Yalnız endirimli';
+
+  @override
+  String get sortBy => 'Sıralama';
+
+  @override
+  String get sortRating => 'Reytinqə görə';
+
+  @override
+  String get sortPriceAsc => 'Ucuzdan bahaya';
+
+  @override
+  String get sortPriceDesc => 'Bahadan ucuza';
+
+  @override
+  String get sortDistance => 'Məsafəyə görə';
+
+  @override
+  String get applyFilters => 'Tətbiq et';
+
+  @override
+  String get resetFilters => 'Filtrləri sıfırla';
+
+  @override
+  String get searchRestaurants => 'Restoran və ya yemək axtar';
+
+  @override
+  String get clearSearch => 'Axtarışı təmizlə';
+
+  @override
+  String get nearMe => 'Yaxınımda';
+
+  @override
+  String get locationEnabled => 'Məkan aktivdir · söndür';
+
+  @override
+  String get filtersActive => 'Filtrlər aktivdir';
+
+  @override
+  String get locationDisabled =>
+      'Məkan xidməti sönülüdür. İstəsəniz cihaz ayarlarından aktiv edin.';
+
+  @override
+  String get locationDenied =>
+      'Məkan icazəsi verilmədi. Restoranlara yenə baxa bilərsiniz.';
+
+  @override
+  String get locationDeniedForever =>
+      'Məkan icazəsini cihazın tətbiq ayarlarından aça bilərsiniz. Baxış açıqdır.';
+
+  @override
+  String get locationUnavailable =>
+      'Məkan tapılmadı. Yenidən cəhd edin və ya məkansız davam edin.';
+
+  @override
+  String get locationOptional =>
+      'Məkan paylaşımı istəyə bağlıdır; yalnız yaxınlıqdakı restoranları tapmaq üçündür.';
+
+  @override
+  String get loadingRestaurants => 'Restoranlar yüklənir';
+
+  @override
+  String get noRestaurants =>
+      'Uyğun restoran tapılmadı. Axtarışı və filtrləri dəyişin.';
+
+  @override
+  String get resetSearch => 'Axtarışı sıfırla';
+
+  @override
+  String restaurantsFound(int count) {
+    return '$count restoran';
+  }
+
+  @override
+  String get loadMore => 'Daha çox göstər';
+
+  @override
+  String get endOfResults => 'Bütün nəticələr göstərildi';
 }

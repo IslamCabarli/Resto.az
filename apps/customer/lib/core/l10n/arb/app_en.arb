@@ -56,5 +56,82 @@
   "languageAz": "Azərbaycan dili",
   "languageEn": "English",
   "languageRu": "Русский",
-  "phoneHint": "50 123 45 67"
+  "phoneHint": "50 123 45 67",
+  "restaurantPhoto": "Restaurant photo",
+  "restaurantRating": "★ {rating}",
+  "reviewCount": "{count} reviews",
+  "distanceMeters": "{meters} m",
+  "priceUnavailable": "Budget unavailable",
+  "perPerson": "Per person ~{price}",
+  "hasDiscount": "Offers available",
+  "filters": "Filters",
+  "close": "Close",
+  "budgetPerPerson": "Budget per person (AZN)",
+  "budgetMin": "Minimum",
+  "budgetMax": "Maximum",
+  "budgetInvalid": "Enter an amount, e.g. 20.50.",
+  "budgetRangeInvalid": "Minimum cannot exceed maximum.",
+  "cuisine": "Cuisine",
+  "allCuisines": "All",
+  "cuisineAzerbaijani": "Azerbaijani",
+  "cuisineGrill": "Grill",
+  "discountsOnly": "Offers only",
+  "sortBy": "Sort by",
+  "sortRating": "Top rated",
+  "sortPriceAsc": "Price: low to high",
+  "sortPriceDesc": "Price: high to low",
+  "sortDistance": "Distance",
+  "applyFilters": "Apply filters",
+  "resetFilters": "Reset filters",
+  "searchRestaurants": "Search restaurants or dishes",
+  "clearSearch": "Clear search",
+  "nearMe": "Near me",
+  "locationEnabled": "Location on · turn off",
+  "filtersActive": "Filters active",
+  "locationDisabled": "Location services are off. You can enable them in device settings.",
+  "locationDenied": "Location permission was denied. You can still browse restaurants.",
+  "locationDeniedForever": "Enable location in the app’s device settings if you wish. Browsing is still available.",
+  "locationUnavailable": "Location unavailable. Try again or continue without it.",
+  "locationOptional": "Location sharing is optional and only used to find nearby restaurants.",
+  "loadingRestaurants": "Loading restaurants",
+  "noRestaurants": "No matching restaurants. Try changing your search or filters.",
+  "resetSearch": "Reset search",
+  "restaurantsFound": "{count} restaurants",
+  "loadMore": "Load more",
+  "endOfResults": "All results shown",
+  "@restaurantRating": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "@reviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@distanceMeters": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "@perPerson": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@restaurantsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

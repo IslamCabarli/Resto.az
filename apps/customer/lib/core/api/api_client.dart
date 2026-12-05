@@ -61,6 +61,8 @@ class ApiClient {
     String path, {
     String method = 'GET',
     Object? data,
+    Map<String, dynamic>? queryParameters,
+    CancelToken? cancelToken,
     bool authenticated = true,
   }) async {
     // Relative paths preserve /api/v1 in Dio's baseUrl.
@@ -71,6 +73,8 @@ class ApiClient {
       final response = await dio.request<dynamic>(
         path,
         data: data,
+        queryParameters: queryParameters,
+        cancelToken: cancelToken,
         options: Options(
           method: method,
           extra: {'authenticated': authenticated},
