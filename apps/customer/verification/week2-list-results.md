@@ -34,12 +34,13 @@ main or develop was performed. Backend, infra and OpenAPI were not edited.
 ## Actually run (Windows / Flutter 3.50.1, Dart 3.14.0)
 
 - `flutter analyze`: no issues.
-- `flutter test`: **58 tests pass**, including the existing OTP/foundation tests.
+- `flutter test`: **59 tests pass**, including the existing OTP/foundation tests.
   New cases cover exact contract queries/public headers, integer money, malformed
   payloads, 400ms debounce, filter validation, paging/deduplication/retry/races,
   locale refetch, optional location denial, 320px width and 1.4 text scale in all
-  three languages. Seven late-review regressions additionally cover the location/
-  filter race (with and without an explicit sort edit), late GPS after reset,
+  three languages. Eight late-review regressions additionally cover the location/
+  filter race (with and without an explicit sort edit), a sort applied before
+  the GPS result, late GPS after reset,
   fully overlapping advancing pages, and all four sort labels at 320px/200% text
   in AZ/EN/RU. Menu-row and selected-label bounds are checked for clipping.
 - Existing `bun tool/mock_smoke_test.mjs`: **19 checks pass**.
