@@ -63,8 +63,9 @@ void main() {
       for (var i = 0; i < 150; i++) {
         await tester.pump(const Duration(milliseconds: 100));
         if (container.read(restaurantListProvider).asData?.value.pageError !=
-            null)
+            null) {
           break;
+        }
       }
       expect(
         container.read(restaurantListProvider).requireValue.pageError,
