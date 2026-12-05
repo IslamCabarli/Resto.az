@@ -144,4 +144,146 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get phoneHint => '50 123 45 67';
+
+  @override
+  String get restaurantPhoto => 'Фото ресторана';
+
+  @override
+  String restaurantRating(String rating) {
+    return '★ $rating';
+  }
+
+  @override
+  String reviewCount(int count) {
+    return '$count отзывов';
+  }
+
+  @override
+  String distanceMeters(int meters) {
+    return '$meters м';
+  }
+
+  @override
+  String get priceUnavailable => 'Бюджет не указан';
+
+  @override
+  String perPerson(String price) {
+    return 'На человека ~$price';
+  }
+
+  @override
+  String get hasDiscount => 'Есть скидки';
+
+  @override
+  String get filters => 'Фильтры';
+
+  @override
+  String get close => 'Закрыть';
+
+  @override
+  String get budgetPerPerson => 'Бюджет на человека (AZN)';
+
+  @override
+  String get budgetMin => 'Минимум';
+
+  @override
+  String get budgetMax => 'Максимум';
+
+  @override
+  String get budgetInvalid => 'Введите сумму, например 20,50.';
+
+  @override
+  String get budgetRangeInvalid => 'Минимум не может быть больше максимума.';
+
+  @override
+  String get cuisine => 'Кухня';
+
+  @override
+  String get allCuisines => 'Все';
+
+  @override
+  String get cuisineAzerbaijani => 'Азербайджанская';
+
+  @override
+  String get cuisineGrill => 'Гриль';
+
+  @override
+  String get discountsOnly => 'Только со скидками';
+
+  @override
+  String get sortBy => 'Сортировка';
+
+  @override
+  String get sortRating => 'По рейтингу';
+
+  @override
+  String get sortPriceAsc => 'Сначала дешевле';
+
+  @override
+  String get sortPriceDesc => 'Сначала дороже';
+
+  @override
+  String get sortDistance => 'По расстоянию';
+
+  @override
+  String get applyFilters => 'Применить';
+
+  @override
+  String get resetFilters => 'Сбросить фильтры';
+
+  @override
+  String get searchRestaurants => 'Найти ресторан или блюдо';
+
+  @override
+  String get clearSearch => 'Очистить поиск';
+
+  @override
+  String get nearMe => 'Рядом со мной';
+
+  @override
+  String get locationEnabled => 'Геопозиция вкл. · отключить';
+
+  @override
+  String get filtersActive => 'Фильтры включены';
+
+  @override
+  String get locationDisabled =>
+      'Геолокация выключена. Её можно включить в настройках устройства.';
+
+  @override
+  String get locationDenied =>
+      'Нет доступа к геопозиции. Просмотр ресторанов остаётся доступным.';
+
+  @override
+  String get locationDeniedForever =>
+      'При желании разрешите геолокацию в настройках приложения. Просмотр доступен.';
+
+  @override
+  String get locationUnavailable =>
+      'Не удалось определить местоположение. Повторите попытку или продолжите без него.';
+
+  @override
+  String get locationOptional =>
+      'Геопозиция необязательна и нужна только для поиска ресторанов рядом.';
+
+  @override
+  String get loadingRestaurants => 'Загрузка ресторанов';
+
+  @override
+  String get noRestaurants =>
+      'Подходящих ресторанов нет. Измените поиск или фильтры.';
+
+  @override
+  String get resetSearch => 'Сбросить поиск';
+
+  @override
+  String restaurantsFound(int count) {
+    return '$count ресторанов';
+  }
+
+  @override
+  String get loadMore => 'Показать ещё';
+
+  @override
+  String get endOfResults => 'Все результаты показаны';
 }

@@ -1,4 +1,4 @@
-# Resto.az customer app — week 1
+# Resto.az customer app
 
 Android/iOS only. Flutter 3.50.1 stable, Dart 3.14.0. Application ID: az.resto.customer.
 
@@ -117,6 +117,36 @@ a test-entrypoint APK.
 Do not run these destructive session-reset tests against a production account.
 Real backend integration is pending Islam's auth endpoints (absent on current
 develop); iOS secure storage and runtime still require a Mac for verification.
+
+## Week 2 — restaurant discovery
+
+Home now calls public `GET /restaurants`: 400ms debounced search, AZN budget
+inputs (integer qepik in the API), cuisine/offer filters, optional location, sort,
+load-more pagination, pull-to-refresh and localized loading/empty/error states.
+The two cuisine chips use the contract's example codes; a complete cuisine catalog
+needs an agreed contract rather than an invented endpoint.
+
+`geolocator` 14.1.2 was checked on pub.dev before adding it. Location is requested
+only after **Near me**, used once in foreground, held in memory only, and can be
+turned off. Near me selects distance sorting; filter apply preserves a concurrent
+location result, and search reset ignores late GPS results. Advancing overlapping
+pages are deduplicated without hiding the next page. Sort controls support 200%
+text at 320px. Normal browsing never needs permission. Android uses its native
+location manager without requiring Google’s location-accuracy sharing opt-in.
+No background access is used.
+iOS permission rationale is localized in az/en/ru; SPM builds must use
+`BYPASS_PERMISSION_LOCATION_ALWAYS=1 flutter build ios` for foreground-only mode.
+Mac/Xcode runtime verification is still pending.
+
+```sh
+flutter drive --driver=test_driver/integration_test.dart --target=integration_test/restaurant_list_device_test.dart -d emulator-5554
+```
+
+See `verification/week2-list-results.md` and `verification/restaurants-*.png` for
+actual emulator evidence and limitations. Prism does NOT really search/filter or
+paginate: its repeated page-1 response is detected and shown as a retry error.
+Multi-page behavior is covered by test fakes until the backend is available.
+Restaurant detail is a separate Week 2 task; the menu is Week 3.
 
 ## Git
 

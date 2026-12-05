@@ -56,5 +56,82 @@
   "languageAz": "Azərbaycan dili",
   "languageEn": "English",
   "languageRu": "Русский",
-  "phoneHint": "50 123 45 67"
+  "phoneHint": "50 123 45 67",
+  "restaurantPhoto": "Restoran şəkli",
+  "restaurantRating": "★ {rating}",
+  "reviewCount": "{count} rəy",
+  "distanceMeters": "{meters} m",
+  "priceUnavailable": "Büdcə məlumatı yoxdur",
+  "perPerson": "Adambaşı ~{price}",
+  "hasDiscount": "Endirim var",
+  "filters": "Filtrlər",
+  "close": "Bağla",
+  "budgetPerPerson": "Adambaşı büdcə (AZN)",
+  "budgetMin": "Minimum",
+  "budgetMax": "Maksimum",
+  "budgetInvalid": "Düzgün məbləğ yazın (məsələn, 20,50).",
+  "budgetRangeInvalid": "Minimum maksimumdan böyük ola bilməz.",
+  "cuisine": "Mətbəx",
+  "allCuisines": "Hamısı",
+  "cuisineAzerbaijani": "Azərbaycan",
+  "cuisineGrill": "Qril",
+  "discountsOnly": "Yalnız endirimli",
+  "sortBy": "Sıralama",
+  "sortRating": "Reytinqə görə",
+  "sortPriceAsc": "Ucuzdan bahaya",
+  "sortPriceDesc": "Bahadan ucuza",
+  "sortDistance": "Məsafəyə görə",
+  "applyFilters": "Tətbiq et",
+  "resetFilters": "Filtrləri sıfırla",
+  "searchRestaurants": "Restoran və ya yemək axtar",
+  "clearSearch": "Axtarışı təmizlə",
+  "nearMe": "Yaxınımda",
+  "locationEnabled": "Məkan aktivdir · söndür",
+  "filtersActive": "Filtrlər aktivdir",
+  "locationDisabled": "Məkan xidməti sönülüdür. İstəsəniz cihaz ayarlarından aktiv edin.",
+  "locationDenied": "Məkan icazəsi verilmədi. Restoranlara yenə baxa bilərsiniz.",
+  "locationDeniedForever": "Məkan icazəsini cihazın tətbiq ayarlarından aça bilərsiniz. Baxış açıqdır.",
+  "locationUnavailable": "Məkan tapılmadı. Yenidən cəhd edin və ya məkansız davam edin.",
+  "locationOptional": "Məkan paylaşımı istəyə bağlıdır; yalnız yaxınlıqdakı restoranları tapmaq üçündür.",
+  "loadingRestaurants": "Restoranlar yüklənir",
+  "noRestaurants": "Uyğun restoran tapılmadı. Axtarışı və filtrləri dəyişin.",
+  "resetSearch": "Axtarışı sıfırla",
+  "restaurantsFound": "{count} restoran",
+  "loadMore": "Daha çox göstər",
+  "endOfResults": "Bütün nəticələr göstərildi",
+  "@restaurantRating": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "@reviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@distanceMeters": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "@perPerson": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@restaurantsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

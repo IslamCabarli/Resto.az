@@ -56,5 +56,82 @@
   "languageAz": "Azərbaycan dili",
   "languageEn": "English",
   "languageRu": "Русский",
-  "phoneHint": "50 123 45 67"
+  "phoneHint": "50 123 45 67",
+  "restaurantPhoto": "Фото ресторана",
+  "restaurantRating": "★ {rating}",
+  "reviewCount": "{count} отзывов",
+  "distanceMeters": "{meters} м",
+  "priceUnavailable": "Бюджет не указан",
+  "perPerson": "На человека ~{price}",
+  "hasDiscount": "Есть скидки",
+  "filters": "Фильтры",
+  "close": "Закрыть",
+  "budgetPerPerson": "Бюджет на человека (AZN)",
+  "budgetMin": "Минимум",
+  "budgetMax": "Максимум",
+  "budgetInvalid": "Введите сумму, например 20,50.",
+  "budgetRangeInvalid": "Минимум не может быть больше максимума.",
+  "cuisine": "Кухня",
+  "allCuisines": "Все",
+  "cuisineAzerbaijani": "Азербайджанская",
+  "cuisineGrill": "Гриль",
+  "discountsOnly": "Только со скидками",
+  "sortBy": "Сортировка",
+  "sortRating": "По рейтингу",
+  "sortPriceAsc": "Сначала дешевле",
+  "sortPriceDesc": "Сначала дороже",
+  "sortDistance": "По расстоянию",
+  "applyFilters": "Применить",
+  "resetFilters": "Сбросить фильтры",
+  "searchRestaurants": "Найти ресторан или блюдо",
+  "clearSearch": "Очистить поиск",
+  "nearMe": "Рядом со мной",
+  "locationEnabled": "Геопозиция вкл. · отключить",
+  "filtersActive": "Фильтры включены",
+  "locationDisabled": "Геолокация выключена. Её можно включить в настройках устройства.",
+  "locationDenied": "Нет доступа к геопозиции. Просмотр ресторанов остаётся доступным.",
+  "locationDeniedForever": "При желании разрешите геолокацию в настройках приложения. Просмотр доступен.",
+  "locationUnavailable": "Не удалось определить местоположение. Повторите попытку или продолжите без него.",
+  "locationOptional": "Геопозиция необязательна и нужна только для поиска ресторанов рядом.",
+  "loadingRestaurants": "Загрузка ресторанов",
+  "noRestaurants": "Подходящих ресторанов нет. Измените поиск или фильтры.",
+  "resetSearch": "Сбросить поиск",
+  "restaurantsFound": "{count} ресторанов",
+  "loadMore": "Показать ещё",
+  "endOfResults": "Все результаты показаны",
+  "@restaurantRating": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "@reviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@distanceMeters": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "@perPerson": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@restaurantsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
