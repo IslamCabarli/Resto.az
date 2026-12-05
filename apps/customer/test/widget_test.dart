@@ -63,6 +63,12 @@ void main() {
       await tester.scrollUntilVisible(
         find.byType(DropdownButtonFormField<String>),
         120,
+        scrollable: find
+            .descendant(
+              of: find.byType(CustomScrollView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
       );
       expect(tester.takeException(), isNull);
     });

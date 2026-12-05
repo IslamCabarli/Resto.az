@@ -74,7 +74,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       final labels = {'az': 'Daxil ol', 'en': 'Sign in', 'ru': 'Войти'};
-      await tester.scrollUntilVisible(find.text(labels[locale]!), 150);
+      await tester.ensureVisible(find.text(labels[locale]!));
       await tester.tap(find.text(labels[locale]!));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('phoneInput')), findsOneWidget);

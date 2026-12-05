@@ -1,0 +1,65 @@
+# Week 2 — restaurant list verification
+
+Branch: `app/restaurant-list`. PR target: **develop only**. Depends on foundation
+PR #6 and OTP PR #7; those commits are included pending their review. No merge into
+main or develop was performed. Backend, infra and OpenAPI were not edited.
+
+## Implemented
+
+- Public GET `restaurants` with `q` (400ms debounce), integer-qepik minimum/maximum
+  budget, the contract example cuisine codes `azerbaijani`/`grill`, `has_discount`,
+  sort, `page` and `per_page=20`. No cuisine-discovery endpoint was invented.
+- AZN input accepts dot/comma and at most two fractional digits. Parsing uses
+  integer arithmetic only; inverted/invalid ranges are rejected.
+- Cards show the returned name, image/fallback, rating, review count, server's
+  average budget and discount marker. Distance is shown only with opted-in location.
+- Optional foreground, one-shot location lookup. Never requested at startup,
+  persisted or logged. Disabled/denied/permanently-denied/timeout states allow
+  browsing without location. Turning location off removes lat/lng and distance sort.
+- Explicit load-more pagination, duplicate-request guard, ID deduplication, empty
+  page termination, preserved cards with page-error retry, pull-to-refresh, empty
+  and initial error states. Filter/locale changes cancel stale requests and reset
+  page 1; a late old page cannot overwrite the new result set.
+- AZ/EN/RU Flutter strings and iOS permission rationale resources. iOS OS prompts
+  follow the device's app language, not the Flutter in-app language override.
+
+## Actually run (Windows / Flutter 3.50.1, Dart 3.14.0)
+
+- `flutter analyze`: no issues.
+- `flutter test`: **45 tests pass**, including the existing OTP/foundation tests.
+  New cases cover exact contract queries/public headers, integer money, malformed
+  payloads, 400ms debounce, filter validation, paging/deduplication/retry/races,
+  locale refetch, optional location denial, 320px width and 1.4 text scale in all
+  three languages.
+- Existing `bun tool/mock_smoke_test.mjs`: **19 checks pass**.
+- Android 16 API 36 / Resto_API_36 emulator:
+  `flutter drive --driver=test_driver/integration_test.dart --target=integration_test/restaurant_list_device_test.dart -d emulator-5554`
+  passed. It uses real HTTP to the local Prism mock through `/api/v1`, types a
+  search, applies 20.50–50.00 AZN/cuisine/discount filters, and checks repeat-page
+  protection. Screenshots are actual Flutter emulator captures:
+  `restaurants-list-az.png`, `restaurants-filters-az.png`,
+  `restaurants-page-error-az.png`. They are **not generated design mockups**.
+
+## Important limitations — not claimed as complete
+
+- Prism is stateless. It returns one sample Dolma House card and `total=42` regardless
+  of search/filters, and returns `meta.page=1` even when asked for page 2. The client
+  deliberately displays a retry error rather than append the same restaurant
+  forever. Successful multi-page filtering is exercised by deterministic test
+  fakes, NOT proved against a real server. Live integration awaits backend work.
+- The example CDN photo is not guaranteed to resolve; a neutral fallback is used.
+- Native location success/OS permission dialogs have not yet been exercised in this
+  verification run. Permission-denied behavior is covered by widget tests; the
+  plugin and manifest compile on Android. No background location permission exists.
+- iOS build/runtime needs Mac/Xcode and was not tested. With this Flutter-generated
+  Swift Package Manager project, use `BYPASS_PERMISSION_LOCATION_ALWAYS=1 flutter
+  build ios` (per geolocator documentation) for foreground-only plugin compilation.
+- Restaurant details and menu remain named placeholders on this branch. Detail is
+  a separate Week 2 PR; menu implementation is Week 3 and is not added here.
+
+## Repeat locally
+
+In `apps/customer`, start `bun tool/start_mock.mjs` and leave it running. In another
+terminal run `flutter run -d emulator-5554`. No account is required. Press the
+filter icon, enter minimum/maximum AZN, choose a cuisine/discount switch and Apply.
+The mock only validates request/response shape; it does not filter real restaurants.
