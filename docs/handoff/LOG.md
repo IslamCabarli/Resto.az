@@ -1,4 +1,6 @@
-# İslam üçün iş jurnalı
+# Resto iş jurnalı
+
+2026-12-10-dan cari plan və qərar sahibi: Murad (`mmmurto`). Yeganə spesifikasiya `../MASTER_PLAN.md`-dir; aşağıdakı köhnə qeydlər tarixçədir. Yeni tapşırıqlar həmin planın T01–T25 ardıcıllığı ilə aparılır.
 
 2026-12-05: Muradın göndərdiyi müvəqqəti səlahiyyət qaydası ilə açıq app PR-ları `develop`-a birləşdirildi. Bu toplu qeyd əvvəlki PR-ların təhvil tarixçəsini tamamlayır; sonrakı hər PR öz üçsətirlik qeydini əlavə etməlidir. Lokal yoxlamalar Muradın Windows kompüterində AI tərəfindən aparılıb; bunlar müstəqil insan baxışı və ya GitHub CI nəticəsi deyil.
 

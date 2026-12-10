@@ -1,6 +1,8 @@
-# Açıq suallar və yoxlama sərhədləri
+# Tarixi suallar və yoxlama sərhədləri
 
-Tarix: 2026-12-05. `docs/api/openapi.yaml` dəyişdirilməyib. Bu fayl çatışmazlıq və asılılıqları qeyd edir; sənəddə göstərilən ödəniş/SMS/server işlərinə başlanması və ya yeni endpoint icadı demək deyil.
+**2026-12-10 yeniləməsi:** Cari yeganə plan `../MASTER_PLAN.md`-dir. Onun 3-cü bölməsi aşağıdakı Q1–Q8 üçün qərarları verir; qərarlar artıq Muraddadır, İslamın cavabı gözlənilmir. Aşağıdakı mətn 2026-12-05 audit tarixçəsi kimi saxlanılıb, aktiv tapşırıq və ya icazə qaydası deyil. GitHub admin/ownership verilməsi isə master planın 8-ci bölməsində ayrıca insan işi olaraq qalır.
+
+Tarixi qeyd: 2026-12-05. `docs/api/openapi.yaml` dəyişdirilməyib. Bu fayl çatışmazlıq və asılılıqları qeyd edir; sənəddə göstərilən ödəniş/SMS/server işlərinə başlanması və ya yeni endpoint icadı demək deyil.
 
 ## Q1 — main/develop qoruması: admin müdaxiləsi lazımdır
 
