@@ -29,6 +29,12 @@ No backend, contract, application ID, QR/business rules, money representations,
 root README/MASTER/guides, or dependencies were changed by the app worker.
 The lead separately appends the required three-line root LOG entry.
 
+## Published candidate / review
+
+[App Draft PR #17](https://github.com/IslamCabarli/Resto.az/pull/17) depends on [backend Draft PR #16](https://github.com/IslamCabarli/Resto.az/pull/16); both target `develop`, neither is merged. Tested app code snapshot: `8356738`; later publication/review handoff changes are documentation-only.
+
+The broad app review found one P2: trimming raw URLs accepted surrounding whitespace. The added regression reproduced red, then raw whitespace/C0/C1 validation before parsing made both settings green. The lead independently reran analyze and all 102 tests. Focused follow-up found no actionable findings in this fix or the backend bigint-guard fix; all reviews were static, with no independent test/HTTP/device execution. This does not change the user-deferred device gate.
+
 ## Configuration and security
 
 - Main `API_BASE_URL` defaults to `http://10.0.2.2:8000/api/v1` (real backend).
@@ -78,8 +84,10 @@ Final local results (SDK above, in this worktree):
   are the existing nonfatal hit-test warnings for `sort-option-priceAsc` at
   `test/restaurant_list_regression_test.dart:77` and `:121`; they were not hidden
   or changed. No auth/token/body output was logged.
-- `git diff --check`: **PASS**; only announced apps/customer files are changed.
-  No SDK/global PATH/dependency version changes. No Git switch/commit/push/merge.
+- Worker source `git diff --check`: **PASS**. The app worker changed only
+  announced app files; the lead added the separate root LOG publication entry
+  and committed/pushed this Draft. No SDK/global PATH/dependency changes.
+  No merge; actual device acceptance remains pending.
 
 These results do not establish actual backend, device secure storage, SMS, real
 OTP expiry/limits or successful release/profile builds.

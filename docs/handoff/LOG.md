@@ -65,7 +65,7 @@
 - Qeyd/növbəti sərhəd: T02 statusu yekun API PR-si develop-a merge olduqda tamam sayılır; T03 bu eyni söhbətdə ayrıca task-dır. Real auth/logout/SMS/restaurant endpoint-ləri yoxdur, app hələ mock-dadır; migration/dependency/infra dəyişməyib, shared cache/queue və əsas DB dayandırılmayıb. Mövcud app testlərinin qeyri-fatal hit-test warning-ləri qalır; CI T04-dədir.
 
 
-## 2026-12-12 — T03 app/real-auth → develop (Draft candidate; not merged)
+## 2026-12-12 — T03 [PR #17](https://github.com/IslamCabarli/Resto.az/pull/17), app/real-auth → develop (Draft; not merged)
 - Nə edildi: Real main API auth və server-first logout, 401/safe-delete retry və serialized storage yarış qoruması; ayrıca token/cookie daşımayan public discovery client və explicit debug-only mock override əlavə edildi.
 - Necə yoxlandı: Müstəqil rerun flutter analyze təmiz, 102 test (əvvəlki 72 saxlanıb); main/public URL, cari dil, logout 204/401/network/5xx/storage, paralel əməliyyatlar və raw-URL whitespace red→green regression yoxlandı; backend namizədinin real HTTP nəticəsi ayrıca qeyd olunur, Flutter cihaz sübutu kimi təqdim edilmir.
 - Qeyd/növbəti sərhəd: Murad WHPX 80070005-dən sonra cihaz QA-sını təxirə salıb; native fixture hazırlanıb amma icra edilməyib. T03 checkbox açıqdır, Draft merge edilmir; be/auth-otp tələb olunur, discovery T07-yə qədər mock-dur, mövcud iki qeyri-fatal hit-test warning-i saxlanılıb.

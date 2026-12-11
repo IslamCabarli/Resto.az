@@ -2,6 +2,12 @@
 
 Android/iOS only. Flutter 3.50.1 stable, Dart 3.14.0. Application ID: az.resto.customer.
 
+## T03 candidate status
+
+[App Draft PR #17](https://github.com/IslamCabarli/Resto.az/pull/17) depends on [backend Draft PR #16](https://github.com/IslamCabarli/Resto.az/pull/16). Neither is merged; T03 remains unchecked. Local analyze is clean and 102 tests pass. Broad review and focused follow-up have no outstanding actionable findings; reviewers inspected source only, not independent gate runs.
+
+**Device QA is NOT RUN / USER-DEFERRED after WHPX80070005.** All `flutter run`, device build/install, force-stop/restart and native fixture procedures below are future-only, requiring Murad to explicitly resume device QA. Source analysis/unit tests do not prove native secure storage or same-installed-APK persistence. See `verification/t03-real-auth.md`.
+
 ## Run
 
 From this directory (apps/customer):
