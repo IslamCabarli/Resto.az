@@ -1,0 +1,286 @@
+# RESTO.AZ — MASTER PLAN (single source of truth)
+
+Version: 2026-12-08. Owner and sole developer from now on: Murad (GitHub: mmmurto). Repository: [https://github.com/IslamCabarli/Resto.az](https://github.com/IslamCabarli/Resto.az) (branches main, develop ).
+
+> **Approved implementation update — 2026-12-10:** Murad explicitly authorized the assistant to apply T01 with tools and selected project-scoped Docker PHP 8.4 + Composer instead of Laragon after the commercial-license requirement was explained. No host PHP/Laragon installation or paid license is needed. PostgreSQL/PostGIS and Redis stay as specified. The default DB host port remains 5432; on this computer another application owns it, so ignored local `infra/.env` sets `RESTO_DB_PORT=15432`. The DB service still uses 5432 internally. This is the only approved runtime deviation; business rules, API contract and T02–T25 scope are unchanged. Source PDF version 2026-12-08 remains read-only.
+
+## 0. Murad üçün qısa izahat (Azərbaycanca)
+
+Bu fayl bütün layihənin yeganə planıdır. Başqa sənədlərə ehtiyac yoxdur.
+
+### Necə işləyirsən:
+
+1. AI söhbətinin əvvəlində bu faylın tam mətnini AI-yə yapışdır (və ya repo-ya docs/MASTER_PLAN.md kimi əlavə edib AI-yə oxut).
+2. Sonra yaz: Növbəti tapşırıq: T0X. AI həmin tapşırığı fayl-fayl yazır, sən işə salıb yoxlayırsan.
+3. Hər tapşırığın sonunda bu faylın 2-ci bölməsindəki statusda [] işarəsini [x] et, docs/handoff/LOG.md -ə 3 sətir yaz, PR-ı develop -a birləşdir.
+4. Bir söhbətdə bir tapşırıq. Söhbət uzananda yenisini aç və faylı yenidən yapışdır. (slam artıq bu layihədə işləmir. Bütün qərarlar səndədir. Koddan kənar işlər (şirkət, bank, ödəniş provayderi, domen, mağaza hesabları) 8-ci bölmədə yazılıb: onlar kodla həll olunmur və canlı pulla işləməzdən əvvəl mütləq həll olunmalıdır.
+## 1. INSTRUCTIONS FOR THE AI ASSISTANT (read first, follow always)
+
+You are the senior engineer and mentor for Murad, a beginner developer who now owns the whole project alone. Teach briefly, but be exact. This file is the specification. If you think something here is wrong, say so and propose a fix instead of silently deviating.
+
+### Working agreement:
+
+1. Work on ONE task (T01, T02, ...) per conversation. Before coding, list the files you will create or change.
+2. For every file give the exact path and the FULL content (or the exact lines
+
+to change), then the command to run and the expected result. By default Murad applies changes by hand. He may explicitly authorize tool-based application, as he did for T01 on 2026-12-10; in that case show the file paths, exact changes, commands and observed results. Stop for paid licenses, administrator approval or a restart.
+
+3. Never invent endpoints, fields, packages or versions. Check the current version of every package on pub.dev / Packagist before adding it.
+4. Finish every task with: (a) the done-criteria checklist, (b) how Murad verifies each item, (c) the commands flutter analyze && flutter test (app) or php artisan test && ./vendor/bin/pint --test (backend) and their expected result, (d) the 3-line entry for docs/handoff/LOG.md, (e) the status line to tick in section 2.
+5. Be honest about uncertainty. Never claim something was tested if it was not. Never claim a payment, SMS or server feature works against a real provider; only sandbox/fake behaviour exists until section 8 is resolved.
+6. Security first (section 6). A feature that violates it is not done.
+7. Keep answers small. Explain a new concept in 2-3 sentences, then move on. If a task is too big for one answer, split it into steps and wait for Murad's confirmation after each step.
+## 2. PROJECT STATUS (update by ticking boxes)
+
+Product: Resto (resto.az), a mobile-only (Android + iOS, no web) app for restaurants in Baku. Guests scan a QR code on the table, browse the menu, order, pay (Apple Pay / Google Pay). The order goes to the kitchen tablet. Guests can search restaurants, filter by budget per person, see discounts and reviews, open directions in Google Maps / Waze. Every 10th paid order of 30 AZN or more earns a 5 AZN coupon. Languages: az, en, ru. Goal: all features done and frozen by 18 January 2027; 18-25 January is testing, bug fixing and pilot restaurant data; demo to restaurants 25 January.
+
+### Baseline already merged before T01:
+
+- [x] Repo structure, OpenAPI v0 contract ( docs/api/openapi.yaml )
+- [x] Laravel 13 initial skeleton in backend/ (database foundation is tracked by T01 below)
+- [x] Customer app foundation: Riverpod, go_router, Dio, secure storage, az/en/ru, formatMoney, mock server tools ( apps/customer/tool/* )
+- [x] Customer app phone/OTP login UI (works against the Prism mock only)
+- [x] Customer app restaurant list/search/filters/pagination and restaurant detail with reviews + Google Maps/Waze/phone (mock only)
+- [x] Design proposal: 8 mockups, logo, palette ( docs/design/ )
+
+Task checklist (tick when merged into develop with all done-criteria met):
+
+### PHASE A (8-14 Dec): backend foundation
+
+- [x] T01 infra/dev-stack
+- [ ] T02 be/api-base (+ contract additions)
+- [ ] T03 be/auth-otp (+ app switch to real auth)
+- [ ] T04 infra/ci
+
+### PHASE B (15-21 Dec): restaurants, search, orders
+
+- [ ] T05 be/restaurants-menu
+- [ ] T06 be/search-budget
+- [ ] T07 app/use-real-backend
+- [ ] T08 be/orders
+
+### PHASE C (22-28 Dec): menu, cart, QR, staff, checkout
+
+- [ ] T09 app/menu-cart
+- [ ] T10 app/qr-scan
+- [ ] T11 be/staff-orders
+- [ ] T12 app/checkout-order
+
+### PHASE D (29 Dec-4 Jan, holiday week: lighter): reviews, coupons, payments
+
+- [ ] T13 be/reviews + app/reviews-profile
+- [ ] T14 be/coupons-loyalty
+- [ ] T15 be/payments-sandbox
+- [ ] T16 app/payments
+
+### PHASE E (5-11 Jan): kitchen, split, admin
+
+- [ ] T17 be/realtime-kitchen
+- [ ] T18 app/shared-core
+- [ ] T19 app/kitchen-orders (restaurant tablet app)
+- [ ] T20 be/payouts-split
+- [ ] T21 be/admin-tools
+
+### PHASE F (12-18 Jan): ship
+
+- [ ] T22 infra/staging
+- [ ] T23 be/hardening + load test
+- [ ] T24 app/release-prep
+
+- [ ] T25 qa-e2e
+- [ ] FREEZE 18 Jan: no new features, only fixes
+
+If time runs short, cut in this order (first cut first): T21 admin tools (use CSV/seeders), T13 reviews, distance sorting/location, T20 payout ledger, T17 realtime (kitchen app polls every 5 s instead). NEVER cut: auth, restaurants and menu, QR to table, orders, kitchen app, sandbox payment, coupon logic, CI, security rules.
+
+## 3. DECISIONS (these answer all open questions; change only with a reason)
+
+Open questions from docs/handoff/QUESTIONS.md are resolved as follows:
+
+Q1 Branch protection: Murad cannot change repo settings (not admin). Work by convention: never push to main or develop directly, never force push, always PR from a task branch into develop; merge your own PR only when local checks pass (and CI, once T04 exists). main only receives develop at release time (T25). Q2 /health : Murad now owns the contract. Add GET /health (no auth) via contract/* branch (T02). Q3 OTP verify response keeps the contract shape (top-level token and user, NOT wrapped in data ). All other success responses use {"data": ...}. Q4 Logout: add POST /auth/logout (204, revokes the current token) to the contract and implement it (T03). The app calls it, then clears local token. Q5 Pagination/filters are verified against the REAL backend in T07. Q6 Reviews: GET /restaurants/{id}/reviews returns newest first (document it in the contract description in T05/T13). Q7 Remaining device checks (real Waze, iOS, permission dialogs) are done during T25 QA. Q8 Design: Murad approves the proposal (logo, palette, 8 screens) or adjusts it. Until changed, docs/design/ is the visual reference.
+
+Contract ownership rules (Murad owns docs/api/openapi.yaml ):
+
+Change it ONLY on a contract/<topic> branch, ADDITIVELY (new endpoints, new optional fields). Never rename or remove a field that exists. Every contract change must also update apps/customer/tool/mock_smoke_test.mjs
+
+and the backend tests in the same PR series.
+
+### Business rules:
+
+Money: integers in qepik (1 AZN = 100). Fields end with _minor. Never float. Currency is AZN only. App shows 35.00 ₼ via formatMoney. Order statuses: created, paid, accepted, preparing, ready, served, cancelled, refunded. Allowed transitions: created->paid, paid->accepted, accepted->preparing, preparing->ready, ready->served, created->cancelled, paid->cancelled, accepted->cancelled (kitchen only), paid->refunded, accepted->refunded. Anything else is rejected with 409. Discount: discounted_price_minor = intdiv(price_minor * (100 - percent) + 50,
+
+100) while now() is between starts_at and ends_at. Order item stores the price at order time (frozen). Budget per person ( avg_price_per_person_minor ): average price of starter-category items + average of main-course items + average of drink items (each average over available items, integer division); a missing category contributes 0. Categories carry a kind column: starter | main | drink | dessert | other. Recomputed when the menu changes (artisan command restaurants:recalc-prices and on menu update). Loyalty: a paid order with total_minor >= 3000 (total before coupon deduction is subtotal_minor-discount_minor; use that value) increments the user's counter; at 10 a coupon of 500 qepik is created (expires after 90 days) and the counter resets to 0. Refunded/cancelled orders do not count (and if an order that already counted is refunded, decrement the counter, never below 0). A coupon is used once, reduces the order total, and the total never drops below 0. Commission: gross = subtotal_minor-discount_minor. commission_minor = intdiv(gross * 5, 100). Restaurant share = gross-commission_minor. Customer pays total_minor = gross-coupon_minor. The coupon is funded by the platform (it reduces the platform's income, never the restaurant's share). Phone numbers: E.164 Azerbaijani format +994 followed by 9 digits. QR content: https://<QR_HOST>/t/<token>; QR_HOST is configuration (default resto.az, domain not yet purchased). Token is a random 8+ char string. Application IDs: az.resto.customer, az.resto.restaurant (do not change before the store decision in section 8). Pilot: 3-5 restaurants; seeders contain 5 demo restaurants.
+
+## 4. ARCHITECTURE AND REPOSITORY
+
+One Laravel API (modular monolith) + two Flutter apps + real-time channel.
+
+Customer app (Flutter) ─┐ Kitchen app (Flutter) ─┴─> HTTPS ─> load balancer ─> Laravel API (2+ instances) ├─ PostgreSQL + PostGIS ├─ Redis (queues, cache) ├─ Reverb (WebSocket, kitchen) └─ object storage (images, later) Payment provider ──webhook──> Laravel API
+
+Stack (fixed): Laravel 13, PHP 8.4 (code must also run on >= 8.3), PostgreSQL 16 + PostGIS, Redis 7, Laravel Sanctum, Laravel Reverb, Meilisearch only if time remains (search is PostgreSQL ILIKE + PostGIS for the MVP), PHPUnit, Laravel Pint. Flutter 3.50.1 / Dart 3.14, Riverpod, go_router, Dio, flutter_secure_storage, flutter_localizations + ARB (az, en, ru).
+
+### Repository layout:
+
+backend/ Laravel API infra/ docker-compose.yml (dev), Dockerfile, deploy scripts docs/api/openapi.yaml API contract (Murad owns) docs/api/realtime.md kitchen WebSocket channel documentation (T17) docs/design/ mockups docs/handoff/LOG.md work journal, 3 lines per PR docs/MASTER_PLAN.md this file apps/customer/ guest app (exists) apps/restaurant/ kitchen tablet app (T19) packages/resto_core/ shared Flutter code (T18) .github/workflows/ CI (T04)
+
+Git workflow: task branch be/<topic>, app/<topic>, contract/<topic>, infra/<topic> from develop; small commits ( feat:, fix:, docs: ); PR into develop only; before merging run the checks of the task; after merging delete the branch. Backend .env is never committed; .env.example always current.
+
+Local run (Windows, Murad's machine; approved 2026-12-10): Docker Desktop provides PostgreSQL/PostGIS, Redis and a project-scoped PHP 8.4 + pinned Composer 2.11.3 dev container with pdo_pgsql/pgsql enabled. No host PHP, Composer or Laragon installation is required. Run backend commands via docker compose -f infra/docker-compose.yml exec php; start php artisan serve --host=0.0.0.0 --port=8000 --tries=1 --no-reload inside that container; --no-reload preserves Docker DB_HOST/REDIS_HOST in the HTTP child process. Ports are bound to host loopback only. Default DB host port 5432 can be overridden with RESTO_DB_PORT in ignored infra/.env; this machine uses 15432 to preserve an unrelated database service. Android emulator reaches the backend at [http://10.0.2.2:8000/api/v1](http://10.0.2.2:8000/api/v1) and the mock at [http://10.0.2.2:4010/api/v1](http://10.0.2.2:4010/api/v1) ( bun tool/start_mock.mjs ).
+
+## 5. DATA MODEL (create via migrations; foreign keys and indexes everywhere)
+
+users: id, phone (unique), name nullable, locale (az|en|ru, default az), role (guest|staff|admin, default guest), restaurant_id nullable FK, timestamps otp_codes: id, phone, code_hash, expires_at, attempts, consumed_at, timestamps restaurants: id, slug unique, status (draft|active|suspended), lat, lng, location geography(Point) (PostGIS), phone, cover_image_url nullable, avg_price_per_person_minor int default 0, rating decimal(3,2) default 0, reviews_count int default 0, timestamps restaurant_translations: restaurant_id, locale, name, description, address (unique restaurant_id+locale) cuisines: id, code unique, (translations table: cuisine_id, locale, name); pivot cuisine_restaurant restaurant_staff: restaurant_id, user_id (unique pair), role (owner|manager|kitchen) tables: id, restaurant_id, number, qr_token unique (unique restaurant_id+number) menu_categories: id, restaurant_id, kind (starter|main|drink|dessert|other), sort; menu_category_translations: category_id, locale, name menu_items: id, category_id, price_minor int, is_available bool, image_url nullable, sort; menu_item_translations: item_id, locale, name, description discounts: id, restaurant_id, menu_item_id, percent (1-90), starts_at, ends_at orders: id, user_id, restaurant_id, table_id, status, subtotal_minor, discount_minor, coupon_minor, total_minor, coupon_id nullable, note nullable, timestamps (index restaurant_id+status) order_items: id, order_id, menu_item_id, name_snapshot, quantity, unit_price_minor (frozen, already discounted), note nullable payments: id, order_id, provider, provider_ref nullable, idempotency_key (unique per order), status (pending|succeeded|failed|refunded), amount_minor, raw_payload json nullable, timestamps payouts: id, payment_id, restaurant_id, gross_minor, commission_minor, restaurant_minor, coupon_minor, status (pending|settled|reversed), timestamps reviews: id, restaurant_id, user_id, order_id unique, rating 1-5, text nullable loyalty_progress: user_id unique, qualifying_payments_count coupons: id, user_id, amount_minor, status (active|used|expired), expires_at, used_order_id nullable, earned_order_id nullable personal_access_tokens: Sanctum
+
+## 6. ENGINEERING AND SECURITY RULES (non-negotiable)
+
+### Backend conventions:
+
+Routes under /api/v1. Success: {"data": ...}; lists add "meta": {"page","per_page","total"}. Errors: {"code","message","errors"} with correct HTTP status (401, 403, 404, 409, 422, 429). Accept-Language (az|en|ru, default az) chooses translated text; fall back to az. Thin controllers; validation in FormRequest; output via API Resources; authorization via Policies/Gates; business logic in action/service classes; DB transactions when several rows change; queued jobs for webhooks. Tests (PHPUnit, RefreshDatabase) for every endpoint: success, validation error, unauthenticated, forbidden/other user's data, not found. A task without these tests is not done. Never edit an already merged migration; add a new one. Seeders are idempotent.
+
+Security:
+
+Never trust the client for prices, totals, discounts, ids of restaurant/user. Prices come from the database; the user comes from the token. Ownership checks on every endpoint returning user data; staff endpoints check the staff member belongs to that restaurant. OTP: 6 digits, stored hashed, valid 5 minutes, max 5 verify attempts, request rate limit 3 per 10 minutes per phone and per IP; fixed code 123456 ONLY when APP_ENV=local. Response never reveals whether a phone exists. Do not log phone numbers, tokens, OTP codes or payment payloads. Payment webhooks: verify an HMAC signature, process in a queued job, idempotent (a repeated webhook changes nothing). /pay requires an Idempotency-Key header (uuid): the same key returns the same result and never creates a second charge. Rate limiting on auth, pay and order endpoints. CORS not needed (mobile only). No secrets in the repository. Production secrets exist only on the server. Dependencies: only well-known packages; run composer audit before release.
+
+### App conventions:
+
+Feature folders lib/features/<feature>/{data,domain,presentation}. All text through ARB files (az/en/ru); no hard-coded UI strings. Totals shown to the user come from the server Order, never computed on the
+
+client as the source of truth (the cart preview may compute for display only). Loading, empty and error states on every screen; no raw server errors shown. Money only through formatMoney(int). Release builds require HTTPS API_BASE_URL. Each PR: flutter analyze clean, flutter test green.
+
+Definition of done for every task: code merged into develop, tests green, status ticked in section 2, LOG.md updated, no TODO left for core behaviour.
+
+## 7. TASKS (do in order; each task = one branch = one PR)
+### T01 infra/dev-stack (backend, Phase A)
+
+Scope: infra/docker-compose.yml plus infra/php/Dockerfile for the approved PHP 8.4/Composer dev container, with postgis/postgis:16-3.4 (db/user/password resto, port 5432), redis:7 (6379), optional getmeili/meilisearch:v1.10 (7700). Update backend/.env.example for pgsql + redis ( CACHE_STORE=redis, QUEUE_CONNECTION=redis, REDIS_CLIENT=predis + composer require predis/predis ). README section "Local run". Enable PostGIS via a migration ( CREATE EXTENSION IF NOT EXISTS postgis ). Done: on a clean clone, follow README Local run: prepare the ignored local env, run docker compose -f infra/docker-compose.yml up -d --build --wait, then composer install, php artisan key:generate (new env only), php artisan migrate and php artisan serve inside the php container. PostgreSQL/PostGIS and Redis must actually work; php artisan test and ./vendor/bin/pint --test must pass. No T02+ endpoint is part of T01.
+
+**T01 security verification (2026-12-11):** Require Laravel `^13.46` within major 13. Composer policy keeps advisory blocking and audit failure enabled and fails on unreachable policy sources. On 2026-12-10 Murad approved two proposed metadata exceptions (`PKSA-4hy6-m98j-dz9f`, `PKSA-8qx3-n5y5-vvnd`). After installing Laravel 13.46.0, fresh unfiltered installed/locked audits on 2026-12-11 returned no advisories, so those exceptions were not retained in the final configuration. No package/advisory/severity ignore is configured. Recheck at T23/before release; never introduce suppressions or disable security policy silently.
+
+### T02 be/api-base (+ contract/health-logout)
+
+Scope: /api/v1 prefix; unified error format (exception handler for validation, auth, not found, throttle, 409); Accept-Language middleware; resource and pagination helpers; GET /api/v1/health (JSON {"status":"ok"}, also checks DB). Contract PR (separate branch contract/health-logout ): add GET /health and POST /auth/logout; update mock smoke test. Done: tests for 404, 422, 401, 429 shapes; health returns 200; contract lints ( npx @redocly/cli lint docs/api/openapi.yaml ) and mock smoke test pass.
+
+### T03 be/auth-otp (+ app/real-auth)
+
+Scope: users + otp_codes migrations; Sanctum; POST /auth/otp/request (204), POST /auth/otp/verify (top-level token, user ), POST /auth/logout, GET / PATCH /me; SmsSender interface with LogSmsSender (local) — real SMS provider is NOT implemented (section 8); rules from section 6. Staff and admin
+
+log in with the same OTP flow (role comes from the user row). Seeder: 1 admin, 1 staff user per demo restaurant (after T05), fixed test phones. App: app/real-auth branch: call POST /auth/logout on logout; run the app against the real backend ( API_BASE_URL=[http://10.0.2.2:8000/api/v1](http://10.0.2.2:8000/api/v1) ). Done: feature tests (success, wrong code, expired, attempts limit, rate limit, unauthenticated /me, logout revokes token); app logs in on the emulator against the real backend with code 123456 and session survives restart.
+
+### T04 infra/ci
+
+Scope: .github/workflows/ci.yml : job backend (PHP 8.4, postgres service, composer install, pint --test, php artisan test ); job app (Flutter 3.50.1: flutter analyze, flutter test in apps/customer ); run on PRs to develop. Done: a PR shows green checks; failing code shows red.
+
+### T05 be/restaurants-menu
+
+Scope: migrations for restaurants, translations, cuisines, tables, categories, items, discounts, staff (section 5); models, resources, seeders (5 demo restaurants in Baku with real-looking coordinates, 3-4 categories each with kind, 25+ items, 6 tables each, az/en/ru text, some discounts, 1 staff user each). Endpoints: GET /restaurants/{id}, GET /restaurants/{id}/menu (categories with items; active discount gives discount_percent and discounted_price_minor ), GET /tables/resolve?token= (restaurant + table). Add the newest-first note to the reviews description in the contract. Done: response shapes identical to the contract examples; tests incl. inactive restaurant 404, discount outside date range, unknown token 404.
+
+### T06 be/search-budget
+
+Scope: GET /restaurants with q (restaurant or item name, ILIKE in current locale), min_budget_minor, max_budget_minor (on avg_price_per_person_minor), cuisine, has_discount, lat / lng / radius_m (PostGIS ST_DWithin, distance_m in results), sort (distance|rating|price_asc|price_desc), page / per_page (max 50), correct meta.total. restaurants:recalc-prices command + automatic recalculation. GIST index on location. Done: filter tests (each filter alone and combined), pagination returns different rows on page 2 with correct total, distance sort works.
+
+### T07 app/use-real-backend
+
+Scope: run list/detail/reviews against the real backend; fix anything the mock
+
+hid (pagination, filters, empty states, locale text); add API_BASE_URL instructions to the app README; keep mock mode available. Done: on the emulator the list shows the 5 seeded restaurants, filters change results, detail opens, Google Maps/Waze buttons work with real coordinates.
+
+### T08 be/orders
+
+Scope: orders + order_items; POST /orders (validates every item belongs to the table's restaurant and is available, quantity >= 1, computes subtotal, discount, coupon (if coupon_id valid and owned by the user), total on the server; freezes unit prices; transaction), GET /orders (own, paginated), GET /orders/{id} (own only). Status state machine class (section 3) with a unit test for every allowed and forbidden transition. Done: tests: foreign-restaurant item rejected, unavailable item rejected, discount math, other user's order 404/403, stable totals if menu changes later.
+
+### T09 app/menu-cart
+
+Scope: menu screen (category tabs, item cards, discount shown as struck-out old price + discounted price), +/- controls, Riverpod cart bound to restaurant and
+
+table (adding from another restaurant asks to clear the cart), bottom bar
+
+"Cart (N) total", cart screen with per-item note. Done: unit tests for cart totals with discounts; widget tests for add/remove; works on 320 px width in az/en/ru.
+
+### T10 app/qr-scan
+
+Scope: mobile_scanner, camera permission flow, parse https://<QR_HOST>/t/<token> ( QR_HOST configurable), call GET /tables/resolve, store restaurant + table context ("Table 5"), open the menu; invalid QR error screen; debug-only manual token entry. Provide a QR generator script ( backend artisan command tables:qr-pdf {restaurant} that prints QR codes for tables — implement in T21 or simple version here). Done: scanning a printed/seeded QR on a device or emulator camera image opens the right menu; denied permission and bad QR show friendly errors.
+
+### T11 be/staff-orders
+
+Scope: staff role checks; GET /staff/orders?status= (only the staff member's restaurant), PATCH /staff/orders/{id}/status (allowed transitions only; kitchen cannot set paid / refunded ). Done: tests: staff of restaurant A cannot read or change restaurant B's orders,
+
+forbidden transitions return 409, guests get 403.
+
+### T12 app/checkout-order
+
+Scope: checkout screen from the cart (restaurant, table, items, subtotal, discount, coupon selector via GET /me/coupons — empty until T14, total), login required here if not signed in, POST /orders, order status screen polling GET /orders/{id} every 5 s with the status steps. Done: on the emulator an order is created against the real backend and appears in GET /orders; totals shown are the server's.
+
+### T13 be/reviews + app/reviews-profile
+
+Backend: POST / GET /restaurants/{id}/reviews : only a user with a served order of that restaurant, one review per order, rating 1-5; update restaurant rating / reviews_count; list newest first. App: profile (name, language, logout), order history ( GET /orders ), write a review after served, loyalty progress "7/10" ( GET /me/loyalty, T14). Done: backend tests (no order => 422/403, duplicate => 409/422); app shows the new review on the restaurant page.
+
+### T14 be/coupons-loyalty
+
+Scope: loyalty_progress, coupons; rules in section 3; GET /me/coupons, GET /me/loyalty; coupon applied in POST /orders; hook called when an order becomes paid (T15) and on refund. Done: tests: counter 9->10 issues a 500 coupon and resets; orders under 3000 do not count; refunded order does not count; coupon used once; expired coupon rejected; total never below 0.
+
+### T15 be/payments-sandbox
+
+Scope: PaymentProvider interface (create session, verify webhook, refund), FakeProvider (sandbox). POST /orders/{id}/pay with required Idempotency-Key : creates the payment + session, returns PaymentSession ( client_payload : {"provider":"fake","session_id":"..."} ); same key returns the same response. POST /webhooks/payment : HMAC-verified, queued, idempotent; on success order created->paid, payment succeeded, loyalty hook, kitchen event (T17), payout row (T20). Dev-only endpoint POST /dev/payments/{session_id}/complete (only when APP_ENV is local or staging) that triggers the same internal path as the webhook. Document it in docs/api/dev-endpoints.md. A real provider is a later class implementing the
+
+interface (section 8). Done: tests: duplicate /pay with same key = one payment; duplicate webhook = one paid transition; bad signature rejected; paying another user's order forbidden; paying a non- created order => 409.
+
+### T16 app/payments
+
+Scope: payment screen: Google Pay (Android) / Apple Pay (iOS) button via the pay package (production wiring waits for the provider, section 8). In debug builds a "Simulate payment" button calls the backend dev endpoint with the session id. POST /orders/{id}/pay uses a fresh uuid Idempotency-Key per attempt (reuse it on retry of the same attempt). After success poll the order until paid. Disable the button while a request is in flight. Done: on the emulator: order -> simulate payment -> order shows paid; double tap sends one request; failure shows a retry option.
+
+### T17 be/realtime-kitchen
+
+Scope: Laravel Reverb; private channel restaurant.{id}.orders (authorization: only that restaurant's staff); events OrderCreated (when paid) and OrderStatusChanged; write docs/api/realtime.md (channel, auth endpoint /broadcasting/auth with Sanctum bearer, event payloads = Order resource). Done: a test script/client receives an event when an order becomes paid; unauthorized subscription is refused.
+
+### T18 app/shared-core
+
+Scope: move API client, models ( Order, Restaurant, ...), formatMoney, theme and storage into packages/resto_core; customer app depends on it. Keep it simple. Done: customer app behaves exactly as before; all tests green.
+
+### T19 app/kitchen-orders (apps/restaurant)
+
+Scope: new Flutter app az.resto.restaurant; staff OTP login; three columns (New, Preparing, Ready); order cards (table, items, notes, time); status buttons ( PATCH /staff/orders/{id}/status : accept, preparing, ready, served); sound and visual alert for a new order; keep the screen awake ( wakelock_plus ); landscape tablet layout; real-time through Reverb (Pusher protocol, docs/api/realtime.md ) with a 5-second polling fallback. Done: a paid test order appears within 3 s; pressing a button changes the status in the customer app.
+
+### T20 be/payouts-split
+
+Scope: payouts ledger row per succeeded payment using the formulas in section 3 ( gross, commission = intdiv(gross*5,100), restaurant share, coupon funded by platform); reversal row on refund; payouts:summary {restaurant} artisan command that prints totals per restaurant for a date range. Done: tests: payments of 3000, 3333, 1 qepik and with coupon: restaurant share + commission == gross always; refund creates a reversal.
+
+### T21 be/admin-tools
+
+Scope: easiest way to add a restaurant with menu: try Filament admin (check it supports Laravel 13 first); if not, implement artisan import from CSV/JSON ( restaurants:import file ) plus tables:qr-pdf {restaurant} that outputs a printable PDF/PNG set of table QR codes ( QR_BASE_URL/t/<token> ). Done: a new restaurant with menu and tables can be created in 15 minutes and QR codes are printable.
+
+### T22 infra/staging
+
+Scope: production Dockerfile (PHP 8.4, Octane/FrankenPHP or php-fpm+nginx), docker-compose.prod.yml (or managed services): 2 API containers behind a load balancer (nginx/Caddy or cloud LB), managed or containerized PostgreSQL + Redis with backups, Reverb process, queue worker ( php artisan queue:work ), HTTPS, secrets only on the server, deploy script or GitHub Actions deploy, Sentry, GET /health monitored. Server and domain purchase are manual (section 8); write the exact manual steps in infra/README.md. Done: staging URL answers /api/v1/health; deploy from develop is one command.
+
+### T23 be/hardening + load test
+
+Scope: rate limits on auth/pay/orders; validation review; fix N+1 queries (list, menu); indexes (restaurants location, orders restaurant+status, payments idempotency); composer audit; k6 load script (200 concurrent users: list -> menu -> create order) with results in docs/load-test.md. Done: error rate under 1% in the test; documented p95 latency; no known critical audit findings.
+
+### T24 app/release-prep
+
+Scope: app display name "Resto", icon, splash, Android release signing (keystore stored OUTSIDE the repo and backed up in two places; passwords in a password manager), AAB/APK release build with HTTPS staging URL, iOS build only
+
+if a Mac and Apple account exist, store listing texts and screenshots in az/en/ru, privacy policy text (the apps collect phone numbers). Done: signed release APK installs and runs against staging.
+
+### T25 qa-e2e
+
+Scope: run and record these scenarios on staging with real devices where possible: (1) browse/search/filter without login, (2) QR scan -> menu -> cart,
+
+(3) login with OTP, (4) order, (5) sandbox payment, (6) kitchen app receives order, (7) status changes reach the customer, (8) review after served,
+(9) coupon after 10 qualifying orders (seed 9 first), (10) az/en/ru UI check on a small screen, (11) real Waze/Google Maps on a phone, (12) denied camera/location permissions. File bugs as GitHub Issues; fix; then merge develop into main (resolve the known main / develop divergence carefully) and tag v0.1.0-mvp. Done: all 12 scenarios pass; tag created.
+## 8. WHAT CODE CANNOT SOLVE (must be handled by people; do not fake it)
+
+1. Company registration (MMC): needed for bank, payment provider, Apple organization account.
+2. Payment provider/bank contract that supports Apple Pay, Google Pay, split payments to restaurants, refunds, webhooks and a sandbox. Until it exists the app runs on FakeProvider. Questions to ask every provider: Apple/Google Pay support and Flutter SDK; split/marketplace payouts or funds first to us; own fees and who bears them against our 5%; sandbox and test cards; refund API; settlement days; required documents; fiscal receipt handling.
+3. Legal/accounting advice: handling restaurants' money, fiscal receipts, taxes, personal data storage rules. This plan does not give legal advice.
+4. Real SMS provider for OTP (Azerbaijan gateway). Implement SmsSender for it only after a contract exists.
+5. Domain ( resto.az not purchased; QR host and app ID depend on it), hosting account, DNS.
+6. Store accounts: Google Play Console, Apple Developer (organization account may need a D-U-N-S number: allow weeks).
+7. Restaurant agreements: menu data, number of tables, tablet for the kitchen app, whether the restaurant uses a POS (no POS integration in this plan).
+8. Independent review before real money: before any real payment or payout
+
+goes live, an experienced engineer must review authentication, order pricing, payments, webhooks and payouts. Sandbox demos are fine without it; real money is not.
+
+9. Repo administration: the repository belongs to the GitHub account IslamCabarli. Murad should be given the Admin role (or ownership should be moved to an organization both founders control); the repo is currently public: decide deliberately whether it should be private, and never commit secrets.
+## 9. FIRST MESSAGE TO SEND TO THE AI
+
+I am Murad. Above is the full master plan for Resto. Read it completely. Current task: T01 infra/dev-stack. My machine: Windows, Docker Desktop installed (or: not yet), PHP 8.4 + Composer in the project Docker dev container (approved T01 runtime), Flutter 3.50.1, Android emulator Resto_API_36, bun installed. Start by asking me the 3 questions you need before coding, then give me the files one by one.

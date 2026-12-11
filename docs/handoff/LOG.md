@@ -1,4 +1,6 @@
-# İslam üçün iş jurnalı
+# Resto iş jurnalı
+
+2026-12-10-dan cari plan və qərar sahibi: Murad (`mmmurto`). Yeganə spesifikasiya `../MASTER_PLAN.md`-dir; aşağıdakı köhnə qeydlər tarixçədir. Yeni tapşırıqlar həmin planın T01–T25 ardıcıllığı ilə aparılır.
 
 2026-12-05: Muradın göndərdiyi müvəqqəti səlahiyyət qaydası ilə açıq app PR-ları `develop`-a birləşdirildi. Bu toplu qeyd əvvəlki PR-ların təhvil tarixçəsini tamamlayır; sonrakı hər PR öz üçsətirlik qeydini əlavə etməlidir. Lokal yoxlamalar Muradın Windows kompüterində AI tərəfindən aparılıb; bunlar müstəqil insan baxışı və ya GitHub CI nəticəsi deyil.
 
@@ -46,3 +48,8 @@
 - Nə edildi: Hər PR üçün üçsətirlik təhvil qeydi və açıq suallar ayrıca sənəd PR-ı ilə təqdim edildi: https://github.com/IslamCabarli/Resto.az/pull/12.
 - Necə yoxlandı: Birləşmiş develop üzərində analyze təmiz, 72 test; bu PR yalnız iki docs/handoff faylına toxunur; main SHA və backend/infra/OpenAPI dəyişməzliyi yoxlanıb.
 - İslama sual: Əvvəl Q1-dəki admin qorumasını, sonra Q2–Q8-dəki kontrakt/dizayn/cihaz suallarını həll et; backend növbəsi hələ başlanmayıb.
+
+## 2026-12-11 — T01, infra/dev-stack → develop
+- Nə edildi: Canonical master plan və Murad ownership uyğunlaşdırıldı; Docker PHP 8.4/Composer 2.11.3, PostgreSQL/PostGIS, Redis/Predis, təhlükəsiz yeni migration və lokal cache/queue yoxlama aləti əlavə edildi; Laravel 13.46.0-a yeniləndi.
+- Necə yoxlandı: Təmiz checkout, yeni env/vendor/volume-lar; PHP 11 test/27 assertion, Pint 30 fayl; real DB/PostGIS/cache/queue və HTTP 200; ayrı probe DB-də rollback geometry-ni qorudu; Composer validate və istisnasız installed/locked audit 0; Flutter analyze təmiz, 72 test keçdi.
+- Qeyd/növbəti sərhəd: T02 yeni söhbətdədir; app/OpenAPI və əvvəlki migration-lar dəyişməyib, real SMS/ödəniş yoxdur. Mövcud app widget testində qeyri-fatal hit-test xəbərdarlığı görünür; GitHub admin/branch protection ayrıca insan addımıdır.

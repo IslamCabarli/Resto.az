@@ -1,47 +1,37 @@
-<laravel-boost-guidelines>
-# Laravel Application
+# Resto Laravel backend workspace instructions
 
-This repository contains a Laravel application. Complete the following setup before working on the user's request.
+The current specification and task status are in `../docs/MASTER_PLAN.md`.
+Murad (`mmmurto`) is the sole developer. Historical handoff questions are not the current plan.
 
-## Prerequisites
+## Approved local runtime (2026-12-10)
 
-Verify that PHP and Composer are available:
+Murad explicitly approved project-scoped Docker PHP 8.4 + Composer instead of Laragon.
+Use `../infra/docker-compose.yml`; no host PHP installation is required.
+Do not run the old PHP 8.5 bootstrap installer or automatically add Laravel Boost.
+Those generated bootstrap instructions conflicted with the approved master plan.
 
-```sh
-php -v
-composer -V
-```
-
-If either command is unavailable, detect the user's operating system and install the prerequisites with the appropriate command:
-
-macOS:
+From the repository root, verify the actual runtime before backend work:
 
 ```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
+docker compose -f infra/docker-compose.yml exec -T php php -v
+docker compose -f infra/docker-compose.yml exec -T php composer --version
 ```
 
-Windows PowerShell:
+## Task and quality rules
 
-```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://php.new/install/windows/8.5'))
-```
-
-Linux:
+- Work on one master-plan task at a time. T01 is development infrastructure only; do not implement T02+ endpoints in it.
+- Start the task branch from develop and open a PR into develop only. Never push directly to develop/main or force push.
+- Keep Laravel 13 and PHP 8.4; new application code must also be compatible with PHP 8.3.
+- Check Packagist before adding a dependency. Keep dependency changes project-scoped.
+- Keep Composer advisory blocking and audit failure enabled; do not add package/advisory/severity ignores silently. T01 Laravel 13.46 passed a fresh unfiltered audit, so the two previously proposed metadata exceptions were not retained. Recheck dependencies before release.
+- Never edit a merged migration. Add a new migration. Never commit .env, keys, tokens or real payment/SMS credentials.
+- API changes require an additive contract/<topic> PR series as specified by the master plan. T01 does not change OpenAPI.
+- Run the backend gates before merging:
 
 ```sh
-/bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
+docker compose -f infra/docker-compose.yml exec -T php php artisan test
+docker compose -f infra/docker-compose.yml exec -T php ./vendor/bin/pint --test
 ```
 
-After installation, ask the user to restart their terminal. If the agent needs the restarted shell to continue, ask the user to reopen their terminal and rerun their original prompt.
-
-## Agent Setup
-
-Install Laravel Boost from the application root before making application changes:
-
-```sh
-composer require laravel/boost --dev
-php artisan boost:install
-```
-
-Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
-</laravel-boost-guidelines>
+Update the master-plan checkbox and add the three-line handoff LOG entry when the task is genuinely complete.
+Do not claim provider, SMS, payment, deployment or device checks that were not performed.
