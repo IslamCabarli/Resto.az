@@ -4,6 +4,8 @@ Version: 2026-12-08. Owner and sole developer from now on: Murad (GitHub: mmmurt
 
 > **Approved implementation update — 2026-12-10:** Murad explicitly authorized the assistant to apply T01 with tools and selected project-scoped Docker PHP 8.4 + Composer instead of Laragon after the commercial-license requirement was explained. No host PHP/Laragon installation or paid license is needed. PostgreSQL/PostGIS and Redis stay as specified. The default DB host port remains 5432; on this computer another application owns it, so ignored local `infra/.env` sets `RESTO_DB_PORT=15432`. The DB service still uses 5432 internally. This is the only approved runtime deviation; business rules, API contract and T02–T25 scope are unchanged. Source PDF version 2026-12-08 remains read-only.
 
+> **Approved workflow update — 2026-12-11:** Murad explicitly requested that T02 and subsequent sequential tasks stay in this same conversation so the discussion/error history remains together. This supersedes the PDF's one-task-per-conversation/new-chat rule only. Work on one task at a time; separate task/contract branches and checked PRs into `develop`, task scope, status and three-line LOG entries remain mandatory. T02 may be applied with tools following this direct continuation request. The source PDF remains unchanged.
+
 ## 0. Murad üçün qısa izahat (Azərbaycanca)
 
 Bu fayl bütün layihənin yeganə planıdır. Başqa sənədlərə ehtiyac yoxdur.
@@ -13,17 +15,17 @@ Bu fayl bütün layihənin yeganə planıdır. Başqa sənədlərə ehtiyac yoxd
 1. AI söhbətinin əvvəlində bu faylın tam mətnini AI-yə yapışdır (və ya repo-ya docs/MASTER_PLAN.md kimi əlavə edib AI-yə oxut).
 2. Sonra yaz: Növbəti tapşırıq: T0X. AI həmin tapşırığı fayl-fayl yazır, sən işə salıb yoxlayırsan.
 3. Hər tapşırığın sonunda bu faylın 2-ci bölməsindəki statusda [] işarəsini [x] et, docs/handoff/LOG.md -ə 3 sətir yaz, PR-ı develop -a birləşdir.
-4. Bir söhbətdə bir tapşırıq. Söhbət uzananda yenisini aç və faylı yenidən yapışdır. (slam artıq bu layihədə işləmir. Bütün qərarlar səndədir. Koddan kənar işlər (şirkət, bank, ödəniş provayderi, domen, mağaza hesabları) 8-ci bölmədə yazılıb: onlar kodla həll olunmur və canlı pulla işləməzdən əvvəl mütləq həll olunmalıdır.
+4. [2026-12-11 təsdiqli dəyişiklik] Tapşırıqları eyni söhbətdə ardıcıl davam etdir; bir anda yalnız bir tapşırıq üzərində işlə. Söhbəti dəyişmək tələb olunmur; ayrıca branch/PR və LOG tarixçəsi saxlanılır. (slam artıq bu layihədə işləmir. Bütün qərarlar səndədir. Koddan kənar işlər (şirkət, bank, ödəniş provayderi, domen, mağaza hesabları) 8-ci bölmədə yazılıb: onlar kodla həll olunmur və canlı pulla işləməzdən əvvəl mütləq həll olunmalıdır.
 ## 1. INSTRUCTIONS FOR THE AI ASSISTANT (read first, follow always)
 
 You are the senior engineer and mentor for Murad, a beginner developer who now owns the whole project alone. Teach briefly, but be exact. This file is the specification. If you think something here is wrong, say so and propose a fix instead of silently deviating.
 
 ### Working agreement:
 
-1. Work on ONE task (T01, T02, ...) per conversation. Before coding, list the files you will create or change.
+1. Work on ONE task (T01, T02, ...) at a time; sequential tasks may stay in the same conversation per Murad's 2026-12-11 approval. Before coding, list the files you will create or change.
 2. For every file give the exact path and the FULL content (or the exact lines
 
-to change), then the command to run and the expected result. By default Murad applies changes by hand. He may explicitly authorize tool-based application, as he did for T01 on 2026-12-10; in that case show the file paths, exact changes, commands and observed results. Stop for paid licenses, administrator approval or a restart.
+to change), then the command to run and the expected result. By default Murad applies changes by hand. He may explicitly authorize tool-based application, as he did for T01 on 2026-12-10 and the in-conversation T02 continuation on 2026-12-11; in that case show the file paths, exact changes, commands and observed results. Stop for paid licenses, administrator approval or a restart.
 
 3. Never invent endpoints, fields, packages or versions. Check the current version of every package on pub.dev / Packagist before adding it.
 4. Finish every task with: (a) the done-criteria checklist, (b) how Murad verifies each item, (c) the commands flutter analyze && flutter test (app) or php artisan test && ./vendor/bin/pint --test (backend) and their expected result, (d) the 3-line entry for docs/handoff/LOG.md, (e) the status line to tick in section 2.
@@ -96,7 +98,7 @@ If time runs short, cut in this order (first cut first): T21 admin tools (use CS
 
 Open questions from docs/handoff/QUESTIONS.md are resolved as follows:
 
-Q1 Branch protection: Murad cannot change repo settings (not admin). Work by convention: never push to main or develop directly, never force push, always PR from a task branch into develop; merge your own PR only when local checks pass (and CI, once T04 exists). main only receives develop at release time (T25). Q2 /health : Murad now owns the contract. Add GET /health (no auth) via contract/* branch (T02). Q3 OTP verify response keeps the contract shape (top-level token and user, NOT wrapped in data ). All other success responses use {"data": ...}. Q4 Logout: add POST /auth/logout (204, revokes the current token) to the contract and implement it (T03). The app calls it, then clears local token. Q5 Pagination/filters are verified against the REAL backend in T07. Q6 Reviews: GET /restaurants/{id}/reviews returns newest first (document it in the contract description in T05/T13). Q7 Remaining device checks (real Waze, iOS, permission dialogs) are done during T25 QA. Q8 Design: Murad approves the proposal (logo, palette, 8 screens) or adjusts it. Until changed, docs/design/ is the visual reference.
+Q1 Branch protection: Murad cannot change repo settings (not admin). Work by convention: never push to main or develop directly, never force push, always PR from a task branch into develop; merge your own PR only when local checks pass (and CI, once T04 exists). main only receives develop at release time (T25). Q2 /health : Murad now owns the contract. Add GET /health (no auth) via contract/* branch (T02). Q3 OTP verify response keeps the contract shape (top-level token and user, NOT wrapped in data ). Other product success responses use {"data": ...}; operational GET /health uses the explicit T02 {"status":"ok"} shape. Q4 Logout: add POST /auth/logout (204, revokes the current token) to the contract and implement it (T03). The app calls it, then clears local token. Q5 Pagination/filters are verified against the REAL backend in T07. Q6 Reviews: GET /restaurants/{id}/reviews returns newest first (document it in the contract description in T05/T13). Q7 Remaining device checks (real Waze, iOS, permission dialogs) are done during T25 QA. Q8 Design: Murad approves the proposal (logo, palette, 8 screens) or adjusts it. Until changed, docs/design/ is the visual reference.
 
 Contract ownership rules (Murad owns docs/api/openapi.yaml ):
 

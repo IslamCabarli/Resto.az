@@ -3,7 +3,9 @@ info:
   title: Resto API
   version: 0.1.0
   description: |
-    resto.az mobil tətbiqləri üçün API kontraktı (v0 draft). Sahibi: İslam.
+    resto.az mobil tətbiqləri üçün API kontraktı (v0 draft). Sahibi: Murad (mmmurto).
+    Health əməliyyat yoxlaması {"status":"ok"} qaytarır; OTP verify top-level token/user saxlayır.
+    Logout kontraktı T02-də əlavə olunur, real token ləğvi T03-də implementasiya edilir.
     Qaydalar:
     - Pul məbləğləri həmişə qəpiklə tam ədəddir (30 AZN = 3000), sahə adları `_minor` ilə bitir.
     - Mətnlər `Accept-Language` başlığındakı dilə görə qayıdır (az, en, ru).
@@ -16,6 +18,8 @@ servers:
   - url: http://localhost:8000/api/v1
     description: Lokal backend
 tags:
+  - name: Health
+    description: Public API və verilənlər bazası əlçatanlığı
   - name: Auth
   - name: Restaurants
   - name: Orders
@@ -26,6 +30,49 @@ security:
   - bearerAuth: []
 
 paths:
+  /health:
+    get:
+      tags: [Health]
+      operationId: getHealth
+      summary: API və verilənlər bazasının işləməsini yoxla
+      description: Public operational endpoint. Returns 200 only after a database query succeeds; no credentials or database internals are exposed.
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: API və verilənlər bazası işləyir
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+              example:
+                status: ok
+        '503':
+          description: Verilənlər bazası müvəqqəti əlçatan deyil; təhlükəsiz xəta cavabı
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        default:
+          description: Digər HTTP xətaları vahid təhlükəsiz xəta formatında qaytarılır
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      operationId: logout
+      summary: Cari giriş tokenini ləğv et
+      description: Revokes only the current bearer token, not other device sessions. Contract added in T02; backend implementation and real revocation tests belong to T03. Prism is stateless and cannot prove token revocation.
+      responses:
+        '204':
+          description: Cari token ləğv edildi; cavab gövdəsi yoxdur
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
   /auth/otp/request:
     post:
       tags: [Auth]
@@ -604,6 +651,15 @@ components:
             $ref: '#/components/schemas/Error'
 
   schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+          example: ok
+
     Error:
       type: object
       required: [code, message]

@@ -6,6 +6,8 @@ const base = process.env.MOCK_BASE_URL ?? 'http://127.0.0.1:4010/api/v1';
 assert.equal(new URL(base).hostname, '127.0.0.1', 'Only a local mock is allowed');
 
 const cases = [
+  ['GET', '/health', 200],
+  ['POST', '/auth/logout', 204],
   ['POST', '/auth/otp/request', 204, { phone: '+994501234567' }],
   ['POST', '/auth/otp/verify', 200, { phone: '+994501234567', code: '123456' }],
   ['GET', '/me', 200],
@@ -38,25 +40,30 @@ function checkMoney(value) {
 }
 
 for (const [method, path, status, body] of cases) {
+  const headers = {
+    'Accept-Language': 'az',
+    'Content-Type': 'application/json',
+    'Idempotency-Key': 'b6781872-a164-4ef3-b64b-cda5a9727575',
+  };
+  // Health is public: do not accidentally rely on the mock bearer header.
+  if (path !== '/health') headers.Authorization = 'Bearer mock-token';
   const response = await fetch(`${base}${path}`, {
     method,
-    headers: {
-      Authorization: 'Bearer mock-token',
-      'Accept-Language': 'az',
-      'Content-Type': 'application/json',
-      'Idempotency-Key': 'b6781872-a164-4ef3-b64b-cda5a9727575',
-    },
+    headers,
     body: body === undefined ? undefined : JSON.stringify(body),
     signal: AbortSignal.timeout(10000),
   });
   const text = await response.text();
   assert.equal(response.status, status, `${method} ${path}: ${text}`);
+  if (status === 204) assert.equal(text, '', `${path}: 204 must have no body`);
   if (text) {
     const json = JSON.parse(text);
     checkMoney(json);
     if (status === 422) {
       assert.equal(typeof json.code, 'string');
       assert.equal(typeof json.message, 'string');
+    } else if (path === '/health') {
+      assert.deepEqual(json, { status: 'ok' });
     } else if (path === '/auth/otp/verify') {
       assert.equal(typeof json.token, 'string');
       assert.ok(json.user);

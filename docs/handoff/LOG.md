@@ -53,3 +53,8 @@
 - Nə edildi: Canonical master plan və Murad ownership uyğunlaşdırıldı; Docker PHP 8.4/Composer 2.11.3, PostgreSQL/PostGIS, Redis/Predis, təhlükəsiz yeni migration və lokal cache/queue yoxlama aləti əlavə edildi; Laravel 13.46.0-a yeniləndi.
 - Necə yoxlandı: Təmiz checkout, yeni env/vendor/volume-lar; PHP 11 test/27 assertion, Pint 30 fayl; real DB/PostGIS/cache/queue və HTTP 200; ayrı probe DB-də rollback geometry-ni qorudu; Composer validate və istisnasız installed/locked audit 0; Flutter analyze təmiz, 72 test keçdi.
 - Qeyd/növbəti sərhəd: T02 yeni söhbətdədir; app/OpenAPI və əvvəlki migration-lar dəyişməyib, real SMS/ödəniş yoxdur. Mövcud app widget testində qeyri-fatal hit-test xəbərdarlığı görünür; GitHub admin/branch protection ayrıca insan addımıdır.
+
+## 2026-12-11 — T02 contract/health-logout → develop
+- Nə edildi: Additive public GET /health və bearer POST /auth/logout kontraktı, health status sxemi və 21-case mock smoke; Muradın göstərişi ilə ardıcıl task-lar eyni söhbətdə saxlanılır, ayrıca branch/PR və scope qaydaları dəyişmir.
+- Necə yoxlandı: Redocly 2.90.0 lint exit 0 (29 warning: 28 baseline + public health 4xx recommendation); bütün köhnə path/component-lər semantik olaraq dəyişməzdir; ayrıca loopback Prism 5.14.2 port 4014-də 21 smoke testi keçdi, yalnız həmin owned proses ağacı bağlandı.
+- Qeyd/növbəti sərhəd: T02 hələ tamam deyil; real health/API bazası be/api-base PR-də, real logout/token revocation T03-dədir. Prism DB yoxlaması və token ləğvini sübut etmir. Bu təsdiq əvvəlki T01 qeydinə aid yeni-söhbət tövsiyəsini əvəz edir.
