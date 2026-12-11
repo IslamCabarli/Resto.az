@@ -47,7 +47,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 
 ### PHASE A (8-14 Dec): backend foundation
 
-- [ ] T01 infra/dev-stack
+- [x] T01 infra/dev-stack
 - [ ] T02 be/api-base (+ contract additions)
 - [ ] T03 be/auth-otp (+ app switch to real auth)
 - [ ] T04 infra/ci

@@ -48,3 +48,8 @@
 - Nə edildi: Hər PR üçün üçsətirlik təhvil qeydi və açıq suallar ayrıca sənəd PR-ı ilə təqdim edildi: https://github.com/IslamCabarli/Resto.az/pull/12.
 - Necə yoxlandı: Birləşmiş develop üzərində analyze təmiz, 72 test; bu PR yalnız iki docs/handoff faylına toxunur; main SHA və backend/infra/OpenAPI dəyişməzliyi yoxlanıb.
 - İslama sual: Əvvəl Q1-dəki admin qorumasını, sonra Q2–Q8-dəki kontrakt/dizayn/cihaz suallarını həll et; backend növbəsi hələ başlanmayıb.
+
+## 2026-12-11 — T01, infra/dev-stack → develop
+- Nə edildi: Canonical master plan və Murad ownership uyğunlaşdırıldı; Docker PHP 8.4/Composer 2.11.3, PostgreSQL/PostGIS, Redis/Predis, təhlükəsiz yeni migration və lokal cache/queue yoxlama aləti əlavə edildi; Laravel 13.46.0-a yeniləndi.
+- Necə yoxlandı: Təmiz checkout, yeni env/vendor/volume-lar; PHP 11 test/27 assertion, Pint 30 fayl; real DB/PostGIS/cache/queue və HTTP 200; ayrı probe DB-də rollback geometry-ni qorudu; Composer validate və istisnasız installed/locked audit 0; Flutter analyze təmiz, 72 test keçdi.
+- Qeyd/növbəti sərhəd: T02 yeni söhbətdədir; app/OpenAPI və əvvəlki migration-lar dəyişməyib, real SMS/ödəniş yoxdur. Mövcud app widget testində qeyri-fatal hit-test xəbərdarlığı görünür; GitHub admin/branch protection ayrıca insan addımıdır.
