@@ -6,7 +6,7 @@ RUN apt-get update \
     && docker-php-ext-install -j"$(nproc)" pdo_pgsql pgsql \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.3 /usr/bin/composer /usr/local/bin/composer
 
 RUN groupadd --gid 1000 resto \
     && useradd --uid 1000 --gid resto --create-home resto \

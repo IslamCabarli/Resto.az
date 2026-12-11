@@ -69,8 +69,10 @@ Gözlənilən: üç servis healthy, Composer asılılıqları quraşdırılır, 
 PHP servisi əvvəlcə boş CLI runtime kimi işləyir. **Healthy olması HTTP serverin başladığı demək deyil.** Serveri ayrıca terminalda başlat:
 
 ```powershell
-docker compose -f infra/docker-compose.yml exec php php artisan serve --host=0.0.0.0 --port=8000
+docker compose -f infra/docker-compose.yml exec php php artisan serve --host=0.0.0.0 --port=8000 --tries=1 --no-reload
 ```
+
+`--no-reload` vacibdir: Laravel-in reload rejimi HTTP child prosesindən Docker-in DB_HOST/REDIS_HOST ayarlarını süzə bilər. Bu flag servis hostlarını saxlayır; `.env` dəyişəndə serveri özün yenidən başlat. `--tries=1` başqa porta səssiz keçidin qarşısını alır.
 
 Gözlənilən: `http://127.0.0.1:8000` Laravel-in lokal başlanğıc səhifəsini açır. Bu, istifadəçi üçün veb məhsul deyil, development yoxlamasıdır. T01-də `/api/v1/health`, auth və restoran endpoint-ləri hələ implementasiya edilməyib; `/health` T02 işidir. Server artıq işləyirsə, ikinci dəfə başlatma.
 
@@ -82,12 +84,23 @@ docker compose -f infra/docker-compose.yml exec -T php php -v
 docker compose -f infra/docker-compose.yml exec -T php composer --version
 docker compose -f infra/docker-compose.yml exec -T db psql -U resto -d resto -c 'SELECT PostGIS_Version();'
 docker compose -f infra/docker-compose.yml exec -T redis redis-cli ping
+docker compose -f infra/docker-compose.yml exec -T php php tools/verify-dev-stack.php
 docker compose -f infra/docker-compose.yml exec -T php php artisan migrate:status
 docker compose -f infra/docker-compose.yml exec -T php php artisan test
 docker compose -f infra/docker-compose.yml exec -T php ./vendor/bin/pint --test
+docker compose -f infra/docker-compose.yml exec -T php composer validate --strict
+docker compose -f infra/docker-compose.yml exec -T php composer audit
 ```
 
-Gözlənilən: PHP 8.4.x, Composer 2.x, PostGIS 3.4.x, Redis `PONG`, bütün migration-lar Ran, testlər və Pint uğurlu. PHPUnit-in standart test bağlantısı isolated SQLite `:memory:`-dir; migration testləri PostgreSQL SQL-i, səhv real DB konfiqurasiyasının rəddini və təhlükəsiz rollback qaydasını mock ilə yoxlayır. SQLite yalnız testing mühitində buraxılır; real runtime səhv driver ilə səssiz davam etmir. Real PostgreSQL/PostGIS və Redis ayrıca yuxarıdakı komandalarla yoxlanmalıdır; SQLite testinin keçməsi real DB sübutu deyil. PostGIS migration-ının `down()` metodu əvvəlcədən mövcud/shared extension-u silmir və digər schema məlumatlarını cascade ilə dağıtmır.
+Gözlənilən: PHP 8.4.x, Dockerfile-də sabitlənmiş Composer 2.11.3, PostGIS 3.4.x, Redis `PONG`, bütün migration-lar Ran, testlər və Pint uğurlu. PHPUnit-in standart test bağlantısı isolated SQLite `:memory:`-dir; migration testləri PostgreSQL SQL-i, səhv real DB konfiqurasiyasının rəddini və təhlükəsiz rollback qaydasını mock ilə yoxlayır. SQLite yalnız testing mühitində buraxılır; real runtime səhv driver ilə səssiz davam etmir. Real PostgreSQL/PostGIS və Redis ayrıca yuxarıdakı komandalarla yoxlanmalıdır; SQLite testinin keçməsi real DB sübutu deyil. PostGIS migration-ının `down()` metodu əvvəlcədən mövcud/shared extension-u silmir və digər schema məlumatlarını cascade ilə dağıtmır.
+
+`tools/verify-dev-stack.php` yalnız `APP_ENV=local` mühitində real PostgreSQL/PostGIS və Predis bağlantısını, Redis cache round-trip və nonce ilə ayrılmış queue push/pop/delete əməliyyatını yoxlayır. JSON-da versiyalar, `PONG` və iki `true` görünməlidir. Yalnız öz müvəqqəti cache/queue məlumatını təmizləyir; istifadəçi məlumatı dəyişmir, job handler və worker icra edilmir. Uğursuz yoxlama non-zero exit qaytarır.
+
+### Security yoxlaması — 2026-12-11
+
+Laravel minimumu `^13.46`-dır. Composer advisory bloklaması və audit fail qaydası aktivdir; mənbə əlçatmazlığı da səssiz keçilmir. **Heç bir package/advisory/severity ignore konfiqurasiya edilməyib.**
+
+2026-12-10-da iki ziddiyyətli metadata xəbərdarlığı üçün dar istisna təsdiqlənsə də, Laravel 13.46.0 quraşdırıldıqdan sonra 2026-12-11 təzə, istisnasız installed/locked audit 0 xəbərdarlıq qaytardı; buna görə istisnalar yekun konfiqurasiyada saxlanılmadı. Yeni finding çıxsa, onu həll et — auditi söndürmə və səssiz ignore əlavə etmə. T23/release-dən əvvəl yenidən audit et. Policy sintaksisi Dockerfile-də sabitlənmiş Composer 2.11.3 ilə yoxlanıb; layihənin Docker Composer runtime-ından istifadə et.
 
 ### 5. Gündəlik istifadə
 
