@@ -6,7 +6,7 @@ Bakı restoranları üçün mobil QR-menyu, sifariş və ödəniş layihəsi. M�
 
 ## Qovluqlar
 
-- `backend/` — Laravel 13 API; T01 yalnız development mühitidir, biznes endpoint-ləri sonrakı tapşırıqlardır.
+- `backend/` — Laravel 13 API; T01 development mühiti, T02 versioned API bazası və real DB health yoxlamasıdır; biznes endpoint-ləri sonrakı tapşırıqlardır.
 - `infra/` — layihəyə məxsus Docker development mühiti.
 - `docs/api/openapi.yaml` — API kontraktı; dəyişiklik yalnız ayrıca `contract/<topic>` PR seriyası ilə.
 - `docs/design/` — vizual istinad maketləri; gələcək ekranın PNG-si onun implementasiyası deyil.
@@ -74,7 +74,7 @@ docker compose -f infra/docker-compose.yml exec php php artisan serve --host=0.0
 
 `--no-reload` vacibdir: Laravel-in reload rejimi HTTP child prosesindən Docker-in DB_HOST/REDIS_HOST ayarlarını süzə bilər. Bu flag servis hostlarını saxlayır; `.env` dəyişəndə serveri özün yenidən başlat. `--tries=1` başqa porta səssiz keçidin qarşısını alır.
 
-Gözlənilən: `http://127.0.0.1:8000` Laravel-in lokal başlanğıc səhifəsini açır. Bu, istifadəçi üçün veb məhsul deyil, development yoxlamasıdır. T01-də `/api/v1/health`, auth və restoran endpoint-ləri hələ implementasiya edilməyib; `/health` T02 işidir. Server artıq işləyirsə, ikinci dəfə başlatma.
+Gözlənilən: `http://127.0.0.1:8000` Laravel-in lokal başlanğıc səhifəsini açır. Bu, istifadəçi üçün veb məhsul deyil, development yoxlamasıdır. T02-də public `/api/v1/health` real DB-ni yoxlayır; auth/logout T03, restoran biznes endpoint-ləri T05 və sonrakı tapşırıqlardır. Server artıq işləyirsə, ikinci dəfə başlatma.
 
 ### 4. Yoxlama komandaları
 
@@ -113,8 +113,27 @@ docker compose -f infra/docker-compose.yml exec -T php php artisan migrate --no-
 
 Konteynerləri saxlayıb məlumatı qorumaq üçün `docker compose -f infra/docker-compose.yml stop`; yenidən başlatmaq üçün `up -d --wait`. `down` named volume-ları saxlayır. **`down --volumes`, volume silmək və `migrate:fresh` mövcud məlumatı poza bilər; adi iş axınında istifadə etmə.**
 
+## API bazası — T02
+
+İstehsal kodunda hazırda yalnız `GET|HEAD /api/v1/health` var; test fixture route-ları tətbiqə daxil edilmir. Health public-dir, Bearer token istəmir və `SELECT 1` uğurla icra ediləndə dəqiq `{"status":"ok"}` qaytarır. Bu operational cavab ümumi `data` qaydasının master plandakı istisnasıdır. DB əlaqəsi/sorğusu uğursuzdursa, təhlükəsiz `503` qaytarılır; SQL, host, açar, exception/stack məlumatları cavaba düşmür. Cavab `Cache-Control: no-store, private` daşıyır.
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/api/v1/health
+curl.exe -i -H "Accept-Language: ru" -H "Accept: text/html" http://127.0.0.1:8000/api/v1/not-a-route
+curl.exe -i -X POST http://127.0.0.1:8000/api/v1/health
+docker compose -f infra/docker-compose.yml exec -T php php artisan route:list --path=api
+```
+
+Gözlənilən: health `200` və `status: ok`; olmayan route `404`, JSON `code/message/errors`; POST health `405` və `Allow: GET, HEAD`. API xətaları `Accept: text/html`/başlıq olmadan da JSON-dur. Validation üçün `errors` sahə → mesaj siyahısı object-idir; digər xətalarda `{}`-dir. 401/403/404/409/422/429/503 və gözlənilməyən 500 təhlükəsiz mətnlə cavablandırılır; `Retry-After`, `Allow` kimi protokol başlıqları qorunur. Real API error log-u yalnız sabit mesaj və status/code saxlayır, request/telefon/token/raw exception yazmır.
+
+`Accept-Language` az/en/ru (regional və keyfiyyət çəkili formalar daxil) seçir; başlıq yoxdursa və ya dəstəklənmirsə **az**. `Content-Language` və `Vary: Accept-Language` görünür. Mövcud lokal `.env` English olsa belə API default/fallback az-dır; şəxsi `.env` yenidən yazılmır. Dil/fallback hər request-dən sonra bərpa edilir. Yeni konfiqurasiya nümunəsində `APP_LOCALE=az`, `APP_FALLBACK_LOCALE=az`-dır.
+
+Gələcək output resource-ları `ApiResource`-dan törəyib `toArray()` içində yalnız public sahələri açıq seçməlidir; baza modelin bütün məlumatını avtomatik dump etmir. `YourResource::collection($query->paginate(...))` contract-dakı `data` və dəqiq `meta: {page, per_page, total}` qaytarır. Simple/cursor paginator total vermədiyindən bu helper-də qəbul edilmir. Paginasiyasız/nested collection-lar dəstəklənir, `_minor` integer dəyərləri dəyişdirilmir.
+
+T02 yoxlamaları: 95 backend test/2172 assertion, Pint 45 fayl; ayrıca real PostgreSQL HTTP health, AZ/EN/RU routing xətaları və primary DB-yə toxunmayan ayrı prosesdə həqiqi bağlantı uğursuzluğu ilə təhlükəsiz HTTP 503. SQLite unit/feature sınaqları real PostgreSQL sübutundan ayrıdır. `/auth/logout` artıq kontraktda/mock-da var, amma real endpoint/token revocation **yalnız T03-dədir**. Yeni paket, migration və real auth əlavə edilməyib. CI T04 işidir.
+
 ## Mobil tətbiq
 
-Tam göstərişlər `apps/customer/README.md`-dədir. Android emulyatoru mock-a `http://10.0.2.2:4010/api/v1`, gələcək real lokal API-yə `http://10.0.2.2:8000/api/v1` ilə çıxır. T01 tətbiqin mock konfiqurasiyasını dəyişmir. Release API URL-i HTTPS olmalıdır.
+Tam göstərişlər `apps/customer/README.md`-dədir. Android emulyatoru mock-a `http://10.0.2.2:4010/api/v1`, gələcək real lokal API-yə `http://10.0.2.2:8000/api/v1` ilə çıxır. T01/T02 tətbiqin mock konfiqurasiyasını dəyişmir; real auth keçidi T03-dədir. Release API URL-i HTTPS olmalıdır.
 
 App yoxlamaları (`apps/customer/` içində): `flutter analyze` və `flutter test`. Backend yoxlamaları yuxarıdakı PHP konteyner komandalarıdır. Hər dəfə yeni tapşırıq açmazdan əvvəl master planın statusunu yoxla.

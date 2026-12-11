@@ -58,3 +58,8 @@
 - Nə edildi: Additive public GET /health və bearer POST /auth/logout kontraktı, health status sxemi və 21-case mock smoke; Muradın göstərişi ilə ardıcıl task-lar eyni söhbətdə saxlanılır, ayrıca branch/PR və scope qaydaları dəyişmir.
 - Necə yoxlandı: Redocly 2.90.0 lint exit 0 (29 warning: 28 baseline + public health 4xx recommendation); bütün köhnə path/component-lər semantik olaraq dəyişməzdir; ayrıca loopback Prism 5.14.2 port 4014-də 21 smoke testi keçdi, yalnız həmin owned proses ağacı bağlandı.
 - Qeyd/növbəti sərhəd: T02 hələ tamam deyil; real health/API bazası be/api-base PR-də, real logout/token revocation T03-dədir. Prism DB yoxlaması və token ləğvini sübut etmir. Bu təsdiq əvvəlki T01 qeydinə aid yeni-söhbət tövsiyəsini əvəz edir.
+
+## 2026-12-11 — T02 be/api-base → develop
+- Nə edildi: Versioned API, vahid təhlükəsiz/localized error formatı, AZ/EN/RU middleware-i, explicit public-field resource/pagination helper-ləri və DB SELECT 1 ilə public health əlavə edildi; contract seriyası PR #14 ilə birləşdirilib.
+- Necə yoxlandı: 95 backend test/2172 assertion, Pint 45 fayl; real PostgreSQL HTTP 200, AZ/EN/RU və 404/405; ayrıca owned PHP prosesində DB bağlantısı rədd ediləndə debug=true ilə təhlükəsiz HTTP 503; Composer strict validate və istisnasız installed/locked audit 0; Flutter analyze təmiz, 72 test keçdi.
+- Qeyd/növbəti sərhəd: T02 statusu yekun API PR-si develop-a merge olduqda tamam sayılır; T03 bu eyni söhbətdə ayrıca task-dır. Real auth/logout/SMS/restaurant endpoint-ləri yoxdur, app hələ mock-dadır; migration/dependency/infra dəyişməyib, shared cache/queue və əsas DB dayandırılmayıb. Mövcud app testlərinin qeyri-fatal hit-test warning-ləri qalır; CI T04-dədir.
