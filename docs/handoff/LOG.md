@@ -65,7 +65,7 @@
 - Qeyd/növbəti sərhəd: T02 statusu yekun API PR-si develop-a merge olduqda tamam sayılır; T03 bu eyni söhbətdə ayrıca task-dır. Real auth/logout/SMS/restaurant endpoint-ləri yoxdur, app hələ mock-dadır; migration/dependency/infra dəyişməyib, shared cache/queue və əsas DB dayandırılmayıb. Mövcud app testlərinin qeyri-fatal hit-test warning-ləri qalır; CI T04-dədir.
 
 
-## 2026-12-12 — T03 be/auth-otp → develop (Draft candidate; not merged)
+## 2026-12-12 — T03 [PR #16](https://github.com/IslamCabarli/Resto.az/pull/16), be/auth-otp → develop (Draft; not merged)
 - Nə edildi: Hash-only/local-only OTP, atomik telefon/IP request kvotaları, Sanctum bearer auth, current-token logout, owner-only profil, yeni qoruyucu migration-lar və local demo admin əlavə edildi; T03 cihaz sərhədi açıq saxlanıldı.
 - Necə yoxlandı: Müstəqil rerun 225 backend test/3587 assertion, Pint 70 fayl, Composer strict və istisnasız installed/locked audit 0; real PostgreSQL/Redis ilə 3 PHP serverində paralel verify yalnız 1 token, 5 səhv cəhd persist, request 204/204/204/429; main host OTP/me/logout/401 və oversized bearer 500→401/max-ID regression keçdi, owned fixture/server-lər təmizləndi.
 - Qeyd/növbəti sərhəd: WHPX 80070005-dən sonra Murad cihaz QA-sını təxirə saldı; PR Draft qalır, merge və T03 checkbox yoxdur. App namizədi app/real-auth-dadır; real SMS/provider, restoran backend-i və CI yoxdur, shared cache/queue silinməyib; təfərrüat docs/verification/T03_AUTH.md.

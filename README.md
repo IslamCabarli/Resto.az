@@ -19,7 +19,7 @@ Bakı restoranları üçün mobil QR-menyu, sifariş və ödəniş layihəsi. M�
 
 2026-12-11 Murad təsdiqi: tapşırıqlar eyni söhbətdə ardıcıl davam edir, bir anda yalnız bir master-plan tapşırığı işlənir; yeni söhbət açmaq məcburi deyil. `develop`-dan `infra/<topic>`, `be/<topic>`, `app/<topic>` və ya `contract/<topic>` branch-i aç, kiçik commit-lər et, PR-ı yalnız `develop`-a yönəlt. Lokal yoxlamalar (T04-dən sonra CI də) keçəndə öz PR-ını merge et və task branch-ini sil. `main`/`develop`-a birbaşa push və force push yoxdur. `main`-ə yalnız T25 release mərhələsində `develop` birləşdirilir. Bu iş qaydasıdır; aktiv GitHub branch protection/admin səlahiyyəti olduğu iddia edilmir.
 
-**T03 checkpoint:** WHPX 80070005-dən sonra Murad cihaz QA-sını təxirə salıb. Backend/app namizədləri Draft PR kimi təqdim olunur; real-emulator login və eyni installed APK ilə restart/session sübutu gələnədək merge və T03 tamam checkbox-ı yoxdur. Unit/HTTP nəticəsi cihaz sübutunu əvəz etmir.
+**T03 checkpoint:** [Backend Draft #16](https://github.com/IslamCabarli/Resto.az/pull/16) və [app Draft #17](https://github.com/IslamCabarli/Resto.az/pull/17) açıqdır, merge edilməyib. WHPX 80070005-dən sonra Murad cihaz QA-sını təxirə salıb. Backend/app namizədləri Draft PR kimi təqdim olunur; real-emulator login və eyni installed APK ilə restart/session sübutu gələnədək merge və T03 tamam checkbox-ı yoxdur. Unit/HTTP nəticəsi cihaz sübutunu əvəz etmir.
 
 `.env`, açarlar, tokenlər, real SMS/ödəniş məlumatları və signing keystore git-ə düşməməlidir. Mövcud migration redaktə edilmir, yenisi əlavə olunur.
 

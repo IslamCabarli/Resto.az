@@ -2,6 +2,8 @@
 
 Recorded 2026-12-12, host UTC+08 (2026-12-11 UTC). This is local-development evidence, not production/provider, Android/iOS or CI acceptance. T03 remains unchecked; neither candidate is to be merged while the agreed emulator proof is missing.
 
+Draft candidates: [backend PR #16](https://github.com/IslamCabarli/Resto.az/pull/16) and [app PR #17](https://github.com/IslamCabarli/Resto.az/pull/17), both targeting `develop`, not merged. Tested code snapshots are backend `cd1392d` and app `8356738`; later handoff/review commits are documentation-only.
+
 ## Candidate scope
 
 - Backend branch `be/auth-otp`: Laravel 13.46.0 / PHP 8.4.28, application code PHP 8.3-compatible. Composer 2.11.3 adds only Sanctum 4.5.0 (`^4.5`); other locked versions are unchanged. Advisory policy retains **no ignores**.
@@ -71,7 +73,7 @@ Two independent broad static reviews found one P2 each, not a credential leak. B
 
 - **Bearer bigint range:** actual PostgreSQL initially returned 500 on GET/PATCH `/me` and POST `/auth/logout` for an oversized numeric bearer ID. A supported Sanctum request-token callback now validates native format and compares the normalized decimal ID to signed-bigint maximum **before lookup**, without overflowing casts. Nine real HTTP cases (three ID variants × three endpoints) now return normalized 401. Unit tests assert no token-table query. Actual PostgreSQL also accepted the valid maximum ID, its zero-prefixed form, and the native opaque secret-only format; logout still revoked that boundary token.
 - **Raw URL whitespace:** the newly added regression failed before correction because leading whitespace was trimmed. The original main/discovery input is now rejected before parsing for whitespace, backslash and C0/C1 controls; leading/trailing tabs/newlines/NUL/DEL/NEL/NBSP are covered for both settings. Targeted tests turned green and the complete app suite passes 102 tests.
-- All backend/app gates above and true multi-server PostgreSQL/Redis concurrency were rerun after both changes. Focused follow-up static review is still pending; this document does not claim that reviewer independently ran the gates.
+- All backend/app gates above and true multi-server PostgreSQL/Redis concurrency were rerun after both changes. Focused follow-up static review found **no actionable findings** in either fix. All three reviews were read-only and did not run gates/HTTP/device tests; the lead independently executed the verification above.
 
 ## Deliberately not verified / not complete
 
