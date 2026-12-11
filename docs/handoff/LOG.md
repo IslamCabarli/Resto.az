@@ -63,3 +63,9 @@
 - Nə edildi: Versioned API, vahid təhlükəsiz/localized error formatı, AZ/EN/RU middleware-i, explicit public-field resource/pagination helper-ləri və DB SELECT 1 ilə public health əlavə edildi; contract seriyası PR #14 ilə birləşdirilib.
 - Necə yoxlandı: 95 backend test/2172 assertion, Pint 45 fayl; real PostgreSQL HTTP 200, AZ/EN/RU və 404/405; ayrıca owned PHP prosesində DB bağlantısı rədd ediləndə debug=true ilə təhlükəsiz HTTP 503; Composer strict validate və istisnasız installed/locked audit 0; Flutter analyze təmiz, 72 test keçdi.
 - Qeyd/növbəti sərhəd: T02 statusu yekun API PR-si develop-a merge olduqda tamam sayılır; T03 bu eyni söhbətdə ayrıca task-dır. Real auth/logout/SMS/restaurant endpoint-ləri yoxdur, app hələ mock-dadır; migration/dependency/infra dəyişməyib, shared cache/queue və əsas DB dayandırılmayıb. Mövcud app testlərinin qeyri-fatal hit-test warning-ləri qalır; CI T04-dədir.
+
+
+## 2026-12-12 — T03 app/real-auth → develop (Draft candidate; not merged)
+- Nə edildi: Real main API auth və server-first logout, 401/safe-delete retry və serialized storage yarış qoruması; ayrıca token/cookie daşımayan public discovery client və explicit debug-only mock override əlavə edildi.
+- Necə yoxlandı: Müstəqil rerun flutter analyze təmiz, 102 test (əvvəlki 72 saxlanıb); main/public URL, cari dil, logout 204/401/network/5xx/storage, paralel əməliyyatlar və raw-URL whitespace red→green regression yoxlandı; backend namizədinin real HTTP nəticəsi ayrıca qeyd olunur, Flutter cihaz sübutu kimi təqdim edilmir.
+- Qeyd/növbəti sərhəd: Murad WHPX 80070005-dən sonra cihaz QA-sını təxirə salıb; native fixture hazırlanıb amma icra edilməyib. T03 checkbox açıqdır, Draft merge edilmir; be/auth-otp tələb olunur, discovery T07-yə qədər mock-dur, mövcud iki qeyri-fatal hit-test warning-i saxlanılıb.

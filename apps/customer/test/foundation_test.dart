@@ -70,8 +70,9 @@ void main() {
       await api.request('me');
       expect(adapter.requests.last.uri.path, '/api/v1/me');
       expect(
-        adapter.requests.last.headers['Authorization'],
-        'Bearer test-only-token',
+        adapter.requests.last.headers['Authorization'] ==
+            'Bearer test-only-token',
+        isTrue,
       );
       expect(adapter.requests.last.headers['Accept-Language'], 'az');
       await container.read(localeProvider.notifier).select('en');

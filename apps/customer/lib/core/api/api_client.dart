@@ -53,6 +53,46 @@ final apiClientProvider = Provider<ApiClient>(
   (ref) => ApiClient(ref.watch(dioProvider)),
 );
 
+// Discovery has its own Dio instance: never share auth interceptors, token
+// storage, cookies or mutable options with the authenticated API client.
+final publicDioProvider = Provider<Dio>((ref) {
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: ref.read(configProvider).discoveryBaseUrl,
+      connectTimeout: const Duration(seconds: 15),
+      receiveTimeout: const Duration(seconds: 20),
+      sendTimeout: const Duration(seconds: 15),
+      headers: {'Accept': 'application/json'},
+    ),
+  );
+  dio.interceptors.add(
+    InterceptorsWrapper(
+      onRequest: (options, handler) {
+        // Enforce public access even if a caller sets authenticated: true or
+        // accidentally supplies credential headers through Dio's base options.
+        options.headers.removeWhere(
+          (name, _) => const {
+            'authorization',
+            'proxy-authorization',
+            'cookie',
+            'cookie2',
+          }.contains(name.toLowerCase()),
+        );
+        options.extra['authenticated'] = false;
+        options.headers['Accept-Language'] = ref
+            .read(localeProvider)
+            .languageCode;
+        handler.next(options);
+      },
+    ),
+  );
+  ref.onDispose(() => dio.close(force: true));
+  return dio;
+});
+final publicApiClientProvider = Provider<ApiClient>(
+  (ref) => ApiClient(ref.watch(publicDioProvider)),
+);
+
 class ApiClient {
   const ApiClient(this.dio);
   final Dio dio;

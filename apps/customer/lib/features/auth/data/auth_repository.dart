@@ -8,6 +8,7 @@ abstract interface class AuthRepository {
   Future<void> requestOtp(String phone);
   Future<({String token, AuthUser user})> verifyOtp(String phone, String code);
   Future<AuthUser> me();
+  Future<void> logout();
 }
 
 final authRepositoryProvider = Provider<AuthRepository>(
@@ -55,5 +56,10 @@ class ApiAuthRepository implements AuthRepository {
     final body = await api.request('me');
     if (body is! Map) throw const AppError('invalid_response');
     return AuthUser.fromJson(body['data']);
+  }
+
+  @override
+  Future<void> logout() async {
+    await api.request('auth/logout', method: 'POST');
   }
 }

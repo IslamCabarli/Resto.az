@@ -12,6 +12,7 @@ final sessionProvider = AsyncNotifierProvider<SessionController, AuthUser?>(
 
 class SessionController extends AsyncNotifier<AuthUser?> {
   Future<void> _tail = Future<void>.value();
+  Future<void>? _logoutFuture;
 
   @override
   Future<AuthUser?> build() => _restore();
@@ -42,7 +43,9 @@ class SessionController extends AsyncNotifier<AuthUser?> {
     }
   }
 
-  // Serialize secure-storage changes so a late login cannot overwrite logout.
+  // Serialize restoration, acceptance and the ENTIRE revoke/delete operation.
+  // In particular, the auth interceptor must read the token while later logins
+  // are still queued, and delayed revocation must not delete a newer token.
   Future<void> _serialize(Future<void> Function() action) {
     final next = _tail.then((_) async {
       try {
@@ -74,13 +77,35 @@ class SessionController extends AsyncNotifier<AuthUser?> {
     if (ref.mounted) state = result;
   });
 
-  Future<void> logout() => _serialize(() async {
-    try {
-      await ref.read(storageProvider).delete(StorageKeys.token);
-    } catch (_) {
-      throw const AppError('storage');
-    }
-    if (ref.mounted) state = const AsyncData(null);
-    // No revoke endpoint exists in v0: only this device session is cleared.
-  });
+  Future<void> logout() {
+    final pending = _logoutFuture;
+    if (pending != null) return pending;
+    return _logoutFuture = _serialize(() async {
+      final storage = ref.read(storageProvider);
+      String? token;
+      try {
+        token = await storage.read(StorageKeys.token);
+      } catch (_) {
+        throw const AppError('storage');
+      }
+      if (token != null && token.isNotEmpty) {
+        try {
+          // No body. Revoke on the server BEFORE deleting the local credential.
+          await ref.read(authRepositoryProvider).logout();
+        } on AppError catch (error) {
+          // Already-invalid credentials can be removed safely. Network/5xx (or
+          // any other failure) must leave both token and current state intact.
+          if (error.status != 401) rethrow;
+        }
+        try {
+          await storage.delete(StorageKeys.token);
+        } catch (_) {
+          // Retain the session presentation and allow retry: the next revoke
+          // may return 401, after which secure deletion is attempted again.
+          throw const AppError('storage');
+        }
+      }
+      if (ref.mounted) state = const AsyncData(null);
+    }).whenComplete(() => _logoutFuture = null);
+  }
 }

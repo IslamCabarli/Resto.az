@@ -109,7 +109,7 @@ void main() {
         overrides: [storageProvider.overrideWithValue(storage)],
       );
       addTearDown(c.dispose);
-      c.read(dioProvider).httpClientAdapter = adapter;
+      c.read(publicDioProvider).httpClientAdapter = adapter;
       final data = await c
           .read(restaurantRepositoryProvider)
           .list(const RestaurantFilters(minMinor: 2001), 1);

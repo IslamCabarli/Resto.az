@@ -12,7 +12,7 @@ abstract interface class RestaurantDetailRepository {
 }
 
 final restaurantDetailRepositoryProvider = Provider<RestaurantDetailRepository>(
-  (ref) => ApiRestaurantDetailRepository(ref.watch(apiClientProvider)),
+  (ref) => ApiRestaurantDetailRepository(ref.watch(publicApiClientProvider)),
 );
 
 class ApiRestaurantDetailRepository implements RestaurantDetailRepository {

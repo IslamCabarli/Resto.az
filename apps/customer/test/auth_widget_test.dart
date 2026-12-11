@@ -1,13 +1,19 @@
+import 'dart:async';
+
 import 'package:customer/app.dart';
+import 'package:customer/core/api/app_error.dart';
+import 'package:customer/core/l10n/generated/app_localizations.dart';
 import 'package:customer/core/l10n/locale_controller.dart';
 import 'package:customer/core/storage/app_storage.dart';
 import 'package:customer/features/auth/data/auth_repository.dart';
+import 'package:customer/features/restaurants/data/restaurant_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'auth_test.dart' show FakeAuth;
 import 'support/fakes.dart';
+import 'support/restaurant_fakes.dart';
 
 void main() {
   testWidgets('Phone validation, OTP error, resend lock, login and logout UI', (
@@ -56,6 +62,75 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
   });
+  for (final failure in ['network', 'server', 'storage']) {
+    testWidgets(
+      'Logout $failure stays signed in, shows localized error and permits retry',
+      (tester) async {
+        final storage = MemoryStorage()
+          ..values[StorageKeys.token] = 'saved-token';
+        final repo = FakeAuth()..logoutGate = Completer<void>();
+        if (failure == 'storage') {
+          storage.failDeletes = true;
+        } else {
+          repo.logoutError = failure == 'network'
+              ? const AppError('network')
+              : const AppError('server_error', status: 500);
+        }
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              storageProvider.overrideWithValue(storage),
+              authRepositoryProvider.overrideWithValue(repo),
+              restaurantRepositoryProvider.overrideWithValue(FakeRestaurants()),
+            ],
+            child: const RestoApp(),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Profil'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('logout')));
+        await tester.pump();
+        expect(
+          tester
+              .widget<OutlinedButton>(find.byKey(const Key('logout')))
+              .onPressed,
+          isNull,
+        );
+        expect(repo.logouts, 1);
+        repo.logoutGate!.complete();
+        await tester.pumpAndSettle();
+        final l = AppLocalizations.of(
+          tester.element(find.byKey(const Key('logout'))),
+        );
+        final message = switch (failure) {
+          'network' => l.errorNetwork,
+          'storage' => l.errorStorage,
+          _ => l.errorGeneric,
+        };
+        expect(find.text(message), findsOneWidget);
+        expect(find.text('Murad'), findsOneWidget);
+        expect(storage.values[StorageKeys.token] == 'saved-token', isTrue);
+        expect(
+          tester
+              .widget<OutlinedButton>(find.byKey(const Key('logout')))
+              .onPressed,
+          isNotNull,
+        );
+        storage.failDeletes = false;
+        repo
+          ..logoutGate = null
+          ..logoutError = null;
+        await tester.tap(find.byKey(const Key('logout')));
+        await tester.pumpAndSettle();
+        expect(storage.values.containsKey(StorageKeys.token), isFalse);
+        expect(find.text('Bakının dadını kəşf et'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpAndSettle();
+      },
+    );
+  }
   for (final locale in ['az', 'en', 'ru']) {
     testWidgets('Phone screen fits a small screen in $locale', (tester) async {
       tester.view.physicalSize = const Size(320, 568);
