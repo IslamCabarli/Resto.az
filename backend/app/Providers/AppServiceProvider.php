@@ -2,7 +2,16 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use App\Policies\UserPolicy;
+use App\Services\Sms\LogSmsSender;
+use App\Services\Sms\SmsSender;
+use Illuminate\Foundation\Http\Middleware\TrimStrings;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Sanctum\Sanctum;
+use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -11,7 +20,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(SmsSender::class, function (): SmsSender {
+            if (config('otp.sms_driver') !== 'log') {
+                throw new ServiceUnavailableHttpException;
+            }
+
+            return new LogSmsSender;
+        });
     }
 
     /**
@@ -19,6 +34,34 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Gate::policy(User::class, UserPolicy::class);
+        Sanctum::getAccessTokenFromRequestUsing(static function (Request $request): ?string {
+            $token = $request->bearerToken();
+            if (empty($token)) {
+                return null;
+            }
+            if (! str_contains($token, '|')) {
+                // Preserve Sanctum's native opaque-token hash lookup.
+                return $token;
+            }
+            [$id, $secret] = explode('|', $token, 2);
+            if (! ctype_digit($id) || empty($secret)) {
+                return null;
+            }
+
+            // The official token migration uses a signed bigint in PostgreSQL.
+            // Compare strings before lookup: integer casts can overflow, while
+            // harmless leading zeroes remain valid native bearer credentials.
+            $id = ltrim($id, '0');
+            $maximum = '9223372036854775807';
+            if (strlen($id) > strlen($maximum)
+                || (strlen($id) === strlen($maximum) && strcmp($id, $maximum) > 0)) {
+                return null;
+            }
+
+            return $token;
+        });
+        // Preserve exact E.164/ASCII OTP input; do not silently accept whitespace.
+        TrimStrings::except(['phone', 'code']);
     }
 }

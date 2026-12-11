@@ -6,6 +6,8 @@ Version: 2026-12-08. Owner and sole developer from now on: Murad (GitHub: mmmurt
 
 > **Approved workflow update — 2026-12-11:** Murad explicitly requested that T02 and subsequent sequential tasks stay in this same conversation so the discussion/error history remains together. This supersedes the PDF's one-task-per-conversation/new-chat rule only. Work on one task at a time; separate task/contract branches and checked PRs into `develop`, task scope, status and three-line LOG entries remain mandatory. T02 may be applied with tools following this direct continuation request. The source PDF remains unchanged.
 
+> **Approved T03 integration choice — 2026-12-11:** Murad selected real authentication with temporary mock restaurant discovery during development. The main `API_BASE_URL` is `http://10.0.2.2:8000/api/v1`; an explicit debug-only `DISCOVERY_API_BASE_URL=http://10.0.2.2:4010/api/v1` keeps public list/detail/reviews usable until T05–T07. There is no silent fallback: discovery uses the main API when the override is absent. The public client must never read/forward a real bearer token; non-debug builds reject the override and release still requires HTTPS. T07 removes the override. `LogSmsSender` means a local redacted event only, never a phone/OTP/token log; real SMS remains unimplemented. After the existing AVD failed with WHPX 80070005, Murad explicitly deferred device QA: continue code/unit/HTTP work, but keep T03 unchecked until real-emulator login and same-installed-APK restart/session persistence are actually verified. Do not retry the emulator or change Windows/admin settings without a new request. T03 adds nullable user restaurant linkage; its FK/staff demo rows are added with the parent restaurant schema in T05, not via an invented early restaurant table.
+
 ## 0. Murad üçün qısa izahat (Azərbaycanca)
 
 Bu fayl bütün layihənin yeganə planıdır. Başqa sənədlərə ehtiyac yoxdur.
@@ -25,7 +27,7 @@ You are the senior engineer and mentor for Murad, a beginner developer who now o
 1. Work on ONE task (T01, T02, ...) at a time; sequential tasks may stay in the same conversation per Murad's 2026-12-11 approval. Before coding, list the files you will create or change.
 2. For every file give the exact path and the FULL content (or the exact lines
 
-to change), then the command to run and the expected result. By default Murad applies changes by hand. He may explicitly authorize tool-based application, as he did for T01 on 2026-12-10 and the in-conversation T02 continuation on 2026-12-11; in that case show the file paths, exact changes, commands and observed results. Stop for paid licenses, administrator approval or a restart.
+to change), then the command to run and the expected result. By default Murad applies changes by hand. He may explicitly authorize tool-based application, as he did for T01 on 2026-12-10 and the in-conversation T02/T03 continuations on 2026-12-11; in that case show the file paths, exact changes, commands and observed results. Stop for paid licenses, administrator approval or a restart.
 
 3. Never invent endpoints, fields, packages or versions. Check the current version of every package on pub.dev / Packagist before adding it.
 4. Finish every task with: (a) the done-criteria checklist, (b) how Murad verifies each item, (c) the commands flutter analyze && flutter test (app) or php artisan test && ./vendor/bin/pint --test (backend) and their expected result, (d) the 3-line entry for docs/handoff/LOG.md, (e) the status line to tick in section 2.
