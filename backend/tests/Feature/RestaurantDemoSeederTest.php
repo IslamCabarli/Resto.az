@@ -223,7 +223,9 @@ class RestaurantDemoSeederTest extends TestCase
     {
         $existing = User::forceCreate(['phone' => '+994500000001', 'name' => 'Existing guest', 'role' => UserRole::Guest]);
         $other = User::forceCreate(['name' => 'Unrelated guest', 'locale' => 'ru', 'role' => UserRole::Guest]);
-        $before = hash('sha256', serialize([$existing->getAttributes(), $other->getAttributes()]));
+        // Compare persisted rows both times, including nullable DB defaults that
+        // are absent from a just-created model's in-memory attribute bag.
+        $before = hash('sha256', serialize([$existing->fresh()->getAttributes(), $other->fresh()->getAttributes()]));
         $this->local();
         $this->runSeeder(DatabaseSeeder::class);
         $this->assertSame($before, hash('sha256', serialize([$existing->fresh()->getAttributes(), $other->fresh()->getAttributes()])));

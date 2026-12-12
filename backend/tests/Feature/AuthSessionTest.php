@@ -318,6 +318,17 @@ class AuthSessionTest extends TestCase
 
     public function test_additive_user_migration_preserves_legacy_data_indexes_hidden_hashed_password_and_nullable_phone(): void
     {
+        // Reverse only the dependent T05 schema inside this isolated SQLite test,
+        // so every original T03-only schema/legacy-data assertion remains intact.
+        $catalogMigrations = array_map(fn (string $file) => require database_path('migrations/'.$file), [
+            '2026_12_12_000001_create_restaurant_catalog_tables.php',
+            '2026_12_12_000002_create_restaurant_menu_tables.php',
+            '2026_12_12_000003_create_restaurant_tables_and_staff.php',
+            '2026_12_12_000004_add_restaurant_foreign_key_to_users_table.php',
+        ]);
+        foreach (array_reverse($catalogMigrations) as $dependent) {
+            $dependent->down();
+        }
         $migration = require database_path('migrations/2026_12_11_000001_add_phone_auth_to_users_table.php');
         $migration->down();
         $hash = Hash::make('synthetic-legacy-secret');
@@ -345,6 +356,9 @@ class AuthSessionTest extends TestCase
         $this->assertNull($native->name);
         $this->assertNull($native->email);
         $this->assertNull($native->password);
+        foreach ($catalogMigrations as $dependent) {
+            $dependent->up();
+        }
     }
 
     public function test_factory_produces_unique_valid_phones_and_compatible_legacy_fields(): void

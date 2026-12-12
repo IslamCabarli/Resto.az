@@ -19,6 +19,9 @@ class RestaurantCatalogTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // Symfony's synthetic Request::create otherwise injects an EN header.
+        // An omitted test header must exercise the real API's default-AZ path.
+        $this->withServerVariables(['HTTP_ACCEPT_LANGUAGE' => '']);
         $this->travelTo(CarbonImmutable::parse('2026-12-15 12:00:00 UTC'));
     }
 

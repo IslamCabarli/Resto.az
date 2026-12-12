@@ -385,14 +385,15 @@ class RestaurantSchemaTest extends TestCase
     public function test_postgresql_geography_sql_is_database_generated_without_executing_postgresql(): void
     {
         $sql = '';
+        // Resolve/mock the schema facade before replacing its DB-manager dependency.
+        Schema::shouldReceive('table')->once()->with('restaurants', Mockery::type('Closure'));
+        Schema::shouldReceive('create')->times(4);
         DB::shouldReceive('getDriverName')->once()->andReturn('pgsql');
         DB::shouldReceive('statement')->once()->withArgs(function (string $statement) use (&$sql): bool {
             $sql = $statement;
 
             return true;
         })->andReturn(true);
-        Schema::shouldReceive('table')->once()->with('restaurants', Mockery::type('Closure'));
-        Schema::shouldReceive('create')->times(4);
         $this->migration(self::MIGRATIONS[0])->up();
 
         $this->assertStringContainsString('BIGSERIAL PRIMARY KEY', $sql);
@@ -406,9 +407,9 @@ class RestaurantSchemaTest extends TestCase
     public function test_catalog_fails_closed_for_unsupported_runtime_drivers(string $driver, string $environment): void
     {
         $this->app->detectEnvironment(fn () => $environment);
+        Schema::shouldReceive('create')->never();
         DB::shouldReceive('getDriverName')->once()->andReturn($driver);
         DB::shouldReceive('statement')->never();
-        Schema::shouldReceive('create')->never();
         $this->expectException(RuntimeException::class);
         $this->migration(self::MIGRATIONS[0])->up();
     }
