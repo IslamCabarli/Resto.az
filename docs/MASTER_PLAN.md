@@ -56,7 +56,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 - [x] T01 infra/dev-stack
 - [x] T02 be/api-base (+ contract additions)
 - [x] T03 be/auth-otp (+ app switch to real auth)
-- [ ] T04 infra/ci
+- [x] T04 infra/ci
 
 ### PHASE B (15-21 Dec): restaurants, search, orders
 
@@ -174,6 +174,8 @@ log in with the same OTP flow (role comes from the user row). Seeder: 1 admin, 1
 ### T04 infra/ci
 
 Scope: .github/workflows/ci.yml : job backend (PHP 8.4, postgres service, composer install, pint --test, php artisan test ); job app (Flutter 3.50.1: flutter analyze, flutter test in apps/customer ); run on PRs to develop. Done: a PR shows green checks; failing code shows red.
+
+2026-12-12 T04 acceptance record: PR #18 actual RED run 48960312259 failed only the deliberate temporary assertion (225 existing tests still passed); after removing that file, actual GREEN run 48960630904 passed both backend (225 tests/3587 assertions, Pint70, strict validate/audits, separate real PostgreSQL/PostGIS migration+DB-health smoke) and Flutter (analyze/103 tests). Existing SQLite test-isolation guards, backend/app source and locks are unchanged. Details: [T04 verification](verification/T04_CI.md). This checkbox becomes formal completion only when final exact-head-green checked PR #18 merges into develop; final run/merge metadata is retained in the PR. Main remains release-only; T05 is a separate next task, not started here.
 
 ### T05 be/restaurants-menu
 
