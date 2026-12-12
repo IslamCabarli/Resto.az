@@ -111,7 +111,7 @@ jobs:
               echo "CI PostgreSQL 16 / PostGIS 3.4 / migrated auth tables / DB health 200 PASS\n";
           } catch (Throwable) {
               // Never print connection credentials, SQL exceptions or raw bodies.
-              fwrite(STDERR, "CI PostgreSQL/PostGIS verification failed.\n");
+              file_put_contents('php://stderr', "CI PostgreSQL/PostGIS verification failed.\n");
               exit(1);
           }
           PHP
