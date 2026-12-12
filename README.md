@@ -6,8 +6,9 @@ Bakı restoranları üçün mobil QR-menyu, sifariş və ödəniş layihəsi. M�
 
 ## Qovluqlar
 
-- `backend/` — Laravel 13 API; T01 development mühiti, T02 versioned API/DB health bazası və bu T03 namizədində OTP/Sanctum auth. Restoran biznes endpoint-ləri T05 və sonrakı tapşırıqlardır.
+- `backend/` — Laravel 13 API; T01 development mühiti, T02 versioned API/DB health bazası və T03 OTP/Sanctum auth. Restoran biznes endpoint-ləri T05 və sonrakı tapşırıqlardır.
 - `infra/` — layihəyə məxsus Docker development mühiti.
+- `.github/workflows/ci.yml` — T04 backend/Flutter GitHub CI; deployment deyil.
 - `docs/api/openapi.yaml` — API kontraktı; dəyişiklik yalnız ayrıca `contract/<topic>` PR seriyası ilə.
 - `docs/design/` — vizual istinad maketləri; gələcək ekranın PNG-si onun implementasiyası deyil.
 - `docs/handoff/LOG.md` — hər PR üçün üçsətirlik iş jurnalı.
@@ -17,11 +18,17 @@ Bakı restoranları üçün mobil QR-menyu, sifariş və ödəniş layihəsi. M�
 
 ## Git qaydası
 
-2026-12-11 Murad təsdiqi: tapşırıqlar eyni söhbətdə ardıcıl davam edir, bir anda yalnız bir master-plan tapşırığı işlənir; yeni söhbət açmaq məcburi deyil. `develop`-dan `infra/<topic>`, `be/<topic>`, `app/<topic>` və ya `contract/<topic>` branch-i aç, kiçik commit-lər et, PR-ı yalnız `develop`-a yönəlt. Lokal yoxlamalar (T04-dən sonra CI də) keçəndə öz PR-ını merge et və task branch-ini sil. `main`/`develop`-a birbaşa push və force push yoxdur. `main`-ə yalnız T25 release mərhələsində `develop` birləşdirilir. Bu iş qaydasıdır; aktiv GitHub branch protection/admin səlahiyyəti olduğu iddia edilmir.
+2026-12-11 Murad təsdiqi: tapşırıqlar eyni söhbətdə ardıcıl davam edir, bir anda yalnız bir master-plan tapşırığı işlənir; yeni söhbət açmaq məcburi deyil. `develop`-dan `infra/<topic>`, `be/<topic>`, `app/<topic>` və ya `contract/<topic>` branch-i aç, kiçik commit-lər et, PR-ı yalnız `develop`-a yönəlt. Lokal yoxlamalar və eyni exact PR head üçün hər iki GitHub CI job-u keçəndə öz PR-ını merge et və task branch-ini sil. `main`/`develop`-a birbaşa push və force push yoxdur. `main`-ə yalnız T25 release mərhələsində `develop` birləşdirilir. Bu iş qaydasıdır; aktiv GitHub branch protection/admin səlahiyyəti olduğu iddia edilmir.
 
 **T03 acceptance:** [Backend #16](https://github.com/IslamCabarli/Resto.az/pull/16) və [app #17](https://github.com/IslamCabarli/Resto.az/pull/17) əvvəl cihaz QA-sı təxirə salındığı üçün Draft idi. Murad sonradan fiziki Android telefonla USB QA-sını təsdiqlədi: real LOCAL API login, eyni installed APK ilə restart/session, server logout/401 və invalid-session cleanup keçdi. Formal tamamlanma hər iki checked PR-in `develop`-a merge olunmasını tələb edir; cari GitHub statusu və merged develop master-plan checkbox-ı əsasdır. Unit/HTTP və native sübut ayrı saxlanılır.
 
 `.env`, açarlar, tokenlər, real SMS/ödəniş məlumatları və signing keystore git-ə düşməməlidir. Mövcud migration redaktə edilmir, yenisi əlavə olunur.
+
+## T04 — GitHub CI
+
+[PR #18](https://github.com/IslamCabarli/Resto.az/pull/18) üçün faktiki [RED run](https://github.com/IslamCabarli/Resto.az/actions/runs/48960312259) və müvəqqəti test silinəndən sonrakı [GREEN run](https://github.com/IslamCabarli/Resto.az/actions/runs/48960630904) var. Hər iki hosted job yaşıl keçib: backend **225 test / 3587 assertion**, Pint 70, strict Composer validate və istisnasız iki audit; Flutter analyze və **103 test**. PostgreSQL/PostGIS migration + DB-health smoke ayrıca real servisdədir; 225 testin SQLite izolyasiya qoruyucuları dəyişməyib.
+
+Workflow `develop` PR-ları və `develop` push-larında işləyir, token yalnız `contents: read`-dir; action SHA-ları, Composer 2.11.3 və Flutter 3.50.1 arxiv checksum-u pinlənib. Host `.env`/açar/DB və telefon dəyişmir, production secret/deploy/native CI testi yoxdur. Yekun docs head-i də yaşıl yoxlanıb #18 yalnız `develop`-a merge ediləndə T04 formal tamamlanır. Ətraflı sübut və sərhədlər: [T04 verification](docs/verification/T04_CI.md).
 
 ## Local run — Windows / PowerShell
 
@@ -150,7 +157,7 @@ docker compose -f infra/docker-compose.yml exec -T php php artisan route:list --
 
 Yeni istifadəçi telefonla guest kimi yaranır; legacy user sütunları/indeksləri saxlanılır. Nullable `restaurant_id` FK-sı və staff demo məlumatları parent restoran sxemi ilə T05-də əlavə edilir. Köhnə migration dəyişdirilməyib.
 
-Yekun lokal yoxlamalar: **225 backend test / 3587 assertion**, Pint 70 fayl, strict Composer validate və istisnasız installed/locked audit 0. Real PostgreSQL/Redis ilə üç ayrı PHP serverində paralel verify yalnız bir token verdi, beş səhv cəhd saxlanıldı və paralel request-lər 204/204/204/429 verdi. Əsas host `127.0.0.1:8000` OTP → `/me` → logout → köhnə token 401 keçdi. Bunlar Flutter/emulator və real SMS sübutu deyil. Təfərrüat: [T03 verification](docs/verification/T03_AUTH.md). CI hələ T04 işidir.
+Yekun lokal yoxlamalar: **225 backend test / 3587 assertion**, Pint 70 fayl, strict Composer validate və istisnasız installed/locked audit 0. Real PostgreSQL/Redis ilə üç ayrı PHP serverində paralel verify yalnız bir token verdi, beş səhv cəhd saxlanıldı və paralel request-lər 204/204/204/429 verdi. Əsas host `127.0.0.1:8000` OTP → `/me` → logout → köhnə token 401 keçdi. Bunlar Flutter/emulator və real SMS sübutu deyil. Təfərrüat: [T03 verification](docs/verification/T03_AUTH.md). Bunlar T03 lokal nəticələridir; ayrıca GitHub CI sübutu T04 bölməsindədir.
 
 ## Mobil tətbiq
 
