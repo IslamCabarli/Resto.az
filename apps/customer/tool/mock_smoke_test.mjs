@@ -8,6 +8,10 @@ assert.equal(contract.components.schemas.Restaurant.properties.cover_image_url.n
 assert.match(contract.paths['/restaurants/{restaurantId}/reviews'].get.description, /newest first/i);
 console.log('PASS contract metadata: nullable restaurant cover image');
 console.log('PASS contract metadata: newest-first review description');
+assert.equal(contract.paths['/tables/resolve'].get.parameters.find(p => p.name === 'token').schema.maxLength, 255);
+assert.equal(contract.paths['/tables/resolve'].get.responses['422'].$ref, '#/components/responses/ValidationError');
+console.log('PASS contract metadata: bounded QR token');
+console.log('PASS contract metadata: QR validation response');
 
 function checkRestaurantCover(restaurant) {
   assert.ok(Object.hasOwn(restaurant, 'cover_image_url'));
@@ -30,6 +34,8 @@ const cases = [
   ['GET', '/restaurants/1/reviews', 200],
   ['POST', '/restaurants/1/reviews', 201, { order_id: 101, rating: 5 }],
   ['GET', '/tables/resolve?token=k9Xp2mQ7', 200],
+  ['GET', '/tables/resolve', 422],
+  ['GET', `/tables/resolve?token=${'x'.repeat(256)}`, 422],
   ['POST', '/orders', 201, { table_id: 12, items: [{ menu_item_id: 31, quantity: 2 }] }],
   ['GET', '/orders', 200],
   ['GET', '/orders/101', 200],
@@ -74,6 +80,7 @@ for (const [method, path, status, body] of cases) {
     if (status === 422) {
       assert.equal(typeof json.code, 'string');
       assert.equal(typeof json.message, 'string');
+      assert.ok(json.errors !== null && typeof json.errors === 'object' && !Array.isArray(json.errors));
     } else if (path === '/health') {
       assert.deepEqual(json, { status: 'ok' });
     } else if (path === '/auth/otp/verify') {
@@ -88,4 +95,4 @@ for (const [method, path, status, body] of cases) {
   }
   console.log(`PASS ${method} ${path} -> ${status}`);
 }
-console.log(`Passed ${cases.length} HTTP mock checks and 2 contract metadata checks. Prism is stateless, not a backend.`);
+console.log(`Passed ${cases.length} HTTP mock checks and 4 contract metadata checks. Prism is stateless, not a backend.`);
