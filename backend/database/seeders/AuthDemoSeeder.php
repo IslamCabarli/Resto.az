@@ -22,6 +22,6 @@ class AuthDemoSeeder extends Seeder
             'locale' => 'az',
             'role' => UserRole::Admin,
         ]));
-        // Staff users are seeded after T05 introduces their parent restaurants.
+        // RestaurantDemoSeeder creates staff only after their demo restaurants exist.
     }
 }
