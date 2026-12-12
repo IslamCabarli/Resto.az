@@ -2,11 +2,11 @@
 
 Android/iOS only. Flutter 3.50.1 stable, Dart 3.14.0. Application ID: az.resto.customer.
 
-## T03 candidate status
+## T03 acceptance
 
-[App Draft PR #17](https://github.com/IslamCabarli/Resto.az/pull/17) depends on [backend Draft PR #16](https://github.com/IslamCabarli/Resto.az/pull/16). Neither is merged; T03 remains unchecked. Local analyze is clean and 102 tests pass. Broad review and focused follow-up have no outstanding actionable findings; reviewers inspected source only, not independent gate runs.
+[App PR #17](https://github.com/IslamCabarli/Resto.az/pull/17) depends on [backend PR #16](https://github.com/IslamCabarli/Resto.az/pull/16); both target `develop`. They were initially published as Draft while device QA was deferred. Murad resumed QA on his physical Android phone on 2026-12-12. Native acceptance now passes; task completion also requires both checked PRs to be merged (see their actual GitHub states and the master plan on merged develop).
 
-**Device QA is NOT RUN / USER-DEFERRED after WHPX80070005.** All `flutter run`, device build/install, force-stop/restart and native fixture procedures below are future-only, requiring Murad to explicitly resume device QA. Source analysis/unit tests do not prove native secure storage or same-installed-APK persistence. See `verification/t03-real-auth.md`.
+**Physical Samsung SM-S9480 / Android 16 API 36: PASS.** Real LOCAL API login, secure-storage restoration after process death, server logout/old-token 401, signed-out restart and invalid-session cleanup passed on the SAME installed APK. Normal `lib/main.dart` was restored afterward. Local analyze is clean and **103 tests** pass, including the native-fixture focus regression. Unit/static review and actual phone results are distinct; full evidence and limits are in [verification/t03-real-auth.md](verification/t03-real-auth.md).
 
 ## Run
 
@@ -52,10 +52,14 @@ caller accidentally requests authenticated access. Current AZ/EN/RU
 Accept-Language headers still apply. No auth interceptor, token or cookie state is
 shared with the public client. OTP, /me and logout always use the main API.
 
-Android emulator 10.0.2.2 means the host computer. Physical phones need a suitable
-HTTPS development server. Both settings require strict absolute HTTP(S) URLs,
-without user info, query strings or fragments. Local cleartext HTTP is enabled in
-the debug manifest only.
+Android emulator 10.0.2.2 means the host computer. A physical phone can use a
+suitable HTTPS development server, or DEBUG-only local USB transport: target the
+confirmed device with `adb -s "$ANDROID_SERIAL" reverse tcp:8000 tcp:8000` and
+`reverse tcp:4010 tcp:4010`, then explicitly build with main
+`http://127.0.0.1:8000/api/v1` and discovery `http://127.0.0.1:4010/api/v1`.
+Keep USB and both local services available; host listeners remain loopback-only.
+Both settings require strict absolute HTTP(S) URLs without user info, query or
+fragment. Cleartext is debug-manifest-only; release still requires HTTPS.
 
 ## Foundation
 
@@ -77,13 +81,12 @@ flutter_localizations and integration_test come from the Flutter SDK.
 ## Device verification
 
 Historical Week 1/2 verification used Resto_API_36 (Pixel 7 / Android 16 API 36)
-and recorded an earlier WHPX workaround with Android Emulator 37.3.10. Those
-observations are not current T03 proof. The lead/user now reports the existing
-AVD failed with WHPX80070005, and the user explicitly chose to **DEFER DEVICE
-TESTING**. Actual T03 emulator/device QA is **NOT RUN — user-deferred**. Do not
-start/interact with the emulator or build/install a device APK now. The command
-below is reference for a later explicitly approved QA run only. NDK 28.2.13676358
-and Android SDK Platform 36 are the previously documented requirements.
+and an earlier WHPX workaround; those mock results are not T03 proof. The latest
+Android Studio launch again failed WHPX80070005. Murad then explicitly selected
+physical-phone QA via USB. T03 passed on Samsung SM-S9480, Android 16/API 36,
+arm64; no Windows/admin/restart/SDK change or emulator retry was used. NDK
+28.2.13676358 and Android SDK Platform 36 were already installed. The legacy
+foundation command below is reference only, not part of the passing T03 run.
 
 ```sh
 flutter test integration_test/foundation_device_test.dart -d emulator-5554
@@ -127,26 +130,23 @@ a delayed logout cannot send or delete a later login's token. Android backup is
 disabled to avoid restoring encrypted preferences without their keys. No token,
 phone or raw HTTP body is logged. Locale remains a device preference.
 
-### Real-device verification — NOT RUN / USER-DEFERRED
+### Real-device verification — physical USB acceptance PASS
 
-- [ ] **T03 overall completion: pending later actual device/persistence proof.**
+The passing run used four distinct PIDs and one installed fixture APK hash,
+with no rebuild/reinstall/uninstall/data clear between phases. It asserted real
+main auth responses and native secure storage; only public discovery used Prism.
+An initial failed run revealed a test-fixture focus problem (not an accepted
+login); its correction is reproduced by a dedicated regression test. No phone,
+OTP, token, raw body or profile screenshot was logged. Normal lib/main.dart is
+installed again, not the test entrypoint.
 
-The user deferred device testing after the reported WHPX80070005 AVD failure.
-Only source/analyze/unit tests and fixture preparation continue; the lead owns
-HTTP/backend integration. No real-device, native secure-storage or process-
-persistence result is claimed. Do not execute device commands while deferred.
-
-`integration_test/real_auth_device_test.dart` is a prepared, explicitly opted-in
-LOCAL fixture, not part of `flutter test`'s unit suite. For a later user-approved
-QA run, build/install it ONCE, then force-stop/start the SAME installed APK for
-persistence phases. It must not be
-rebuilt, reinstalled, uninstalled or data-cleared between phases. The fixture
-uses real main auth responses, with only discovery going to Prism; it takes no
-screenshots and prints only sanitized milestone markers. The optional
-`externalRateLimit` scenario requires quota prepared externally and performs one
-actual request, not a fake 429 response. Detailed commands, safety prerequisites,
-phase markers and pending evidence are in [verification/t03-real-auth.md](verification/t03-real-auth.md).
-No real-device/backend result is claimed by this implementation.
+`integration_test/real_auth_device_test.dart` remains explicitly opt-in and LOCAL
+only. Intentional reruns require a signed-out test installation and a new run ID;
+never wipe active credentials or loop until quotas are exhausted. The optional
+externalRateLimit scenario requires externally prepared REAL quota, not a fake
+429. It and native outage/5xx failure injection were not run. Exact APK hashes,
+PIDs, commands, final gates and limits are in
+[verification/t03-real-auth.md](verification/t03-real-auth.md).
 
 The older `auth_device_test.dart`, `session_restart_test.dart` and
 `persistence_device_test.dart` are **legacy Prism fixtures**, not T03 real-auth
