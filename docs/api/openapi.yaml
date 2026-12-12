@@ -355,6 +355,7 @@ paths:
           required: true
           schema:
             type: string
+            maxLength: 255
             example: k9Xp2mQ7
       responses:
         '200':
@@ -373,6 +374,8 @@ paths:
                         $ref: '#/components/schemas/Table'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
 
   /orders:
     post:
