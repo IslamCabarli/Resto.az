@@ -60,7 +60,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 
 ### PHASE B (15-21 Dec): restaurants, search, orders
 
-- [ ] T05 be/restaurants-menu
+- [x] T05 be/restaurants-menu
 - [ ] T06 be/search-budget
 - [ ] T07 app/use-real-backend
 - [ ] T08 be/orders
@@ -184,6 +184,8 @@ Scope: migrations for restaurants, translations, cuisines, tables, categories, i
 2026-12-12 Murad-approved T05 clarification: when several discounts are active for one item, use only the highest percent (do not stack). Preserve the exact integer half-up formula from section 3 and inclusive starts_at/ends_at window. A restaurant with no cover image returns explicit cover_image_url: null; align the existing Restaurant schema with section 5 through separate contract/t05-restaurant-shapes PR (nullable:true, no rename/removal). Existing Flutter parsing already accepts null. The contract PR also documents newest-first reviews and updates mock metadata/shape checks; real restaurant/menu/QR endpoint tests follow in the same T05 backend PR series. This is not a T05 completion checkbox or review-backend implementation (T13).
 
 2026-12-12 T05 technical contract follow-up: document the existing tables/resolve FormRequest and varchar capacity as token maxLength:255 plus the existing normalized 422 ValidationError response, through separate contract/t05-qr-validation PR. No new field/endpoint/business rule is introduced. Update mock metadata and negative request checks; the same backend PR series tests valid unknown255→404 and invalid256→422/object errors. T05 remains incomplete until its backend acceptance/checked merge.
+
+2026-12-12 T05 acceptance candidate: backend431tests/7741assertions/Pint115, strict validate/both uncached audits/dev-stack and Flutter analyze/103 pass. Five new test classes guard BEFORE refresh;25 unsafe configuration cases prohibit DB connection. Actual disposable PG verifies legacy preservation/generated geography/raw updates/owned-only rollback/reapply/idempotent seed plus53HTTP cases and fractional model-scope boundaries. Guarded primary LOCAL resto DB received exactly4additive migrations and repeat-stable demo seed: existing1admin/user columns/indexes/auth rows/env/key preserved,5staff added,26readonlyHTTP cases pass. Static focused reviews at8769ebf close P2 findings with no remaining actionableP1/P2; not independent execution/GitHub approval. Contract19/21 merged with exact-head/postmerge green; details [T05 verification](verification/T05_RESTAURANTS_MENU.md). This checkbox is formal ONLY when final exact-head-green checked backendPR20 merges into develop; final SHA/run/merge metadata stays in that PR to avoid recursive docs commits. Main/release, app discovery switch, realSMS/device/reviews/orders/deploy remain untouched. T06 is next, not started.
 
 ### T06 be/search-budget
 

@@ -6,7 +6,7 @@ Bakı restoranları üçün mobil QR-menyu, sifariş və ödəniş layihəsi. M�
 
 ## Qovluqlar
 
-- `backend/` — Laravel 13 API; T01 development mühiti, T02 versioned API/DB health bazası və T03 OTP/Sanctum auth. Restoran biznes endpoint-ləri T05 və sonrakı tapşırıqlardır.
+- `backend/` — Laravel 13 API; T01 development mühiti, T02 API bazası, T03 OTP/Sanctum auth və T05 public restoran detail/menu/QR resolution. Siyahı/axtarış T06-dır.
 - `infra/` — layihəyə məxsus Docker development mühiti.
 - `.github/workflows/ci.yml` — T04 backend/Flutter GitHub CI; deployment deyil.
 - `docs/api/openapi.yaml` — API kontraktı; dəyişiklik yalnız ayrıca `contract/<topic>` PR seriyası ilə.
@@ -29,6 +29,16 @@ Bakı restoranları üçün mobil QR-menyu, sifariş və ödəniş layihəsi. M�
 [PR #18](https://github.com/IslamCabarli/Resto.az/pull/18) üçün faktiki [RED run](https://github.com/IslamCabarli/Resto.az/actions/runs/48960312259) və müvəqqəti test silinəndən sonrakı [GREEN run](https://github.com/IslamCabarli/Resto.az/actions/runs/48960630904) var. Hər iki hosted job yaşıl keçib: backend **225 test / 3587 assertion**, Pint 70, strict Composer validate və istisnasız iki audit; Flutter analyze və **103 test**. PostgreSQL/PostGIS migration + DB-health smoke ayrıca real servisdədir; 225 testin SQLite izolyasiya qoruyucuları dəyişməyib.
 
 Workflow `develop` PR-ları və `develop` push-larında işləyir, token yalnız `contents: read`-dir; action SHA-ları, Composer 2.11.3 və Flutter 3.50.1 arxiv checksum-u pinlənib. Host `.env`/açar/DB və telefon dəyişmir, production secret/deploy/native CI testi yoxdur. Yekun docs head-i də yaşıl yoxlanıb #18 yalnız `develop`-a merge ediləndə T04 formal tamamlanır. Ətraflı sübut və sərhədlər: [T04 verification](docs/verification/T04_CI.md).
+
+## T05 — Restoran, menu və QR backend
+
+[Backend PR #20](https://github.com/IslamCabarli/Resto.az/pull/20) və ayrıca contract [#19](https://github.com/IslamCabarli/Resto.az/pull/19)/[#21](https://github.com/IslamCabarli/Resto.az/pull/21) seriyası. Public `GET /api/v1/restaurants/{id}`, `GET /api/v1/restaurants/{id}/menu`, `GET /api/v1/tables/resolve?token=...` implement edilib. AZ/EN/RU→AZ fallback, active-only404, whitelist edilmiş payload, nullable cover/distance, integer qəpik və ən yüksək aktiv endirim (stack edilmir) saxlanılır. QR tokeni cavaba/log-a çıxmır; invalid input422, unknown/inactive404, limit255 simvoldur.
+
+Yalnız LOCAL üçün idempotent demo: **5 uydurma Bakı restoranı, 20 kateqoriya, 140 məhsul, 30 masa, 5 kitchen staff**, üçdilli mətn və 15 endirim. Bunlar real biznes/ünvan/əməkdaşlıq iddiası deyil. Yeni/uyğun lokal bazada migration-dan sonra `docker compose -f infra/docker-compose.yml exec -T php php artisan db:seed --no-interaction` istifadə edilə bilər; collision/edited demo content zamanı təhlükəsiz imtina edir — mövcud data-nı silib/resetləmə. Təkrarda QR, ID və endirim tarixləri dəyişmir; tarixlər ilk seed-də yaranır, sonradan avtomatik uzadılmır.
+
+Faktiki yoxlamalar: **431 test / 7741 assertion**, Pint115, strict Composer validate/iki uncached audit/dev-stack, Flutter analyze/103 test; ayrıca disposable realPG **53 HTTP** və əsas lokal DB-də **26 read-only HTTP** case. Əsas DB-də dörd additive migration və iki seed mövcud bir admini, user sütun/indexlərini, OTP/token rows və env/key-ni qorudu; beş staff əlavə edildi. Static P2 düzəlişləri bağlanıb, GitHub approval kimi təqdim edilmir. Detallar: [T05 verification](docs/verification/T05_RESTAURANTS_MENU.md).
+
+Formal T05 checkbox və **5/25 tapşırıq** yalnız PR20-nin son exact-head yaşıl CI/checked merge-i ilə `develop`-da qüvvəyə minir; yekun SHA/run/merge metadata PR-də saxlanılır. Bu məhsul-hazırlıq faizi deyil. **Mobil discovery hələ mock-dur; real backend keçidi T07, list/search/recalc/GIST T06-dır.** Native/SMS/payment/reviews/deployment işi bu tapşırıqda görülməyib.
 
 ## Local run — Windows / PowerShell
 
@@ -83,7 +93,7 @@ docker compose -f infra/docker-compose.yml exec php php artisan serve --host=0.0
 
 `--no-reload` vacibdir: Laravel-in reload rejimi HTTP child prosesindən Docker-in DB_HOST/REDIS_HOST ayarlarını süzə bilər. Bu flag servis hostlarını saxlayır; `.env` dəyişəndə serveri özün yenidən başlat. `--tries=1` başqa porta səssiz keçidin qarşısını alır.
 
-Gözlənilən: `http://127.0.0.1:8000` Laravel-in lokal başlanğıc səhifəsini açır. Bu, istifadəçi üçün veb məhsul deyil, development yoxlamasıdır. Public `/api/v1/health` real DB-ni yoxlayır; bu T03 namizədində auth/logout da realdır, restoran biznes endpoint-ləri T05 və sonrakı tapşırıqlardır. Server artıq işləyirsə, ikinci dəfə başlatma. Windows bind-mount cold boot gecikə bilər: bir saniyəlik readiness retry-ləri ilə serveri yükləmək əvəzinə bir sorğuya kifayət qədər vaxt ver; yekun host health 4.2 saniyədə 200 qaytardı.
+Gözlənilən: `http://127.0.0.1:8000` Laravel-in lokal başlanğıc səhifəsini açır. Bu, istifadəçi üçün veb məhsul deyil, development yoxlamasıdır. Public `/api/v1/health` real DB-ni yoxlayır; auth/logout və T05 restoran detail/menu/QR endpoint-ləri realdır; restaurant list/search T06-dır. Server artıq işləyirsə, ikinci dəfə başlatma. Windows bind-mount cold boot gecikə bilər: bir saniyəlik readiness retry-ləri ilə serveri yükləmək əvəzinə bir sorğuya kifayət qədər vaxt ver; yekun host health 4.2 saniyədə 200 qaytardı.
 
 ### 4. Yoxlama komandaları
 
@@ -155,7 +165,7 @@ docker compose -f infra/docker-compose.yml exec -T php php artisan db:seed --cla
 docker compose -f infra/docker-compose.yml exec -T php php artisan route:list --path=api/v1
 ```
 
-Yeni istifadəçi telefonla guest kimi yaranır; legacy user sütunları/indeksləri saxlanılır. Nullable `restaurant_id` FK-sı və staff demo məlumatları parent restoran sxemi ilə T05-də əlavə edilir. Köhnə migration dəyişdirilməyib.
+Yeni istifadəçi telefonla guest kimi yaranır; legacy user sütunları/indeksləri saxlanılır. T03-də deferred olan nullable `restaurant_id` FK-sı və staff demo məlumatları parent restoran sxemi ilə T05-də əlavə olundu. Köhnə migration dəyişdirilməyib.
 
 Yekun lokal yoxlamalar: **225 backend test / 3587 assertion**, Pint 70 fayl, strict Composer validate və istisnasız installed/locked audit 0. Real PostgreSQL/Redis ilə üç ayrı PHP serverində paralel verify yalnız bir token verdi, beş səhv cəhd saxlanıldı və paralel request-lər 204/204/204/429 verdi. Əsas host `127.0.0.1:8000` OTP → `/me` → logout → köhnə token 401 keçdi. Bunlar Flutter/emulator və real SMS sübutu deyil. Təfərrüat: [T03 verification](docs/verification/T03_AUTH.md). Bunlar T03 lokal nəticələridir; ayrıca GitHub CI sübutu T04 bölməsindədir.
 
