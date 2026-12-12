@@ -2,6 +2,18 @@
 // Start Prism first; see ../README.md. These requests only target a local mock.
 import assert from 'node:assert/strict';
 
+// Metadata checks do not pretend that stateless Prism proves review ordering.
+const contract = Bun.YAML.parse(await Bun.file(new URL('../../../docs/api/openapi.yaml', import.meta.url)).text());
+assert.equal(contract.components.schemas.Restaurant.properties.cover_image_url.nullable, true);
+assert.match(contract.paths['/restaurants/{restaurantId}/reviews'].get.description, /newest first/i);
+console.log('PASS contract metadata: nullable restaurant cover image');
+console.log('PASS contract metadata: newest-first review description');
+
+function checkRestaurantCover(restaurant) {
+  assert.ok(Object.hasOwn(restaurant, 'cover_image_url'));
+  assert.ok(restaurant.cover_image_url === null || typeof restaurant.cover_image_url === 'string');
+}
+
 const base = process.env.MOCK_BASE_URL ?? 'http://127.0.0.1:4010/api/v1';
 assert.equal(new URL(base).hostname, '127.0.0.1', 'Only a local mock is allowed');
 
@@ -69,8 +81,11 @@ for (const [method, path, status, body] of cases) {
       assert.ok(json.user);
     } else {
       assert.ok(Object.hasOwn(json, 'data'), `${path}: missing data envelope`);
+      if (path.startsWith('/restaurants?')) json.data.forEach(checkRestaurantCover);
+      if (path === '/restaurants/1') checkRestaurantCover(json.data);
+      if (path.startsWith('/tables/resolve?')) checkRestaurantCover(json.data.restaurant);
     }
   }
   console.log(`PASS ${method} ${path} -> ${status}`);
 }
-console.log(`Passed ${cases.length} mock checks. Prism is stateless, not a backend.`);
+console.log(`Passed ${cases.length} HTTP mock checks and 2 contract metadata checks. Prism is stateless, not a backend.`);
