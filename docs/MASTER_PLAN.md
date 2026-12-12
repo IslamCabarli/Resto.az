@@ -55,7 +55,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 
 - [x] T01 infra/dev-stack
 - [x] T02 be/api-base (+ contract additions)
-- [ ] T03 be/auth-otp (+ app switch to real auth)
+- [x] T03 be/auth-otp (+ app switch to real auth)
 - [ ] T04 infra/ci
 
 ### PHASE B (15-21 Dec): restaurants, search, orders
