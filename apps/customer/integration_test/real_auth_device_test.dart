@@ -28,6 +28,26 @@ Future<void> _waitFor(
   fail('Timed out at $milestone');
 }
 
+Future<void> enterRealAuthFixtureText(
+  WidgetTester tester,
+  Key key,
+  String value,
+) async {
+  // Native integration bindings do not reset focusedEditable on clearClient.
+  // After the app unfocuses an OTP field, showKeyboard can otherwise treat the
+  // same EditableTextState as still focused and silently drop the next input.
+  tester.binding.focusedEditable = null;
+  final field = find.byKey(key);
+  await tester.enterText(field, value);
+  await tester.pump();
+  expect(
+    tester.widget<TextFormField>(field).controller?.text == value,
+    isTrue,
+    reason:
+        'Fixture input must be applied before submitting; values are private',
+  );
+}
+
 Future<void> _expectRevokedAtMain(AppConfig config, String revokedToken) async {
   // A separate MAIN-only probe checks the old snapshot after secure deletion.
   // No logging interceptors, public client, response overrides or storage writes.
@@ -78,7 +98,7 @@ void main() {
     final discovery = Uri.parse(config.discoveryBaseUrl);
     expect(
       main.scheme == 'http' &&
-          main.host == '10.0.2.2' &&
+          const ['10.0.2.2', '127.0.0.1'].contains(main.host) &&
           main.port == 8000 &&
           main.path == '/api/v1/',
       isTrue,
@@ -86,7 +106,7 @@ void main() {
     );
     expect(
       discovery.scheme == 'http' &&
-          discovery.host == '10.0.2.2' &&
+          discovery.host == main.host &&
           discovery.port == 4010 &&
           discovery.path == '/api/v1/',
       isTrue,
@@ -145,7 +165,11 @@ void main() {
         () => find.byKey(const Key('phoneInput')).evaluate().isNotEmpty,
         'phone',
       );
-      await tester.enterText(find.byKey(const Key('phoneInput')), '501234567');
+      await enterRealAuthFixtureText(
+        tester,
+        const Key('phoneInput'),
+        '501234567',
+      );
       await tester.tap(find.byKey(const Key('requestOtp')));
       await _waitFor(
         tester,
@@ -169,7 +193,11 @@ void main() {
         () => find.byKey(const Key('phoneInput')).evaluate().isNotEmpty,
         'phone',
       );
-      await tester.enterText(find.byKey(const Key('phoneInput')), '501234567');
+      await enterRealAuthFixtureText(
+        tester,
+        const Key('phoneInput'),
+        '501234567',
+      );
       await tester.tap(find.byKey(const Key('requestOtp')));
       await _waitFor(
         tester,
@@ -178,7 +206,7 @@ void main() {
       );
       // One real invalid attempt, then the LOCAL-only fixed code. No extra OTP
       // request: retain the existing 60-second app cooldown and server quotas.
-      await tester.enterText(find.byKey(const Key('otpInput')), '000000');
+      await enterRealAuthFixtureText(tester, const Key('otpInput'), '000000');
       await tester.tap(find.byKey(const Key('verifyOtp')));
       await _waitFor(
         tester,
@@ -187,7 +215,11 @@ void main() {
       );
       expect(c.read(sessionProvider).value == null, isTrue);
       expect(await storage.read(StorageKeys.token) == null, isTrue);
-      await tester.enterText(find.byKey(const Key('otpInput')), _localOnlyOtp);
+      await enterRealAuthFixtureText(
+        tester,
+        const Key('otpInput'),
+        _localOnlyOtp,
+      );
       await tester.tap(find.byKey(const Key('verifyOtp')));
       await _waitFor(
         tester,
