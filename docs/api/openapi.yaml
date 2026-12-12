@@ -294,6 +294,7 @@ paths:
     get:
       tags: [Reviews]
       summary: Restoranın rəyləri
+      description: Rəylər ən yenidən köhnəyə sıralanır (newest first).
       security: []
       parameters:
         - $ref: '#/components/parameters/RestaurantId'
@@ -799,6 +800,7 @@ components:
           example: true
         cover_image_url:
           type: string
+          nullable: true
           example: https://cdn.resto.az/restaurants/1/cover.jpg
         distance_m:
           type: integer
