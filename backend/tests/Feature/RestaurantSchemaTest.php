@@ -44,6 +44,8 @@ class RestaurantSchemaTest extends TestCase
         $this->assertSame('sqlite', config('database.default'));
         $this->assertSame(':memory:', config('database.connections.sqlite.database'));
         $this->assertEmpty(config('database.connections.sqlite.url'));
+        $url = config('database.connections.sqlite.url');
+        $this->assertTrue($url === null || $url === '');
         $this->assertSame('sqlite', DB::connection()->getDriverName());
     }
 
@@ -338,6 +340,8 @@ class RestaurantSchemaTest extends TestCase
         Discount::factory()->create(['starts_at' => $at->copy()->addSecond(), 'ends_at' => $at->copy()->addHour()]);
         Discount::factory()->create(['starts_at' => $at->copy()->subHour(), 'ends_at' => $at->copy()->subSecond()]);
         $this->assertSame([$discount->id], Discount::query()->active($at)->pluck('id')->all());
+        $this->assertSame([], Discount::query()->active($at->copy()->addMicrosecond())->pluck('id')->all());
+        $this->assertSame([], Discount::query()->active($at->copy()->subMicrosecond())->pluck('id')->all());
     }
 
     public function test_restaurant_deletion_cascades_catalog_children_but_preserves_users_and_cuisines(): void

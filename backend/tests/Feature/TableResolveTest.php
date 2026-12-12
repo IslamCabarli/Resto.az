@@ -16,6 +16,17 @@ class TableResolveTest extends TestCase
     use RefreshDatabase;
     use RestaurantFixtures;
 
+    protected function beforeRefreshingDatabase(): void
+    {
+        // Fail before RefreshDatabase can invoke migrate:fresh on any target.
+        $this->assertTrue(app()->environment('testing'));
+        $this->assertSame('sqlite', config('database.default'));
+        $this->assertSame(':memory:', config('database.connections.sqlite.database'));
+        $url = config('database.connections.sqlite.url');
+        $this->assertTrue($url === null || $url === '');
+        $this->assertSame('array', config('cache.default'));
+    }
+
     protected function setUp(): void
     {
         parent::setUp();

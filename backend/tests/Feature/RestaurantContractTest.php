@@ -13,6 +13,17 @@ class RestaurantContractTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function beforeRefreshingDatabase(): void
+    {
+        // Fail before RefreshDatabase can invoke migrate:fresh on any target.
+        $this->assertTrue(app()->environment('testing'));
+        $this->assertSame('sqlite', config('database.default'));
+        $this->assertSame(':memory:', config('database.connections.sqlite.database'));
+        $url = config('database.connections.sqlite.url');
+        $this->assertTrue($url === null || $url === '');
+        $this->assertSame('array', config('cache.default'));
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -57,6 +68,21 @@ class RestaurantContractTest extends TestCase
         $this->assertEqualsCanonicalizing(['restaurant', 'table'], array_keys($response->json('data')));
         $this->assertEqualsCanonicalizing($this->publicKeys(), array_keys($response->json('data.restaurant')));
         $this->assertArrayHasKey('cover_image_url', $response->json('data.restaurant'));
+    }
+
+    public function test_unknown_255_character_qr_token_is_valid_input_and_returns_not_found(): void
+    {
+        $response = $this->getJson('/api/v1/tables/resolve?token='.str_repeat('x', 255))
+            ->assertNotFound()->assertJsonPath('code', 'not_found');
+        $this->assertIsObject(json_decode($response->getContent(), false, 512, JSON_THROW_ON_ERROR)->errors);
+    }
+
+    public function test_256_character_qr_token_returns_documented_object_validation_error(): void
+    {
+        $response = $this->getJson('/api/v1/tables/resolve?token='.str_repeat('x', 256))
+            ->assertUnprocessable()->assertJsonPath('code', 'validation_failed')
+            ->assertJsonStructure(['errors' => ['token']]);
+        $this->assertIsObject(json_decode($response->getContent(), false, 512, JSON_THROW_ON_ERROR)->errors);
     }
 
     private function restaurantWithoutCover(): Restaurant

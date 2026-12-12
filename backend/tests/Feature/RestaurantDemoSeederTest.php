@@ -39,6 +39,17 @@ class RestaurantDemoSeederTest extends TestCase
         'personal_access_tokens' => 0,
     ];
 
+    protected function beforeRefreshingDatabase(): void
+    {
+        // Fail before RefreshDatabase can invoke migrate:fresh on any target.
+        $this->assertTrue(app()->environment('testing'));
+        $this->assertSame('sqlite', config('database.default'));
+        $this->assertSame(':memory:', config('database.connections.sqlite.database'));
+        $url = config('database.connections.sqlite.url');
+        $this->assertTrue($url === null || $url === '');
+        $this->assertSame('array', config('cache.default'));
+    }
+
     protected function setUp(): void
     {
         // RefreshDatabase runs migrations while APP_ENV is still testing. Only

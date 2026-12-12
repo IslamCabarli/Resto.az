@@ -42,6 +42,9 @@ class Discount extends Model
 
     public function scopeActive(Builder $query, CarbonInterface $at): Builder
     {
-        return $query->where('starts_at', '<=', $at)->where('ends_at', '>=', $at);
+        // DateTime bindings truncate fractions; retain the precise inclusive instant.
+        $instant = $at->format($at->microsecond === 0 ? 'Y-m-d H:i:s' : 'Y-m-d H:i:s.u');
+
+        return $query->where('starts_at', '<=', $instant)->where('ends_at', '>=', $instant);
     }
 }
