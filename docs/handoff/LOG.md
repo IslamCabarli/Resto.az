@@ -63,3 +63,14 @@
 - Nə edildi: Versioned API, vahid təhlükəsiz/localized error formatı, AZ/EN/RU middleware-i, explicit public-field resource/pagination helper-ləri və DB SELECT 1 ilə public health əlavə edildi; contract seriyası PR #14 ilə birləşdirilib.
 - Necə yoxlandı: 95 backend test/2172 assertion, Pint 45 fayl; real PostgreSQL HTTP 200, AZ/EN/RU və 404/405; ayrıca owned PHP prosesində DB bağlantısı rədd ediləndə debug=true ilə təhlükəsiz HTTP 503; Composer strict validate və istisnasız installed/locked audit 0; Flutter analyze təmiz, 72 test keçdi.
 - Qeyd/növbəti sərhəd: T02 statusu yekun API PR-si develop-a merge olduqda tamam sayılır; T03 bu eyni söhbətdə ayrıca task-dır. Real auth/logout/SMS/restaurant endpoint-ləri yoxdur, app hələ mock-dadır; migration/dependency/infra dəyişməyib, shared cache/queue və əsas DB dayandırılmayıb. Mövcud app testlərinin qeyri-fatal hit-test warning-ləri qalır; CI T04-dədir.
+
+
+## 2026-12-12 — T03 [PR #16](https://github.com/IslamCabarli/Resto.az/pull/16), be/auth-otp → develop (Draft; not merged)
+- Nə edildi: Hash-only/local-only OTP, atomik telefon/IP request kvotaları, Sanctum bearer auth, current-token logout, owner-only profil, yeni qoruyucu migration-lar və local demo admin əlavə edildi; T03 cihaz sərhədi açıq saxlanıldı.
+- Necə yoxlandı: Müstəqil rerun 225 backend test/3587 assertion, Pint 70 fayl, Composer strict və istisnasız installed/locked audit 0; real PostgreSQL/Redis ilə 3 PHP serverində paralel verify yalnız 1 token, 5 səhv cəhd persist, request 204/204/204/429; main host OTP/me/logout/401 və oversized bearer 500→401/max-ID regression keçdi, owned fixture/server-lər təmizləndi.
+- Qeyd/növbəti sərhəd: WHPX 80070005-dən sonra Murad cihaz QA-sını təxirə saldı; PR Draft qalır, merge və T03 checkbox yoxdur. App namizədi app/real-auth-dadır; real SMS/provider, restoran backend-i və CI yoxdur, shared cache/queue silinməyib; təfərrüat docs/verification/T03_AUTH.md.
+
+## 2026-12-12 — T03 PR #16, fiziki Android acceptance davamı
+- Nə edildi: Murad USB telefon QA-sını təsdiqlədi; əvvəlki deferral bu run üçün bitdi. Backend kodu dəyişmədi, mövcud Docker container/volume-ları no-build/no-pull ilə açıldı; native nəticələr və təhlükəsiz fixture cleanup sənədləşdirildi.
+- Necə yoxlandı: Tam yeni exit-0 rerun 225 test/3587 assertion, Pint 70, strict validate və hər iki uncached audit təmiz, real stack probe PASS; Samsung Android 16-da eyni APK ilə real login, restart /me, logout/old-token 401, guest restart və invalid cleanup keçdi; normal APK bərpa olundu, yalnız owned 2 OTP/1 guest silindi, token 0.
+- Qeyd/növbəti sərhəd: Native gate artıq PASS-dır; exact checked #16/#17 yalnız develop-a merge olunanda T03 tamamlanır, main dəyişmir. İlk uğursuz native run ayrıca qeyddədir; app fixture fokus regresiyası/103 test ayrıca app PR-dədir. Real SMS, iOS, restoran backend-i və CI yoxdur; shared cache/queue/telefon məlumatları silinməyib.

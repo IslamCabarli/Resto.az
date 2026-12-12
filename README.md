@@ -6,7 +6,7 @@ Bakı restoranları üçün mobil QR-menyu, sifariş və ödəniş layihəsi. M�
 
 ## Qovluqlar
 
-- `backend/` — Laravel 13 API; T01 development mühiti, T02 versioned API bazası və real DB health yoxlamasıdır; biznes endpoint-ləri sonrakı tapşırıqlardır.
+- `backend/` — Laravel 13 API; T01 development mühiti, T02 versioned API/DB health bazası və bu T03 namizədində OTP/Sanctum auth. Restoran biznes endpoint-ləri T05 və sonrakı tapşırıqlardır.
 - `infra/` — layihəyə məxsus Docker development mühiti.
 - `docs/api/openapi.yaml` — API kontraktı; dəyişiklik yalnız ayrıca `contract/<topic>` PR seriyası ilə.
 - `docs/design/` — vizual istinad maketləri; gələcək ekranın PNG-si onun implementasiyası deyil.
@@ -18,6 +18,8 @@ Bakı restoranları üçün mobil QR-menyu, sifariş və ödəniş layihəsi. M�
 ## Git qaydası
 
 2026-12-11 Murad təsdiqi: tapşırıqlar eyni söhbətdə ardıcıl davam edir, bir anda yalnız bir master-plan tapşırığı işlənir; yeni söhbət açmaq məcburi deyil. `develop`-dan `infra/<topic>`, `be/<topic>`, `app/<topic>` və ya `contract/<topic>` branch-i aç, kiçik commit-lər et, PR-ı yalnız `develop`-a yönəlt. Lokal yoxlamalar (T04-dən sonra CI də) keçəndə öz PR-ını merge et və task branch-ini sil. `main`/`develop`-a birbaşa push və force push yoxdur. `main`-ə yalnız T25 release mərhələsində `develop` birləşdirilir. Bu iş qaydasıdır; aktiv GitHub branch protection/admin səlahiyyəti olduğu iddia edilmir.
+
+**T03 acceptance:** [Backend #16](https://github.com/IslamCabarli/Resto.az/pull/16) və [app #17](https://github.com/IslamCabarli/Resto.az/pull/17) əvvəl cihaz QA-sı təxirə salındığı üçün Draft idi. Murad sonradan fiziki Android telefonla USB QA-sını təsdiqlədi: real LOCAL API login, eyni installed APK ilə restart/session, server logout/401 və invalid-session cleanup keçdi. Formal tamamlanma hər iki checked PR-in `develop`-a merge olunmasını tələb edir; cari GitHub statusu və merged develop master-plan checkbox-ı əsasdır. Unit/HTTP və native sübut ayrı saxlanılır.
 
 `.env`, açarlar, tokenlər, real SMS/ödəniş məlumatları və signing keystore git-ə düşməməlidir. Mövcud migration redaktə edilmir, yenisi əlavə olunur.
 
@@ -74,7 +76,7 @@ docker compose -f infra/docker-compose.yml exec php php artisan serve --host=0.0
 
 `--no-reload` vacibdir: Laravel-in reload rejimi HTTP child prosesindən Docker-in DB_HOST/REDIS_HOST ayarlarını süzə bilər. Bu flag servis hostlarını saxlayır; `.env` dəyişəndə serveri özün yenidən başlat. `--tries=1` başqa porta səssiz keçidin qarşısını alır.
 
-Gözlənilən: `http://127.0.0.1:8000` Laravel-in lokal başlanğıc səhifəsini açır. Bu, istifadəçi üçün veb məhsul deyil, development yoxlamasıdır. T02-də public `/api/v1/health` real DB-ni yoxlayır; auth/logout T03, restoran biznes endpoint-ləri T05 və sonrakı tapşırıqlardır. Server artıq işləyirsə, ikinci dəfə başlatma.
+Gözlənilən: `http://127.0.0.1:8000` Laravel-in lokal başlanğıc səhifəsini açır. Bu, istifadəçi üçün veb məhsul deyil, development yoxlamasıdır. Public `/api/v1/health` real DB-ni yoxlayır; bu T03 namizədində auth/logout da realdır, restoran biznes endpoint-ləri T05 və sonrakı tapşırıqlardır. Server artıq işləyirsə, ikinci dəfə başlatma. Windows bind-mount cold boot gecikə bilər: bir saniyəlik readiness retry-ləri ilə serveri yükləmək əvəzinə bir sorğuya kifayət qədər vaxt ver; yekun host health 4.2 saniyədə 200 qaytardı.
 
 ### 4. Yoxlama komandaları
 
@@ -115,7 +117,7 @@ Konteynerləri saxlayıb məlumatı qorumaq üçün `docker compose -f infra/doc
 
 ## API bazası — T02
 
-İstehsal kodunda hazırda yalnız `GET|HEAD /api/v1/health` var; test fixture route-ları tətbiqə daxil edilmir. Health public-dir, Bearer token istəmir və `SELECT 1` uğurla icra ediləndə dəqiq `{"status":"ok"}` qaytarır. Bu operational cavab ümumi `data` qaydasının master plandakı istisnasıdır. DB əlaqəsi/sorğusu uğursuzdursa, təhlükəsiz `503` qaytarılır; SQL, host, açar, exception/stack məlumatları cavaba düşmür. Cavab `Cache-Control: no-store, private` daşıyır.
+T02 mərhələsində tətbiq koduna yalnız `GET|HEAD /api/v1/health` əlavə edilmişdi; test fixture route-ları tətbiqə daxil edilmir. Bu T03 namizədinin əlavə auth route-ları aşağıdadır. Health public-dir, Bearer token istəmir və `SELECT 1` uğurla icra ediləndə dəqiq `{"status":"ok"}` qaytarır. Bu operational cavab ümumi `data` qaydasının master plandakı istisnasıdır. DB əlaqəsi/sorğusu uğursuzdursa, təhlükəsiz `503` qaytarılır; SQL, host, açar, exception/stack məlumatları cavaba düşmür. Cavab `Cache-Control: no-store, private` daşıyır.
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8000/api/v1/health
@@ -132,8 +134,26 @@ Gələcək output resource-ları `ApiResource`-dan törəyib `toArray()` içind�
 
 T02 yoxlamaları: 95 backend test/2172 assertion, Pint 45 fayl; ayrıca real PostgreSQL HTTP health, AZ/EN/RU routing xətaları və primary DB-yə toxunmayan ayrı prosesdə həqiqi bağlantı uğursuzluğu ilə təhlükəsiz HTTP 503. SQLite unit/feature sınaqları real PostgreSQL sübutundan ayrıdır. `/auth/logout` artıq kontraktda/mock-da var, amma real endpoint/token revocation **yalnız T03-dədir**. Yeni paket, migration və real auth əlavə edilməyib. CI T04 işidir.
 
+## Real auth — T03 (lokal və fiziki Android acceptance keçib)
+
+`be/auth-otp` namizədində public `POST /api/v1/auth/otp/request` (204), `POST /api/v1/auth/otp/verify` (top-level `token`, `user`), bearer `GET|HEAD /api/v1/me`, `PATCH /api/v1/me` (`data`) və `POST /api/v1/auth/logout` (204) var. Logout yalnız cari tokeni silir; `/me` yalnız öz istifadəçisinin `name`/`locale` sahələrini dəyişir. Cookie/session auth və Sanctum SPA/CSRF route-u aktiv deyil.
+
+OTP: hash-only, 5 dəqiqə, maksimum 5 verify cəhdi; request hər telefon **və** IP üçün 3/600 saniyədir. `123456` yalnız `APP_ENV=local`-dır; `SMS_DRIVER=log` yalnız redacted lokal hadisə yazır — telefon/kod/token yox. Nonlocal mühitdə real SMS qurulmayıb, default log sender 503 ilə fail-closed davranır. Bu production SMS hazırlığı deyil.
+
+Mövcud `.env`/açarı saxlayaraq yeni migration-ları tətbiq et. Yalnız lokal demo admin üçün seeder idempotentdir və mövcud istifadəçini adminə yüksəltmir:
+
+```powershell
+docker compose -f infra/docker-compose.yml exec -T php php artisan migrate --no-interaction
+docker compose -f infra/docker-compose.yml exec -T php php artisan db:seed --class=AuthDemoSeeder --no-interaction
+docker compose -f infra/docker-compose.yml exec -T php php artisan route:list --path=api/v1
+```
+
+Yeni istifadəçi telefonla guest kimi yaranır; legacy user sütunları/indeksləri saxlanılır. Nullable `restaurant_id` FK-sı və staff demo məlumatları parent restoran sxemi ilə T05-də əlavə edilir. Köhnə migration dəyişdirilməyib.
+
+Yekun lokal yoxlamalar: **225 backend test / 3587 assertion**, Pint 70 fayl, strict Composer validate və istisnasız installed/locked audit 0. Real PostgreSQL/Redis ilə üç ayrı PHP serverində paralel verify yalnız bir token verdi, beş səhv cəhd saxlanıldı və paralel request-lər 204/204/204/429 verdi. Əsas host `127.0.0.1:8000` OTP → `/me` → logout → köhnə token 401 keçdi. Bunlar Flutter/emulator və real SMS sübutu deyil. Təfərrüat: [T03 verification](docs/verification/T03_AUTH.md). CI hələ T04 işidir.
+
 ## Mobil tətbiq
 
-Tam göstərişlər `apps/customer/README.md`-dədir. Android emulyatoru mock-a `http://10.0.2.2:4010/api/v1`, gələcək real lokal API-yə `http://10.0.2.2:8000/api/v1` ilə çıxır. T01/T02 tətbiqin mock konfiqurasiyasını dəyişmir; real auth keçidi T03-dədir. Release API URL-i HTTPS olmalıdır.
+`app/real-auth` Draft namizədində əsas `API_BASE_URL=http://10.0.2.2:8000/api/v1` real auth-a gedir. Muradın təsdiq etdiyi explicit debug-only `DISCOVERY_API_BASE_URL=http://10.0.2.2:4010/api/v1` yalnız public restoran list/detail/reviews üçündür; override yoxdursa main API istifadə olunur, şəbəkə xətasında gizli mock fallback yoxdur. Ayrı public client secure token oxumur və Authorization/cookie ötürmür. Profile/release override-ı rədd edir; release main URL HTTPS olmalıdır. T07-də discovery override çıxarılır.
 
-App yoxlamaları (`apps/customer/` içində): `flutter analyze` və `flutter test`. Backend yoxlamaları yuxarıdakı PHP konteyner komandalarıdır. Hər dəfə yeni tapşırıq açmazdan əvvəl master planın statusunu yoxla.
+App təlimatı və faktiki cihaz sübutu `apps/customer/README.md` və `apps/customer/verification/t03-real-auth.md` fayllarındadır. `flutter analyze` təmiz, **103 test** keçib. Fiziki Samsung SM-S9480 / Android 16 API 36-da eyni APK ilə dörd mərhələ keçdi: real login, secure-storage restore + server logout/old-token 401, signed-out restart, startup invalid-session cleanup. APK SHA və ayrı PID-lər sənədləşdirilib; mərhələlər arasında reinstall/data-clear olmayıb. İlk uğursuz native run fixture fokus regresiyasını tapdı və ayrıca testlə düzəldildi; production app/backend məntiqi dəyişmədi. Sonra normal `lib/main.dart` APK-sı bərpa edildi. USB üçün debug main `http://127.0.0.1:8000/api/v1`, public mock `http://127.0.0.1:4010/api/v1`, həmin portlarda targeted `adb reverse` istifadə olunur; host loopback və release HTTPS qoruması saxlanılır. Real SMS, iOS və CI sübutu deyil. App yoxlamaları: `flutter analyze`, `flutter test`. Növbəti tapşırıqdan əvvəl master planın statusunu yoxla.
