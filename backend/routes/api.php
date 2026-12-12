@@ -3,6 +3,8 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\MeController;
+use App\Http\Controllers\RestaurantController;
+use App\Http\Controllers\TableResolveController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', HealthController::class);
@@ -15,3 +17,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/me', [MeController::class, 'show']);
     Route::patch('/me', [MeController::class, 'update']);
 });
+
+Route::get('/restaurants/{restaurantId}', [RestaurantController::class, 'show']);
+Route::get('/restaurants/{restaurantId}/menu', [RestaurantController::class, 'menu']);
+Route::get('/tables/resolve', TableResolveController::class);

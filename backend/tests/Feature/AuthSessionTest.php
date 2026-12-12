@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\UserRole;
 use App\Models\OtpCode;
+use App\Models\Restaurant;
 use App\Models\User;
 use App\Policies\UserPolicy;
 use App\Services\Sms\SmsSender;
@@ -56,6 +57,10 @@ class AuthSessionTest extends TestCase
     #[DataProvider('storedRoles')]
     public function test_existing_admin_and_staff_roles_are_derived_only_from_the_database(UserRole $role, ?int $restaurantId): void
     {
+        // T05 adds the real restaurant FK; retain the role-tampering assertion.
+        if ($restaurantId !== null) {
+            Restaurant::factory()->create(['id' => $restaurantId]);
+        }
         $user = User::factory()->create(['phone' => self::PHONE, 'role' => $role, 'restaurant_id' => $restaurantId, 'locale' => 'ru']);
         $this->challenge();
         $response = $this->postJson('/api/v1/auth/otp/verify', [
@@ -313,6 +318,17 @@ class AuthSessionTest extends TestCase
 
     public function test_additive_user_migration_preserves_legacy_data_indexes_hidden_hashed_password_and_nullable_phone(): void
     {
+        // Reverse only the dependent T05 schema inside this isolated SQLite test,
+        // so every original T03-only schema/legacy-data assertion remains intact.
+        $catalogMigrations = array_map(fn (string $file) => require database_path('migrations/'.$file), [
+            '2026_12_12_000001_create_restaurant_catalog_tables.php',
+            '2026_12_12_000002_create_restaurant_menu_tables.php',
+            '2026_12_12_000003_create_restaurant_tables_and_staff.php',
+            '2026_12_12_000004_add_restaurant_foreign_key_to_users_table.php',
+        ]);
+        foreach (array_reverse($catalogMigrations) as $dependent) {
+            $dependent->down();
+        }
         $migration = require database_path('migrations/2026_12_11_000001_add_phone_auth_to_users_table.php');
         $migration->down();
         $hash = Hash::make('synthetic-legacy-secret');
@@ -340,6 +356,9 @@ class AuthSessionTest extends TestCase
         $this->assertNull($native->name);
         $this->assertNull($native->email);
         $this->assertNull($native->password);
+        foreach ($catalogMigrations as $dependent) {
+            $dependent->up();
+        }
     }
 
     public function test_factory_produces_unique_valid_phones_and_compatible_legacy_fields(): void
@@ -363,7 +382,10 @@ class AuthSessionTest extends TestCase
         $seeder->setContainer($this->app);
         $seeder->run();
         $seeder->run();
-        $user = User::query()->sole();
+        // T05 intentionally adds five staff, never an unconditional Test User.
+        $this->assertDatabaseCount('users', 6);
+        $this->assertSame(5, User::query()->where('role', UserRole::Staff->value)->count());
+        $user = User::query()->where('role', UserRole::Admin->value)->sole();
         $this->assertSame('+994500000001', $user->phone);
         $this->assertSame('Demo admin', $user->name);
         $this->assertSame('az', $user->locale);

@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Services\Restaurants;
+
+use App\Models\DiningTable;
+use App\Models\Restaurant;
+use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+final class RestaurantCatalog
+{
+    public function __construct(private readonly MenuPricing $pricing) {}
+
+    public function find(string $restaurantId): Restaurant
+    {
+        return $this->restaurantAt($this->validId($restaurantId), CarbonImmutable::now());
+    }
+
+    public function menu(string $restaurantId): Collection
+    {
+        $id = $this->validId($restaurantId);
+        $at = CarbonImmutable::now();
+        $restaurant = $this->restaurantAt($id, $at);
+        $restaurant->load([
+            'menuCategories' => fn (HasMany $query) => $query->orderBy('sort')->orderBy('id'),
+            'menuCategories.translations',
+            'menuCategories.items' => fn (HasMany $query) => $query->orderBy('sort')->orderBy('id'),
+            'menuCategories.items.translations',
+            'menuCategories.items.discounts' => fn (HasMany $query) => $this->pricing
+                ->activeDiscounts($query->getQuery(), $at)->where('restaurant_id', $restaurant->id),
+        ]);
+
+        foreach ($restaurant->menuCategories as $category) {
+            foreach ($category->items as $item) {
+                foreach ($this->pricing->forItem($item, $category, $restaurant, $at) as $field => $value) {
+                    $item->setAttribute($field, $value);
+                }
+            }
+        }
+
+        return $restaurant->menuCategories;
+    }
+
+    public function resolveTable(#[\SensitiveParameter] string $token): DiningTable
+    {
+        $at = CarbonImmutable::now();
+        $table = DiningTable::query()->where('qr_token', $token)
+            ->whereHas('restaurant', fn (Builder $query) => $query->active())->firstOrFail();
+        $table->setRelation('restaurant', $this->restaurantAt((string) $table->restaurant_id, $at));
+
+        return $table;
+    }
+
+    private function restaurantAt(string $id, CarbonInterface $at): Restaurant
+    {
+        return Restaurant::query()->active()->with(['translations', 'cuisines'])
+            ->withExists([
+                'discounts as has_discounts' => fn (Builder $query) => $this->pricing->activeDiscounts($query, $at)
+                    ->whereHas('menuItem.category', fn (Builder $category) => $category
+                        ->whereColumn('menu_categories.restaurant_id', 'discounts.restaurant_id')),
+            ])->findOrFail($id);
+    }
+
+    private function validId(string $id): string
+    {
+        abort_unless(ctype_digit($id), 404);
+        $id = ltrim($id, '0');
+        $maximum = '9223372036854775807';
+
+        // Compare decimal strings before any cast/SQL binding (PostgreSQL bigint).
+        abort_if($id === '' || strlen($id) > strlen($maximum)
+            || (strlen($id) === strlen($maximum) && strcmp($id, $maximum) > 0), 404);
+
+        return $id;
+    }
+}
