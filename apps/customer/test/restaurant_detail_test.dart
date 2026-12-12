@@ -46,7 +46,7 @@ void main() {
         overrides: [storageProvider.overrideWithValue(storage)],
       );
       addTearDown(c.dispose);
-      c.read(dioProvider).httpClientAdapter = adapter;
+      c.read(publicDioProvider).httpClientAdapter = adapter;
       final repo = c.read(restaurantDetailRepositoryProvider);
       expect((await repo.detail(1)).name, 'Dolma House');
       expect((await repo.recentReviews(1)).single.rating, 5);
@@ -68,7 +68,7 @@ void main() {
       overrides: [storageProvider.overrideWithValue(MemoryStorage())],
     );
     addTearDown(c.dispose);
-    c.read(dioProvider).httpClientAdapter = FakeAdapter(
+    c.read(publicDioProvider).httpClientAdapter = FakeAdapter(
       (_) => (
         200,
         {

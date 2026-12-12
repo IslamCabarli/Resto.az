@@ -2,6 +2,12 @@
 
 Android/iOS only. Flutter 3.50.1 stable, Dart 3.14.0. Application ID: az.resto.customer.
 
+## T03 acceptance
+
+[App PR #17](https://github.com/IslamCabarli/Resto.az/pull/17) depends on [backend PR #16](https://github.com/IslamCabarli/Resto.az/pull/16); both target `develop`. They were initially published as Draft while device QA was deferred. Murad resumed QA on his physical Android phone on 2026-12-12. Native acceptance now passes; task completion also requires both checked PRs to be merged (see their actual GitHub states and the master plan on merged develop).
+
+**Physical Samsung SM-S9480 / Android 16 API 36: PASS.** Real LOCAL API login, secure-storage restoration after process death, server logout/old-token 401, signed-out restart and invalid-session cleanup passed on the SAME installed APK. Normal `lib/main.dart` was restored afterward. Local analyze is clean and **103 tests** pass, including the native-fixture focus regression. Unit/static review and actual phone results are distinct; full evidence and limits are in [verification/t03-real-auth.md](verification/t03-real-auth.md).
+
 ## Run
 
 From this directory (apps/customer):
@@ -18,24 +24,42 @@ In another terminal:
 
 ```sh
 bun tool/mock_smoke_test.mjs
-flutter run -d emulator-5554 --dart-define=API_BASE_URL=http://10.0.2.2:4010/api/v1
+# T03: REAL auth; public restaurant discovery MOCK (DEVELOPMENT-ONLY).
+flutter run -d emulator-5554 \
+  --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1 \
+  --dart-define=DISCOVERY_API_BASE_URL=http://10.0.2.2:4010/api/v1
 ```
 
 The mock launcher runs pinned Prism 5.14.2 on loopback port 4011 and a local
 prefix adapter on 4010. The adapter strips /api/v1 before forwarding to Prism;
-no contract content is rewritten. Both processes stop with Ctrl+C. The default
-app API_BASE_URL matches this adapter. Do not start a separate Prism on 4010.
-Mock data is stateless and is not proof of backend validation or payment logic.
+no contract content is rewritten. Both processes stop with Ctrl+C. Do not start
+a separate Prism on 4010. Mock data is stateless and is not proof of backend
+validation, live restaurant behavior or payment logic. The real auth backend must
+be started separately by the backend owner; Prism is used only for public discovery
+in the T03 command above.
 
-For the real backend, use:
+`API_BASE_URL` now defaults to the real local backend,
+`http://10.0.2.2:8000/api/v1`. Without `DISCOVERY_API_BASE_URL`, discovery uses that
+same main URL, with no automatic fallback after a network/server error. The
+optional discovery override is an explicit **DEVELOPMENT-ONLY, debug-only** bridge
+until T07 moves restaurants to the real backend; it is rejected in profile and
+release builds, even if it is an HTTPS URL. Do not switch the restaurant backend
+for T03. Release builds still reject any non-HTTPS main API URL.
 
-```sh
-flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
-```
+Discovery list/detail/reviews use a separate public Dio/API provider. It never
+reads secure token storage and strips Authorization/cookie headers even if a
+caller accidentally requests authenticated access. Current AZ/EN/RU
+Accept-Language headers still apply. No auth interceptor, token or cookie state is
+shared with the public client. OTP, /me and logout always use the main API.
 
-Android emulator 10.0.2.2 means the host computer. Physical phones need a suitable
-HTTPS development server. Release builds reject non-HTTPS API_BASE_URL values.
-Local cleartext HTTP is enabled in the debug manifest only.
+Android emulator 10.0.2.2 means the host computer. A physical phone can use a
+suitable HTTPS development server, or DEBUG-only local USB transport: target the
+confirmed device with `adb -s "$ANDROID_SERIAL" reverse tcp:8000 tcp:8000` and
+`reverse tcp:4010 tcp:4010`, then explicitly build with main
+`http://127.0.0.1:8000/api/v1` and discovery `http://127.0.0.1:4010/api/v1`.
+Keep USB and both local services available; host listeners remain loopback-only.
+Both settings require strict absolute HTTP(S) URLs without user info, query or
+fragment. Cleartext is debug-manifest-only; release still requires HTTPS.
 
 ## Foundation
 
@@ -56,9 +80,13 @@ flutter_localizations and integration_test come from the Flutter SDK.
 
 ## Device verification
 
-Android Studio Device Manager: Resto_API_36 (Pixel 7 / Android 16 API 36).
-Android Emulator 37.3.10 fixed the previous WHPX 80070005 error without changing
-Windows security settings. NDK 28.2.13676358 and Android SDK Platform 36 are needed.
+Historical Week 1/2 verification used Resto_API_36 (Pixel 7 / Android 16 API 36)
+and an earlier WHPX workaround; those mock results are not T03 proof. The latest
+Android Studio launch again failed WHPX80070005. Murad then explicitly selected
+physical-phone QA via USB. T03 passed on Samsung SM-S9480, Android 16/API 36,
+arm64; no Windows/admin/restart/SDK change or emulator retry was used. NDK
+28.2.13676358 and Android SDK Platform 36 were already installed. The legacy
+foundation command below is reference only, not part of the passing T03 run.
 
 ```sh
 flutter test integration_test/foundation_device_test.dart -d emulator-5554
@@ -68,55 +96,66 @@ iOS runtime requires macOS/Xcode and has not been tested on Windows. The generat
 release signing is debug-only: do not publish it. Real production signing belongs
 to the release-prep task. Missing Visual Studio is irrelevant for this mobile app.
 
-## OTP auth (separate PR; depends on foundation)
+## T03 — real OTP auth, public mock discovery
 
 Phone entry uses +994 and nine national digits; a pasted full +994 number is
-normalized without silently truncating a foreign or overlong number. OTP entry accepts six digits.
-Resend is locked for 60 elapsed seconds, including time spent in the background.
-Busy guards block duplicate request and verify calls. No sample OTP is hardcoded
-in production logic. Prism returns contract examples and does NOT validate real
-SMS codes; negative-code behavior is covered with test fakes until backend auth
-is available.
+normalized without silently truncating a foreign or overlong number. OTP entry
+accepts six digits. Resend remains locked for 60 elapsed seconds, including time
+spent in the background. Busy guards prevent duplicate request/verify/logout
+calls. No OTP is hardcoded in production app logic.
 
-Session token is written to flutter_secure_storage before displaying a signed-in
+Auth uses the main backend's POST `auth/otp/request`, POST `auth/otp/verify`,
+GET `me`, and token-authenticated POST `auth/logout` (no request body). Login
+retains the top-level token/user response, while /me retains the data wrapper.
+Nullable user name, role and locale semantics are unchanged. Existing localized
+errors handle backend 422 `genericValidationException`, 401 `unauthenticated`,
+and 429 `rate_limited`; raw server messages are never rendered.
+
+The local backend fixture uses six-digit `123456` **LOCAL ONLY** (five-minute
+expiry, at most five verification attempts, OTP requests limited to three per ten
+minutes for BOTH phone and IP). These are backend policies, not new client-side
+quota rules. No actual SMS provider is present. Do not consume local request
+quota by repeatedly running device fixtures. Unit/widget tests use adapters/fakes
+and do not prove real backend auth, rate limits, expiry or SMS behavior.
+
+Session tokens are written to flutter_secure_storage before displaying a signed-in
 user. At launch a saved token is checked with GET /me. A 401 clears that token;
-a network/server failure preserves it and shows retry/local logout options.
-Login/logout storage writes are serialized. Android backup is disabled to avoid
-restoring encrypted preferences without their keys. No token is logged.
-Logout clears this device token only: v0 has no server revocation endpoint.
-Locale stays a device preference; editing the server profile belongs to week 4.
+a transient network/server failure preserves it and allows retry. Logout calls
+the server FIRST and deletes the secure local token only after success, or after
+401 confirms it is already invalid. Network/5xx failures retain the session/token
+and show the existing localized error, never a false successful logout. Secure
+deletion failure is surfaced and is retryable, including a subsequent server 401.
+Restoration, acceptance and the whole revoke/delete operation are serialized;
+a delayed logout cannot send or delete a later login's token. Android backup is
+disabled to avoid restoring encrypted preferences without their keys. No token,
+phone or raw HTTP body is logged. Locale remains a device preference.
 
-Run the real-HTTP/mock device tests in this order (mock server must be running):
+### Real-device verification — physical USB acceptance PASS
 
-```sh
-flutter drive --driver=test_driver/integration_test.dart --target=integration_test/auth_device_test.dart -d emulator-5554
-flutter test integration_test/session_restart_test.dart -d emulator-5554
-```
+The passing run used four distinct PIDs and one installed fixture APK hash,
+with no rebuild/reinstall/uninstall/data clear between phases. It asserted real
+main auth responses and native secure storage; only public discovery used Prism.
+An initial failed run revealed a test-fixture focus problem (not an accepted
+login); its correction is reproduced by a dedicated regression test. No phone,
+OTP, token, raw body or profile screenshot was logged. Normal lib/main.dart is
+installed again, not the test entrypoint.
 
-The first command signs in against Prism and saves screenshots under verification/.
-The second independently seeds a mock login, creates a fresh app root, restores
-/me, then logs out. Some Flutter test install/cleanup paths remove app data, so
-a separate force-stop/start test below checks a real process restart without
-reinstalling the APK:
+`integration_test/real_auth_device_test.dart` remains explicitly opt-in and LOCAL
+only. Intentional reruns require a signed-out test installation and a new run ID;
+never wipe active credentials or loop until quotas are exhausted. The optional
+externalRateLimit scenario requires externally prepared REAL quota, not a fake
+429. It and native outage/5xx failure injection were not run. Exact APK hashes,
+PIDs, commands, final gates and limits are in
+[verification/t03-real-auth.md](verification/t03-real-auth.md).
 
-```sh
-flutter build apk --debug --target=integration_test/persistence_device_test.dart
-adb install -r build/app/outputs/flutter-apk/app-debug.apk
-adb logcat -c
-adb shell am start -n az.resto.customer/.MainActivity
-# Wait for RESTO_PROCESS_LOGIN_SAVED_PASS in: adb logcat -d -s flutter
-adb shell am force-stop az.resto.customer
-adb logcat -c
-adb shell am start -n az.resto.customer/.MainActivity
-# Wait for RESTO_PROCESS_RESTORE_AND_LOGOUT_PASS in: adb logcat -d -s flutter
-```
-
-Both phases passed on Android 16 with the SAME installed APK and different app
-process IDs. Build/run the normal lib/main.dart app afterwards; do not distribute
-a test-entrypoint APK.
-Do not run these destructive session-reset tests against a production account.
-Real backend integration is pending Islam's auth endpoints (absent on current
-develop); iOS secure storage and runtime still require a Mac for verification.
+The older `auth_device_test.dart`, `session_restart_test.dart` and
+`persistence_device_test.dart` are **legacy Prism fixtures**, not T03 real-auth
+proof. Their historical observations are in `verification/week1-results.md`.
+If intentionally rerunning them, explicitly set
+`--dart-define=API_BASE_URL=http://10.0.2.2:4010/api/v1`; never let their mock-only
+assumptions/reset logic hit the new real default. A fresh app-root/container test
+is not process-restart evidence. Restore normal `lib/main.dart` afterwards and
+never distribute a test-entrypoint APK. iOS Keychain/runtime still requires a Mac.
 
 ## Week 2 — restaurant discovery
 
@@ -139,7 +178,9 @@ iOS permission rationale is localized in az/en/ru; SPM builds must use
 Mac/Xcode runtime verification is still pending.
 
 ```sh
-flutter drive --driver=test_driver/integration_test.dart --target=integration_test/restaurant_list_device_test.dart -d emulator-5554
+flutter drive --driver=test_driver/integration_test.dart --target=integration_test/restaurant_list_device_test.dart -d emulator-5554 \
+  --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1 \
+  --dart-define=DISCOVERY_API_BASE_URL=http://10.0.2.2:4010/api/v1
 ```
 
 See `verification/week2-list-results.md` and `verification/restaurants-*.png` for
@@ -160,8 +201,12 @@ The main Android manifest includes Internet permission for release too; cleartex
 API access is still debug-only and release API configuration requires HTTPS.
 
 ```sh
-flutter drive --driver=test_driver/integration_test.dart --target=integration_test/restaurant_detail_device_test.dart -d emulator-5554
-flutter run --target=lib/main.dart -d emulator-5554
+flutter drive --driver=test_driver/integration_test.dart --target=integration_test/restaurant_detail_device_test.dart -d emulator-5554 \
+  --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1 \
+  --dart-define=DISCOVERY_API_BASE_URL=http://10.0.2.2:4010/api/v1
+flutter run --target=lib/main.dart -d emulator-5554 \
+  --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1 \
+  --dart-define=DISCOVERY_API_BASE_URL=http://10.0.2.2:4010/api/v1
 ```
 
 See `verification/week2-detail-results.md`, `verification/week2-native-android.md`

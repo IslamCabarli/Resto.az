@@ -26,8 +26,12 @@ class FakeAuth implements AuthRepository {
   int requests = 0;
   int verifies = 0;
   int meCalls = 0;
+  int logouts = 0;
   AppError? restoreError;
+  AppError? logoutError;
   Completer<void>? gate;
+  Completer<void>? logoutGate;
+  Completer<void>? restoreGate;
   @override
   Future<void> requestOtp(String phone) async {
     requests++;
@@ -50,8 +54,16 @@ class FakeAuth implements AuthRepository {
   @override
   Future<AuthUser> me() async {
     meCalls++;
+    await restoreGate?.future;
     if (restoreError != null) throw restoreError!;
     return user;
+  }
+
+  @override
+  Future<void> logout() async {
+    logouts++;
+    await logoutGate?.future;
+    if (logoutError != null) throw logoutError!;
   }
 }
 
