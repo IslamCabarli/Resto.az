@@ -1,8 +1,8 @@
-# T03 auth candidate verification — Draft / device QA deferred
+# T03 auth verification — local gates and physical Android acceptance PASS
 
-Recorded 2026-12-12, host UTC+08 (2026-12-11 UTC). This is local-development evidence, not production/provider, Android/iOS or CI acceptance. T03 remains unchecked; neither candidate is to be merged while the agreed emulator proof is missing.
+Initial local verification was recorded on host UTC+08; actual physical-phone acceptance was added on 2026-12-12 after Murad explicitly resumed QA. This is local development plus real Android evidence, not production/provider, iOS or CI acceptance. Repository completion also requires both checked PRs merged into `develop`; use actual linked PR states and the master-plan checkbox on merged develop.
 
-Draft candidates: [backend PR #16](https://github.com/IslamCabarli/Resto.az/pull/16) and [app PR #17](https://github.com/IslamCabarli/Resto.az/pull/17), both targeting `develop`, not merged. Tested code snapshots are backend `cd1392d` and app `8356738`; later handoff/review commits are documentation-only.
+[Backend PR #16](https://github.com/IslamCabarli/Resto.az/pull/16) and [app PR #17](https://github.com/IslamCabarli/Resto.az/pull/17) were initially Draft while device QA was deferred. Backend tested source is `cd1392d`; backend later commits change documentation only. Original app runtime source `8356738` is unchanged; phone-fixture/target/focus correction and its regression are tested source `68a2e8418c2ad6cd853a048a63e94d28ab1ddc0d`.
 
 ## Candidate scope
 
@@ -30,7 +30,7 @@ docker compose -f infra/docker-compose.yml exec -T php composer --no-cache audit
 | Strict Composer validation | PASS |
 | Installed + locked fresh audits | Zero advisories/abandoned, no ignores |
 | App `flutter analyze` | No issues |
-| App `flutter test --reporter expanded` | 102 passed; original 72 retained |
+| App `flutter test --reporter expanded` | 103 passed; original 72 retained, including new native-fixture focus regression |
 | Whitespace | `git diff --check` clean |
 
 App commands ran in the separate `app/real-auth` worktree, not the backend checkout's unchanged app. Flutter 3.50.1 / Dart 3.14.0, process-only PATH adjustment; no SDK/package/global PATH changes. The two existing nonfatal `sort-option-priceAsc` hit-test warnings in `restaurant_list_regression_test.dart:77,121` remain; they were not suppressed. These are **local gates**, not GitHub CI; T04 owns CI.
@@ -75,12 +75,42 @@ Two independent broad static reviews found one P2 each, not a credential leak. B
 - **Raw URL whitespace:** the newly added regression failed before correction because leading whitespace was trimmed. The original main/discovery input is now rejected before parsing for whitespace, backslash and C0/C1 controls; leading/trailing tabs/newlines/NUL/DEL/NEL/NBSP are covered for both settings. Targeted tests turned green and the complete app suite passes 102 tests.
 - All backend/app gates above and true multi-server PostgreSQL/Redis concurrency were rerun after both changes. Focused follow-up static review found **no actionable findings** in either fix. All three reviews were read-only and did not run gates/HTTP/device tests; the lead independently executed the verification above.
 
-## Deliberately not verified / not complete
+## Physical Android acceptance — 2026-12-12, actually executed
 
-- Murad explicitly chose to **defer device QA** after the existing AVD launch failed WHPX 80070005. No admin/UAC, restart, Windows security/hypervisor adjustment, software-mode retry or later emulator interaction followed that choice.
-- Flutter's 102 unit/widget tests are not a native secure-storage, real-Dio-on-Android, installed-APK restart, UI login or physical-phone proof.
-- Pending same-installed-APK fixture is in `app/real-auth` at `apps/customer/integration_test/real_auth_device_test.dart`; instructions/evidence fields are in its `verification/t03-real-auth.md`. Run only when Murad explicitly resumes device testing; restore normal `lib/main.dart` afterward.
-- Before merge: real local API login, same installed APK force-stop/start `/me` restoration, server logout/revocation, signed-out restart and invalid-session cleanup. External-rate-limit device scenario must use real quota, not forged responses.
-- No real SMS delivery/provider, production deployment, payments, restaurant backend, iOS/Mac/Keychain, physical-device or GitHub CI proof.
+Murad's manual Android Studio launch again failed WHPX `80070005` (current idea.log, 15:53 host UTC+08). Read-only diagnostics showed firmware virtualization and the Windows hypervisor active; no security setting was disabled and no root cause beyond WHPX access denial was invented. Murad then selected his physical Android phone and confirmed USB. This explicitly resumes device QA and substitutes actual physical Android for the unavailable emulator.
 
-**Completion boundary:** publish checked candidates as Draft PRs targeting `develop`; keep branches and T03 checkbox open. No merge/deletion/next task until the missing device acceptance is actually supplied or Murad explicitly changes the agreed completion boundary.
+- Samsung **SM-S9480**, **Android 16 / API 36**, **arm64-v8a**, package az.resto.customer; no private serial/account information recorded.
+- Docker engine was stopped at preflight. The existing resto-dev containers/volumes were started using `up -d --no-build --pull never --wait`, without migrations/reset/key regeneration. All seven existing migrations remained Ran, including the three auth migrations in batch 2. This later service start is separate from the earlier no-restart HTTP concurrency run above.
+- API 8000 and public mock 4010 returned 200. Targeted adb reverse exposes those host-loopback services to phone loopback only. Main debug URL is `http://127.0.0.1:8000/api/v1`, discovery `http://127.0.0.1:4010/api/v1`. Emulator defaults and all release/build/public-token guards stay unchanged.
+- Initial phone run A **failed at login**, with two rejected attempts and no user/token. Native test binding retained the unfocused OTP field reference, so the next tester.enterText could be dropped. Fixture-only focus reset/controller-boolean assertion fixes it; a unit regression reproduces old failure and corrected behavior. It is not a production auth relaxation or a mocked HTTP result.
+
+Passing run B used SAME installed APK SHA-256
+`409b2c87daeb1fb568355253f4bfb590f4ef6bb521b82c2a03b95502d6ae5f7a`
+through all phases:
+
+| PID | Actual result |
+|---:|---|
+| 12782 | RESTO_T03_LOGIN_SAVED_PASS: real OTP request/wrong-code validation/local success and native secure token save |
+| 13308 | RESTO_T03_RESTORE_LOGOUT_REVOKED_PASS: process-death /me restore, UI server logout, secure delete, real old-token probe 401 |
+| 13579 | RESTO_T03_SIGNED_OUT_RESTART_PASS: guest/no /me, deliberately invalid fixture credential prepared |
+| 13708 | RESTO_T03_INVALID_SESSION_CLEARED_PASS: real startup /me 401 clears invalid secure token |
+
+Each marker also had the final framework All tests passed result and installed hash check. No rebuild/reinstall/uninstall/data clear occurred between these phases; only this package was force-stopped/started. No raw body/token/phone/code/profile screenshot or unrelated-app log buffer was captured/cleared.
+
+Normal lib/main.dart was rebuilt/installed **after** phase 4, SHA-256
+`cb798b2c2486ba2bcc8fdcd258b08cd2f297472474c7cccef8b0b4d4b89ea64d`,
+and launched successfully as PID 14556/topResumedActivity. Package first-install time remained 16:42:37; normal-target update was 17:02:39. Normal launch is not another persistence phase or Murad's manual visual sign-off.
+
+Guarded cleanup removed exactly **2 owned challenge rows and 1 owned guest**, with **0 tokens** remaining, after verifying local/pgsql/db/resto, role/ownership/time/count/token boundaries. Seeded admin, other data/apps, primary volumes, .env/key, host 5432 owner and shared cache/queue were preserved; quotas expire naturally. Phone app data was never wiped. Full commands, failed-run record, APK identities and explicit limits: `apps/customer/verification/t03-real-auth.md`.
+
+## Final rerun and limits
+
+All backend gates were rerun with explicit exit 0: **225 tests / 3587 assertions**, Pint **70 files**, strict Composer validation, uncached installed and locked audits with empty advisories/abandoned/filter/cooldown arrays, and actual dev-stack cache/queue probe. One earlier foreground launcher hit its 240-second harness deadline after 225-pass test output; it did not establish the rest of that chain. The complete separately recorded rerun, not that timeout, is final evidence. App analyze and all **103** unit/widget tests pass; original two nonfatal hit-test warnings remain unchanged.
+
+- The four phone phases are actual native secure-storage/real-API proof, distinct from earlier unit/static/HTTP evidence.
+- External real-429 device and native offline/5xx/storage-fault scenarios were not executed. Backend real quota/concurrency and deterministic app failure tests are recorded separately; no fake 429 may be used as real evidence.
+- No physical keyboard typing/manual visual sign-off, real SMS delivery/provider, production deployment, payments, real restaurant backend, iOS/Mac/Keychain, installed Waze/release signing or GitHub CI proof is claimed.
+- A final read-only integration/evidence review found no actionable P1/P2 findings in the seven updated documents and sanitized phase/gate records. This was static-only, not independent execution or a GitHub review.
+- CI remains T04; no next task starts as part of this T03 acceptance.
+
+**Completion boundary:** native acceptance and local gates now pass. Merge only the exact checked PR heads into `develop`, preserve both LOG entries during integration, leave `main` unchanged, and delete only verified T03 task refs after successful merge/ancestry checks.
