@@ -218,8 +218,17 @@ flutter run --target=lib/main.dart -d emulator-5554 \
 See `verification/week2-detail-results.md`, `verification/week2-native-android.md`
 and `verification/restaurant-{detail,reviews}-az.png`. Installed Android Maps,
 Maps-disabled/Waze-absent browser fallback, dialer and pregranted native GPS were
-verified. Real installed Waze and iOS still need device testing. The menu route
-is intentionally a Week 3 placeholder; do not confuse it with a completed menu.
+verified. Real installed Waze and iOS still need device testing. The menu route now opens the T09 restaurant menu.
+
+## T09 — Menu and cart
+
+From a restaurant, tap **View menu**. Switch categories, change quantities, then
+open the cart from the menu or the restaurant list. A cart holds one restaurant
+and at most one resolved table. Without a QR it is a browsing preview only.
+A different restaurant requires confirmation before existing notes and lines
+are replaced. The per-dish note is shared by all units of that line. Cart
+state is in memory only. Prices are estimates, not orders or payment requests.
+See [T09 verification](verification/t09-menu-cart.md).
 
 ## Git
 

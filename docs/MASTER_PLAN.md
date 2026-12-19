@@ -67,7 +67,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 
 ### PHASE C (22-28 Dec): menu, cart, QR, staff, checkout
 
-- [ ] T09 app/menu-cart
+- [x] T09 app/menu-cart
 - [ ] T10 app/qr-scan
 - [ ] T11 be/staff-orders
 - [ ] T12 app/checkout-order
@@ -220,6 +220,8 @@ Scope: menu screen (category tabs, item cards, discount shown as struck-out old 
 table (adding from another restaurant asks to clear the cart), bottom bar
 
 "Cart (N) total", cart screen with per-item note. Done: unit tests for cart totals with discounts; widget tests for add/remove; works on 320 px width in az/en/ru.
+
+2026-12-19 T09 acceptance: [menu and cart](../apps/customer/verification/t09-menu-cart.md). Real Android demo menu in three languages, discount, quantity, notes, removal; 320 px tests at 100% and 200% in each language. Table binding is tested with resolved fixtures; scanning follows in T10. Prices are estimates only. Effective on checked develop merge.
 
 ### T10 app/qr-scan
 
