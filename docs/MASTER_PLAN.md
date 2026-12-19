@@ -82,7 +82,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 ### PHASE E (5-11 Jan): kitchen, split, admin
 
 - [x] T17 be/realtime-kitchen
-- [ ] T18 app/shared-core
+- [x] T18 app/shared-core
 - [ ] T19 app/kitchen-orders (restaurant tablet app)
 - [ ] T20 be/payouts-split
 - [ ] T21 be/admin-tools
@@ -288,6 +288,8 @@ Scope: Laravel Reverb; private channel restaurant.{id}.orders (authorization: on
 ### T18 app/shared-core
 
 Scope: move API client, models ( Order, Restaurant, ...), formatMoney, theme and storage into packages/resto_core; customer app depends on it. Keep it simple. Done: customer app behaves exactly as before; all tests green.
+
+2026-12-19 T18 acceptance: [resto_core](../packages/resto_core/README.md), [customer regression](../apps/customer/verification/t18-shared-core.md). Shared models, API, auth/session, secure storage, locale, theme and integer money are consumed through the package. Flutter customer 229 tests plus 4 package tests and a repeat of the real Android sandbox flow. Effective on verified develop merge.
 
 ### T19 app/kitchen-orders (apps/restaurant)
 
