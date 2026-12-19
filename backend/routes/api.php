@@ -23,6 +23,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/staff/orders', [StaffOrderController::class, 'index'])->middleware('throttle:staff-order-read');
     Route::patch('/staff/orders/{orderId}/status', [StaffOrderController::class, 'update'])->middleware('throttle:staff-order-update');
 
+    Route::post('/restaurants/{restaurantId}/reviews', [RestaurantController::class, 'storeReview']);
     Route::post('/orders', [OrderController::class, 'store'])->middleware('throttle:order-create');
     Route::middleware('throttle:order-read')->group(function (): void {
         Route::get('/orders', [OrderController::class, 'index']);
