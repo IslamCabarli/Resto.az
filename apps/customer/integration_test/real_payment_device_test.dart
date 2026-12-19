@@ -197,6 +197,15 @@ void main() {
       expect(posts, 1);
       expect(t.takeException(), isNull);
       debugPrint('RESTO_T16_PAYMENT_PASS');
+      if (const bool.fromEnvironment('T19_ISOLATED')) {
+        // The kitchen on a separate tablet accepts the paid order. This app
+        // must independently receive the change through its real detail poll.
+        await wait(
+          () => t.widget<Text>(key('current-status')).data == 'Qəbul edildi',
+          'kitchen acceptance',
+        );
+        debugPrint('RESTO_T19_CUSTOMER_PASS');
+      }
     },
   );
 }

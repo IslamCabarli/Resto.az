@@ -1,0 +1,74 @@
+{
+  "@@locale": "ru",
+  "title": "Resto • Кухня",
+  "signIn": "Вход для персонала",
+  "phone": "Номер телефона",
+  "send": "Отправить код",
+  "code": "Код из 6 цифр",
+  "verify": "Войти",
+  "change": "Сменить номер",
+  "resend": "Отправить ещё раз",
+  "wait": "Повторить через {seconds} с",
+  "@wait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "signOut": "Выйти",
+  "retry": "Повторить",
+  "denied": "У вас нет доступа к заказам этого ресторана.",
+  "sessionError": "Сессия истекла. Войдите снова.",
+  "failure": "Не удалось выполнить запрос.",
+  "validation": "Проверьте номер или код.",
+  "limited": "Подождите перед повторной попыткой.",
+  "fresh": "Новые",
+  "preparing": "Готовятся",
+  "ready": "Готовы",
+  "accept": "Принять",
+  "start": "Начать готовить",
+  "finish": "Готово",
+  "serve": "Выдать",
+  "table": "Стол {number}",
+  "@table": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "ticket": "Заказ №{id}",
+  "@ticket": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "venue": "Ресторан №{id}",
+  "@venue": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "empty": "Нет заказов",
+  "newTicket": "Новый заказ • Стол {number}",
+  "@newTicket": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "live": "Онлайн",
+  "polling": "Обновление каждые 5 секунд",
+  "stale": "Сбой обновления. Показаны последние данные.",
+  "updateError": "Статус не подтверждён. Проверьте заказ.",
+  "refresh": "Обновить",
+  "language": "Язык",
+  "dismiss": "Закрыть",
+  "wakeFailed": "Не удалось отключить спящий режим."
+}

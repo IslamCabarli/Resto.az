@@ -83,7 +83,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 
 - [x] T17 be/realtime-kitchen
 - [x] T18 app/shared-core
-- [ ] T19 app/kitchen-orders (restaurant tablet app)
+- [x] T19 app/kitchen-orders (restaurant tablet app)
 - [ ] T20 be/payouts-split
 - [ ] T21 be/admin-tools
 
@@ -294,6 +294,8 @@ Scope: move API client, models ( Order, Restaurant, ...), formatMoney, theme and
 ### T19 app/kitchen-orders (apps/restaurant)
 
 Scope: new Flutter app az.resto.restaurant; staff OTP login; three columns (New, Preparing, Ready); order cards (table, items, notes, time); status buttons ( PATCH /staff/orders/{id}/status : accept, preparing, ready, served); sound and visual alert for a new order; keep the screen awake ( wakelock_plus ); landscape tablet layout; real-time through Reverb (Pusher protocol, docs/api/realtime.md ) with a 5-second polling fallback. Done: a paid test order appears within 3 s; pressing a button changes the status in the customer app.
+
+2026-12-19 T19 acceptance: [two Android devices](../apps/restaurant/verification/t19-kitchen.md). LOCAL payment-to-card estimate 925–1178 ms, real Reverb frame and customer receipt updated after kitchen acceptance. Physical audibility and iOS not verified.
 
 ### T20 be/payouts-split
 
