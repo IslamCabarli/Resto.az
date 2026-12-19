@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In az, this message translates to:
-  /// **'Resto.az'**
+  /// **'Resto'**
   String get appName;
 
   /// No description provided for @welcomeTitle.

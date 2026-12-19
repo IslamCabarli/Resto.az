@@ -329,6 +329,8 @@ Scope: app display name "Resto", icon, splash, Android release signing (keystore
 
 if a Mac and Apple account exist, store listing texts and screenshots in az/en/ru, privacy policy text (the apps collect phone numbers). Done: signed release APK installs and runs against staging.
 
+2026-12-19 T24 local preparation only: [Resto branding, release safeguards and pilot material](release/README.md). Android debug screenshots in three languages are not a signed release. T24 remains unchecked pending T22 HTTPS staging, approved signing and backups, signed builds and device acceptance. No publication.
+
 ### T25 qa-e2e
 
 Scope: run and record these scenarios on staging with real devices where possible: (1) browse/search/filter without login, (2) QR scan -> menu -> cart,
