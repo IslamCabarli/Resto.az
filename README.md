@@ -6,7 +6,7 @@ Bakı restoranları üçün mobil QR-menyu, sifariş və ödəniş layihəsi. M�
 
 ## Qovluqlar
 
-- `backend/` — Laravel 13 API; T01 development mühiti, T02 API bazası, T03 OTP/Sanctum auth və T05 public restoran detail/menu/QR resolution. Siyahı/axtarış T06-dır.
+- `backend/` — Laravel 13 API; T01 development mühiti, T02 API bazası, T03 OTP/Sanctum auth və T05 public restoran detail/menu/QR resolution. T06 public siyahı, axtarış və büdcə yenilənməsini əlavə edir.
 - `infra/` — layihəyə məxsus Docker development mühiti.
 - `.github/workflows/ci.yml` — T04 backend/Flutter GitHub CI; deployment deyil.
 - `docs/api/openapi.yaml` — API kontraktı; dəyişiklik yalnız ayrıca `contract/<topic>` PR seriyası ilə.
@@ -29,6 +29,10 @@ Bakı restoranları üçün mobil QR-menyu, sifariş və ödəniş layihəsi. M�
 [PR #18](https://github.com/IslamCabarli/Resto.az/pull/18) üçün faktiki [RED run](https://github.com/IslamCabarli/Resto.az/actions/runs/48960312259) və müvəqqəti test silinəndən sonrakı [GREEN run](https://github.com/IslamCabarli/Resto.az/actions/runs/48960630904) var. Hər iki hosted job yaşıl keçib: backend **225 test / 3587 assertion**, Pint 70, strict Composer validate və istisnasız iki audit; Flutter analyze və **103 test**. PostgreSQL/PostGIS migration + DB-health smoke ayrıca real servisdədir; 225 testin SQLite izolyasiya qoruyucuları dəyişməyib.
 
 Workflow `develop` PR-ları və `develop` push-larında işləyir, token yalnız `contents: read`-dir; action SHA-ları, Composer 2.11.3 və Flutter 3.50.1 arxiv checksum-u pinlənib. Host `.env`/açar/DB və telefon dəyişmir, production secret/deploy/native CI testi yoxdur. Yekun docs head-i də yaşıl yoxlanıb #18 yalnız `develop`-a merge ediləndə T04 formal tamamlanır. Ətraflı sübut və sərhədlər: [T04 verification](docs/verification/T04_CI.md).
+
+## T06 — Restoran axtarışı və büdcə
+
+Koordinatlarla nümunə: `GET /api/v1/restaurants?lat=40.4&lng=49.8&radius_m=3000&sort=distance&per_page=10`. Koordinatsız məsafə null-dır. Büdcə qəpiklədir; menyu dəyişdikdə avtomatik yenilənir. Mövcud bazanın hesablanması üçün `php artisan restaurants:recalc-prices` əmri Docker PHP konteynerində işlədilir. [Qaydalar və sınaqlar](docs/verification/T06_SEARCH_BUDGET.md).
 
 ## T05 — Restoran, menu və QR backend
 

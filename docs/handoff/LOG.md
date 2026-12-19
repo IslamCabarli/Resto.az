@@ -119,3 +119,8 @@
 - Nə edildi: Mövcud GET /restaurants üçün seçimlərin sərhədləri, standart distance sıralaması, koordinat qaydaları və 422 əlavə olundu. Mövcud sahələr və cavablar saxlanıldı.
 - Necə yoxlandı: Redocly 2.90.0 keçdi (28 xəbərdarlıq), ayrıca Prism 4014-də 24 HTTP və 5 metadata yoxlaması keçdi. #22 ilə eyni backend və Flutter mənbəyində 431/7741, Pint, strict validate, iki audit, dev-stack və analyze/103 keçdi.
 - Sərhəd: Mock PostgreSQL filtrini sübut etmir; T06 backend testləri, real PostGIS və HTTP yoxlamaları be/search-budget üçündür. Mobil tətbiq dəyişməyib.
+
+## 2026-12-19 — T06 be/search-budget
+- Nə edildi: Aktiv restoranlar üçün public axtarış, dil fallback, büdcə/mətbəx/endirim filtrləri, PostGIS məsafə/radius, stabil səhifələmə; GiST, bigint büdcə, menyu triggerləri və restaurants:recalc-prices.
+- Necə yoxlandı: 478 test/8371 assertion, Pint121, strict validate, iki audit, dev-stack, Flutter analyze/103; real PostGIS və 37 disposable + 34 primary HTTP yoxlaması keçdi. Ətraflı: docs/verification/T06_SEARCH_BUDGET.md.
+- Sərhəd: #22 audit və #23 contract ayrıca birləşdi. Primary LOCAL-da yalnız yeni migration tətbiq edildi, mövcud sətirlər qorundu. T06 yalnız yoxlanmış develop merge-i ilə tamamlanır; mobil keçid T07-dir.
