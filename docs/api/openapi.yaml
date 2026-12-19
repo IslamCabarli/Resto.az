@@ -537,6 +537,80 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/PaymentBusy'
+        '503':
+          $ref: '#/components/responses/PaymentUnavailable'
+
+  /webhooks/payment:
+    post:
+      operationId: receivePaymentWebhook
+      tags: [Orders]
+      summary: Ödəniş provayderinin imzalanmış bildirişi
+      description: Sandbox ödənişi üçün imza yoxlanılır. Qəbul yalnız növbəyə göndərilməni göstərir, ödəniş təsdiqi deyil.
+      security: []
+      parameters:
+        - name: X-Payment-Signature
+          in: header
+          required: true
+          description: Dəyişdirilməmiş sorğu gövdəsinin kiçik hərflə hex HMAC-SHA256 imzası
+          schema:
+            type: string
+            pattern: '^[a-f0-9]{64}$'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SandboxPaymentEvent'
+      responses:
+        '202':
+          $ref: '#/components/responses/PaymentAccepted'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/PaymentBusy'
+        '503':
+          $ref: '#/components/responses/PaymentUnavailable'
+
+  /dev/payments/{session_id}/complete:
+    post:
+      operationId: completeSandboxPayment
+      tags: [Orders]
+      summary: Test ödənişini simulyasiya et
+      description: Yalnız local və staging mühitlərində, yalnız sessiyanın sahibi üçün. İstehsalda marşrut yoxdur.
+      x-internal: true
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '202':
+          $ref: '#/components/responses/PaymentAccepted'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Ödəniş sessiyası bu əməliyyat üçün uyğun deyil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/PaymentBusy'
+        '503':
+          $ref: '#/components/responses/PaymentUnavailable'
+
   /me/coupons:
     get:
       tags: [Profile]
@@ -696,6 +770,33 @@ components:
         example: 101
 
   responses:
+    PaymentAccepted:
+      description: Hadisə emal üçün qəbul edildi
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [data]
+            properties:
+              data:
+                type: object
+                required: [accepted]
+                properties:
+                  accepted:
+                    type: boolean
+                    example: true
+    PaymentBusy:
+      description: Çox sayda sorğu; Retry-After başlığına baxın
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    PaymentUnavailable:
+      description: Ödəniş xidməti əlçatan deyil
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
     Unauthorized:
       description: Giriş tələb olunur
       content:
@@ -1014,6 +1115,24 @@ components:
           type: string
           format: date-time
           example: '2027-01-20T18:30:00+04:00'
+
+    SandboxPaymentEvent:
+      type: object
+      additionalProperties: false
+      required: [session_id, status, amount_minor, currency]
+      properties:
+        session_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [succeeded, failed, refunded]
+        amount_minor:
+          type: integer
+          minimum: 0
+        currency:
+          type: string
+          enum: [AZN]
 
     PaymentSession:
       type: object

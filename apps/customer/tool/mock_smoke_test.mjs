@@ -51,6 +51,20 @@ assert.deepEqual(staffUpdate.requestBody.content['application/json'].schema.prop
   ['accepted', 'preparing', 'ready', 'served', 'cancelled']);
 console.log('PASS contract metadata: staff order errors and allowed targets');
 
+const pay = contract.paths['/orders/{orderId}/pay'].post;
+assert.deepEqual(pay.requestBody.content['application/json'].schema.properties.method.enum, ['apple_pay', 'google_pay']);
+assert.ok(pay.parameters.some(p => p.name === 'Idempotency-Key' && p.required && p.schema.format === 'uuid'));
+const webhook = contract.paths['/webhooks/payment'].post;
+assert.deepEqual(webhook.security, []);
+assert.ok(webhook.parameters.some(p => p.name === 'X-Payment-Signature' && p.required));
+assert.equal(contract.components.schemas.SandboxPaymentEvent.additionalProperties, false);
+const dev = contract.paths['/dev/payments/{session_id}/complete'].post;
+assert.equal(dev['x-internal'], true);
+for (const operation of [pay, webhook, dev]) {
+  for (const code of [401, 422, 429, 503]) assert.ok(operation.responses[code]);
+}
+console.log('PASS contract metadata: sandbox payment headers, events, errors and development scope');
+
 function checkRestaurantCover(restaurant) {
   assert.ok(Object.hasOwn(restaurant, 'cover_image_url'));
   assert.ok(restaurant.cover_image_url === null || typeof restaurant.cover_image_url === 'string');
@@ -81,6 +95,13 @@ const cases = [
   ['GET', '/orders', 200],
   ['GET', '/orders/101', 200],
   ['POST', '/orders/101/pay', 200, { method: 'google_pay' }],
+  ['POST', '/orders/101/pay', 200, { method: 'apple_pay' }],
+  ['POST', '/orders/101/pay', 422, { method: 'cash' }],
+  ['POST', '/webhooks/payment', 202, {
+    session_id: '80be8600-f9ce-4394-97da-635c33363c40', status: 'succeeded', amount_minor: 3000, currency: 'AZN',
+  }],
+  ['POST', '/webhooks/payment', 422, {}],
+  ['POST', '/dev/payments/80be8600-f9ce-4394-97da-635c33363c40/complete', 202],
   ['GET', '/me/coupons', 200],
   ['GET', '/me/loyalty', 200],
   ['GET', '/staff/orders', 200],
@@ -108,7 +129,9 @@ for (const [method, path, status, body] of cases) {
     'Idempotency-Key': 'b6781872-a164-4ef3-b64b-cda5a9727575',
   };
   // Health is public: do not accidentally rely on the mock bearer header.
-  if (path !== '/health') headers.Authorization = 'Bearer mock-token';
+  // Shape only: Prism cannot check HMAC or simulate an actual paid transition.
+  if (path === '/webhooks/payment') headers['X-Payment-Signature'] = '0'.repeat(64);
+  else if (path !== '/health') headers.Authorization = 'Bearer mock-token';
   const response = await fetch(`${base}${path}`, {
     method,
     headers,
@@ -125,6 +148,8 @@ for (const [method, path, status, body] of cases) {
       assert.equal(typeof json.code, 'string');
       assert.equal(typeof json.message, 'string');
       assert.ok(json.errors !== null && typeof json.errors === 'object' && !Array.isArray(json.errors));
+    } else if (status === 202) {
+      assert.equal(json.data.accepted, true);
     } else if (path === '/health') {
       assert.deepEqual(json, { status: 'ok' });
     } else if (path === '/auth/otp/verify') {
@@ -139,4 +164,4 @@ for (const [method, path, status, body] of cases) {
   }
   console.log(`PASS ${method} ${path} -> ${status}`);
 }
-console.log(`Passed ${cases.length} HTTP mock checks and 7 contract metadata checks. Prism is stateless, not a backend.`);
+console.log(`Passed ${cases.length} HTTP mock checks and 8 contract metadata checks. Prism is stateless, not a backend.`);
