@@ -366,6 +366,8 @@ class RestaurantSchemaTest extends TestCase
         $attributes = $user->getRawOriginal();
 
         $budgets = $this->migration('2026_12_19_000001_index_location_and_maintain_restaurant_budgets.php');
+        $reviews = $this->migration('2026_12_19_000002_create_restaurant_reviews_table.php');
+        $reviews->down();
         $budgets->down();
         $this->migration(self::MIGRATIONS[3])->down();
         // Prove the FK alone was removed: even existing user linkage is untouched.
@@ -384,6 +386,7 @@ class RestaurantSchemaTest extends TestCase
             }
         }
         $budgets->up();
+        $reviews->up();
         $this->assertTrue(Schema::hasTable('restaurants'));
         $this->assertSame($indexes, Schema::getIndexes('users'));
         $this->assertSame($restaurant->id, $user->refresh()->restaurant_id);

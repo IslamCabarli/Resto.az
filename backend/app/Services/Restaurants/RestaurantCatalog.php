@@ -6,9 +6,11 @@ use App\Models\DiningTable;
 use App\Models\Restaurant;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 final class RestaurantCatalog
 {
@@ -17,6 +19,19 @@ final class RestaurantCatalog
     public function find(string $restaurantId): Restaurant
     {
         return $this->restaurantAt($this->validId($restaurantId), CarbonImmutable::now());
+    }
+
+    public function reviews(string $restaurantId, int $page, int $perPage): LengthAwarePaginator
+    {
+        $id = $this->validId($restaurantId);
+        abort_unless(Restaurant::query()->active()->whereKey($id)->exists(), 404);
+
+        return DB::table('reviews')->join('users', 'users.id', '=', 'reviews.user_id')
+            ->where('reviews.restaurant_id', $id)
+            ->orderByDesc('reviews.created_at')->orderByDesc('reviews.id')
+            ->paginate($perPage, [
+                'reviews.id', 'users.name as user_name', 'reviews.rating', 'reviews.text', 'reviews.created_at',
+            ], page: $page);
     }
 
     public function menu(string $restaurantId): Collection

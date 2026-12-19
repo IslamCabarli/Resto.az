@@ -197,6 +197,8 @@ Scope: GET /restaurants with q (restaurant or item name, ILIKE in current locale
 
 ### T07 app/use-real-backend
 
+2026-12-19 integration dependency: T07 requires real review reads before T13. The public GET already in OpenAPI now reads an indexed reviews table, sorted by created_at then ID descending, 20 per page. No seeded or synthetic reviews on the primary DB. User/restaurant FKs and unique positive order_id are in place. T08 must add the order FK after creating orders (refuse orphans). POST, served-order eligibility, transactional rating/count updates and profile remain T13. No review write endpoint in T07.
+
 Scope: run list/detail/reviews against the real backend; fix anything the mock
 
 hid (pagination, filters, empty states, locale text); add API_BASE_URL instructions to the app README; keep mock mode available. Done: on the emulator the list shows the 5 seeded restaurants, filters change results, detail opens, Google Maps/Waze buttons work with real coordinates.

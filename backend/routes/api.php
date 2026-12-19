@@ -21,4 +21,5 @@ Route::middleware('auth:sanctum')->group(function (): void {
 Route::get('/restaurants', [RestaurantController::class, 'index']);
 Route::get('/restaurants/{restaurantId}', [RestaurantController::class, 'show']);
 Route::get('/restaurants/{restaurantId}/menu', [RestaurantController::class, 'menu']);
+Route::get('/restaurants/{restaurantId}/reviews', [RestaurantController::class, 'reviews']);
 Route::get('/tables/resolve', TableResolveController::class);

@@ -124,3 +124,8 @@
 - Nə edildi: Aktiv restoranlar üçün public axtarış, dil fallback, büdcə/mətbəx/endirim filtrləri, PostGIS məsafə/radius, stabil səhifələmə; GiST, bigint büdcə, menyu triggerləri və restaurants:recalc-prices.
 - Necə yoxlandı: 478 test/8371 assertion, Pint121, strict validate, iki audit, dev-stack, Flutter analyze/103; real PostGIS və 37 disposable + 34 primary HTTP yoxlaması keçdi. Ətraflı: docs/verification/T06_SEARCH_BUDGET.md.
 - Sərhəd: #22 audit və #23 contract ayrıca birləşdi. Primary LOCAL-da yalnız yeni migration tətbiq edildi, mövcud sətirlər qorundu. T06 yalnız yoxlanmış develop merge-i ilə tamamlanır; mobil keçid T07-dir.
+
+## 2026-12-19 — T07 be/t07-review-list
+- Nə edildi: Mövcud public GET reviews aktiv restoran üzrə yalnız 5 açıq sahəni ən yeni tarix və ID sırası ilə qaytarır. Yeni cədvəl və indekslər, FormRequest və 404/422 testləri əlavə edildi.
+- Necə yoxlandı: 486 test/8472 assertion, Pint125, strict validate, dev-stack, Flutter analyze/103 keçdi. Packagist timeout-dan sonra hər iki uncached audit keçdi. Disposable PG rollback/reapply + 12 HTTP və primary LOCAL yalnız yeni migration + 10 HTTP keçdi; köhnə sətirlər qorundu.
+- Sərhəd: Primary rəylər boşdur; test rəyləri yalnız izolə olunmuş bazadadır. Order FK T08-də, yazma və served-order qaydaları T13-dədir. T07 mobil qəbul hələ ayrıdır.
