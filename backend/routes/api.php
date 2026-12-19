@@ -17,6 +17,7 @@ Route::post('/auth/otp/verify', [AuthController::class, 'verifyOtp']);
 Route::middleware('auth:sanctum')->group(function (): void {
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::get('/me', [MeController::class, 'show']);
+    Route::get('/me/loyalty', [MeController::class, 'loyalty']);
     Route::get('/me/coupons', [MeController::class, 'coupons']);
     Route::patch('/me', [MeController::class, 'update']);
 

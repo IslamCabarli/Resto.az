@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Auth\UpdateMeRequest;
 use App\Http\Resources\CouponResource;
+use App\Http\Resources\LoyaltyResource;
 use App\Http\Resources\UserResource;
+use App\Services\Orders\Loyalty;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -18,6 +20,13 @@ class MeController extends Controller
         Gate::authorize('view', $request->user());
 
         return (new UserResource($request->user()))->response()->header('Cache-Control', 'no-store');
+    }
+
+    public function loyalty(Request $request, Loyalty $loyalty): JsonResponse
+    {
+        Gate::authorize('view', $request->user());
+
+        return (new LoyaltyResource($loyalty->count($request->user())))->response()->header('Cache-Control', 'no-store');
     }
 
     public function coupons(Request $request): JsonResponse
