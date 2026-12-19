@@ -77,6 +77,42 @@
   },
   "payment": "Ödəniş",
   "orderStatus": "Sifarişin vəziyyəti",
+  "checkout": "Sifarişi yoxla",
+  "placeOrder": "Sifarişi təsdiqlə",
+  "checkoutSignIn": "Sifariş vermək üçün daxil olun.",
+  "couponLabel": "Kupon",
+  "couponEmpty": "Aktiv kupon yoxdur.",
+  "couponNone": "Kuponsuz",
+  "couponNumber": "Kupon №{id}",
+  "@couponNumber": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "orderTotal": "Yekun",
+  "orderNumber": "Sifariş №{id}",
+  "@orderNumber": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "orderCreated": "Sifariş yaradıldı",
+  "orderPaid": "Ödənildi",
+  "orderAccepted": "Qəbul edildi",
+  "orderPreparing": "Hazırlanır",
+  "orderReady": "Hazırdır",
+  "orderServed": "Təqdim edildi",
+  "orderCancelled": "Ləğv edildi",
+  "orderRefunded": "Ödəniş geri qaytarıldı",
+  "orderUnavailable": "Sifariş tapılmadı.",
+  "orderUncertain": "Sifarişin yaradıldığını təsdiqləyə bilmədik. Təkrar sifariş verməzdən əvvəl restoranla dəqiqləşdirin.",
+  "orderRejected": "Yeməkləri, masanı və kuponu yenidən yoxlayın.",
+  "orderRefreshError": "Status yenilənmədi. Son məlumat göstərilir.",
+  "cartBack": "Səbətə qayıt",
   "comingSoon": "Bu bölmə növbəti mərhələdə hazırlanacaq.",
   "pageNotFound": "Səhifə tapılmadı",
   "errorGeneric": "Nəsə alınmadı. Yenidən cəhd edin.",

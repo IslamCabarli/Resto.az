@@ -77,6 +77,42 @@
   },
   "payment": "Оплата",
   "orderStatus": "Статус заказа",
+  "checkout": "Проверить заказ",
+  "placeOrder": "Оформить заказ",
+  "checkoutSignIn": "Войдите, чтобы оформить заказ.",
+  "couponLabel": "Купон",
+  "couponEmpty": "Нет активных купонов.",
+  "couponNone": "Без купона",
+  "couponNumber": "Купон №{id}",
+  "@couponNumber": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "orderTotal": "Итого",
+  "orderNumber": "Заказ №{id}",
+  "@orderNumber": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "orderCreated": "Заказ создан",
+  "orderPaid": "Оплачено",
+  "orderAccepted": "Принят",
+  "orderPreparing": "Готовится",
+  "orderReady": "Готов",
+  "orderServed": "Подан",
+  "orderCancelled": "Отменён",
+  "orderRefunded": "Деньги возвращены",
+  "orderUnavailable": "Заказ не найден.",
+  "orderUncertain": "Не удалось подтвердить создание заказа. Уточните в ресторане, прежде чем заказывать снова.",
+  "orderRejected": "Проверьте блюда, столик и купон.",
+  "orderRefreshError": "Не удалось обновить статус. Показаны последние данные.",
+  "cartBack": "Вернуться в корзину",
   "comingSoon": "Этот раздел появится на следующем этапе.",
   "pageNotFound": "Страница не найдена",
   "errorGeneric": "Что-то пошло не так. Попробуйте ещё раз.",

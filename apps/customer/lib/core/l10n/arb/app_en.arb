@@ -77,6 +77,42 @@
   },
   "payment": "Payment",
   "orderStatus": "Order status",
+  "checkout": "Review order",
+  "placeOrder": "Place order",
+  "checkoutSignIn": "Sign in to place your order.",
+  "couponLabel": "Coupon",
+  "couponEmpty": "No active coupons.",
+  "couponNone": "No coupon",
+  "couponNumber": "Coupon #{id}",
+  "@couponNumber": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "orderTotal": "Total",
+  "orderNumber": "Order #{id}",
+  "@orderNumber": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "orderCreated": "Order created",
+  "orderPaid": "Paid",
+  "orderAccepted": "Accepted",
+  "orderPreparing": "Preparing",
+  "orderReady": "Ready",
+  "orderServed": "Served",
+  "orderCancelled": "Cancelled",
+  "orderRefunded": "Refunded",
+  "orderUnavailable": "Order not found.",
+  "orderUncertain": "We couldn’t confirm whether the order was placed. Check with the restaurant before ordering again.",
+  "orderRejected": "Check the dishes, table and coupon again.",
+  "orderRefreshError": "Status could not be refreshed. Showing the last update.",
+  "cartBack": "Back to cart",
   "comingSoon": "This section will be built in the next phase.",
   "pageNotFound": "Page not found",
   "errorGeneric": "Something went wrong. Please try again.",

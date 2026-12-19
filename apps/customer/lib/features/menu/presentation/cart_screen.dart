@@ -25,6 +25,18 @@ class CartScreen extends ConsumerWidget {
           ),
         ],
       ),
+      bottomNavigationBar: lines.isEmpty
+          ? null
+          : SafeArea(
+              top: false,
+              minimum: const EdgeInsets.all(16),
+              child: FilledButton(
+                key: const ValueKey('checkout'),
+                onPressed: () =>
+                    context.pushNamed(cart.table == null ? 'scan' : 'checkout'),
+                child: Text(cart.table == null ? l.scanTable : l.checkout),
+              ),
+            ),
       body: SafeArea(
         child: lines.isEmpty
             ? Center(child: Text(l.cartEmpty))
