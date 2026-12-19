@@ -22,6 +22,7 @@ class RestoApp extends ConsumerWidget {
       }
     });
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       theme: AppTheme.light,
       locale: ref.watch(localeProvider),

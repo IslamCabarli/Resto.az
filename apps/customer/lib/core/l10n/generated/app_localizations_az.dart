@@ -10,7 +10,7 @@ class AppLocalizationsAz extends AppLocalizations {
   AppLocalizationsAz([String locale = 'az']) : super(locale);
 
   @override
-  String get appName => 'Resto.az';
+  String get appName => 'Resto';
 
   @override
   String get welcomeTitle => 'Bakının dadını kəşf et';

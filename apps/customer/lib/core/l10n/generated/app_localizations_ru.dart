@@ -10,7 +10,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appName => 'Resto.az';
+  String get appName => 'Resto';
 
   @override
   String get welcomeTitle => 'Откройте вкус Баку';
