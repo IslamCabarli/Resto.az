@@ -150,6 +150,77 @@ class AppLocalizationsAz extends AppLocalizations {
   String get orderStatus => 'Sifarişin vəziyyəti';
 
   @override
+  String get checkout => 'Sifarişi yoxla';
+
+  @override
+  String get placeOrder => 'Sifarişi təsdiqlə';
+
+  @override
+  String get checkoutSignIn => 'Sifariş vermək üçün daxil olun.';
+
+  @override
+  String get couponLabel => 'Kupon';
+
+  @override
+  String get couponEmpty => 'Aktiv kupon yoxdur.';
+
+  @override
+  String get couponNone => 'Kuponsuz';
+
+  @override
+  String couponNumber(int id) {
+    return 'Kupon №$id';
+  }
+
+  @override
+  String get orderTotal => 'Yekun';
+
+  @override
+  String orderNumber(int id) {
+    return 'Sifariş №$id';
+  }
+
+  @override
+  String get orderCreated => 'Sifariş yaradıldı';
+
+  @override
+  String get orderPaid => 'Ödənildi';
+
+  @override
+  String get orderAccepted => 'Qəbul edildi';
+
+  @override
+  String get orderPreparing => 'Hazırlanır';
+
+  @override
+  String get orderReady => 'Hazırdır';
+
+  @override
+  String get orderServed => 'Təqdim edildi';
+
+  @override
+  String get orderCancelled => 'Ləğv edildi';
+
+  @override
+  String get orderRefunded => 'Ödəniş geri qaytarıldı';
+
+  @override
+  String get orderUnavailable => 'Sifariş tapılmadı.';
+
+  @override
+  String get orderUncertain =>
+      'Sifarişin yaradıldığını təsdiqləyə bilmədik. Təkrar sifariş verməzdən əvvəl restoranla dəqiqləşdirin.';
+
+  @override
+  String get orderRejected => 'Yeməkləri, masanı və kuponu yenidən yoxlayın.';
+
+  @override
+  String get orderRefreshError => 'Status yenilənmədi. Son məlumat göstərilir.';
+
+  @override
+  String get cartBack => 'Səbətə qayıt';
+
+  @override
   String get comingSoon => 'Bu bölmə növbəti mərhələdə hazırlanacaq.';
 
   @override

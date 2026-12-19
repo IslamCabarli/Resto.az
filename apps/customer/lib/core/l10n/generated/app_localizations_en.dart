@@ -151,6 +151,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderStatus => 'Order status';
 
   @override
+  String get checkout => 'Review order';
+
+  @override
+  String get placeOrder => 'Place order';
+
+  @override
+  String get checkoutSignIn => 'Sign in to place your order.';
+
+  @override
+  String get couponLabel => 'Coupon';
+
+  @override
+  String get couponEmpty => 'No active coupons.';
+
+  @override
+  String get couponNone => 'No coupon';
+
+  @override
+  String couponNumber(int id) {
+    return 'Coupon #$id';
+  }
+
+  @override
+  String get orderTotal => 'Total';
+
+  @override
+  String orderNumber(int id) {
+    return 'Order #$id';
+  }
+
+  @override
+  String get orderCreated => 'Order created';
+
+  @override
+  String get orderPaid => 'Paid';
+
+  @override
+  String get orderAccepted => 'Accepted';
+
+  @override
+  String get orderPreparing => 'Preparing';
+
+  @override
+  String get orderReady => 'Ready';
+
+  @override
+  String get orderServed => 'Served';
+
+  @override
+  String get orderCancelled => 'Cancelled';
+
+  @override
+  String get orderRefunded => 'Refunded';
+
+  @override
+  String get orderUnavailable => 'Order not found.';
+
+  @override
+  String get orderUncertain =>
+      'We couldn’t confirm whether the order was placed. Check with the restaurant before ordering again.';
+
+  @override
+  String get orderRejected => 'Check the dishes, table and coupon again.';
+
+  @override
+  String get orderRefreshError =>
+      'Status could not be refreshed. Showing the last update.';
+
+  @override
+  String get cartBack => 'Back to cart';
+
+  @override
   String get comingSoon => 'This section will be built in the next phase.';
 
   @override

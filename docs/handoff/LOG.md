@@ -169,3 +169,8 @@
 - Nə edildi: T12 üçün mövcud GET /me/coupons müqaviləsi, şəxsi siyahı, yalnız dörd açıq sahə, istifadə və son tarix yoxlaması. Yeni sxem yoxdur.
 - Necə yoxlandı: 707 test/9931 assertion, Pint143, strict validate, iki audit, dev-stack, Flutter analyze/168; disposable PostgreSQL 10 HTTP, primary auth 401.
 - Sərhəd: T12 hələ açıqdır. Mobil checkout növbətidir; kupon qazanma və loyallıq T14-də qalır.
+
+## 2026-12-19 — T12 app/checkout-order
+- Nə edildi: Səbətdən girişə və geri keçid, şəxsi kuponlar, sifariş yaratma, server məbləğləri və 5 saniyəlik status yoxlaması.
+- Necə yoxlandı: Flutter analyze/197, backend 707/9931, Pint143, strict validate, iki audit və dev-stack. Android + ayrıca PostgreSQL: 2502 − 500 = 2002 qəpik, tarixçə və status. apps/customer/verification/t12-checkout.md.
+- Sərhəd: Yalnız yoxlanmış develop merge ilə tamamlanır. Sifariş yaradılıb, ödənilməyib. Rəylər və profil T13, loyallıq T14.

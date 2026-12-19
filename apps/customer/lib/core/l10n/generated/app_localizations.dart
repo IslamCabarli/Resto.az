@@ -352,6 +352,138 @@ abstract class AppLocalizations {
   /// **'Sifarişin vəziyyəti'**
   String get orderStatus;
 
+  /// No description provided for @checkout.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifarişi yoxla'**
+  String get checkout;
+
+  /// No description provided for @placeOrder.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifarişi təsdiqlə'**
+  String get placeOrder;
+
+  /// No description provided for @checkoutSignIn.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifariş vermək üçün daxil olun.'**
+  String get checkoutSignIn;
+
+  /// No description provided for @couponLabel.
+  ///
+  /// In az, this message translates to:
+  /// **'Kupon'**
+  String get couponLabel;
+
+  /// No description provided for @couponEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Aktiv kupon yoxdur.'**
+  String get couponEmpty;
+
+  /// No description provided for @couponNone.
+  ///
+  /// In az, this message translates to:
+  /// **'Kuponsuz'**
+  String get couponNone;
+
+  /// No description provided for @couponNumber.
+  ///
+  /// In az, this message translates to:
+  /// **'Kupon №{id}'**
+  String couponNumber(int id);
+
+  /// No description provided for @orderTotal.
+  ///
+  /// In az, this message translates to:
+  /// **'Yekun'**
+  String get orderTotal;
+
+  /// No description provided for @orderNumber.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifariş №{id}'**
+  String orderNumber(int id);
+
+  /// No description provided for @orderCreated.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifariş yaradıldı'**
+  String get orderCreated;
+
+  /// No description provided for @orderPaid.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödənildi'**
+  String get orderPaid;
+
+  /// No description provided for @orderAccepted.
+  ///
+  /// In az, this message translates to:
+  /// **'Qəbul edildi'**
+  String get orderAccepted;
+
+  /// No description provided for @orderPreparing.
+  ///
+  /// In az, this message translates to:
+  /// **'Hazırlanır'**
+  String get orderPreparing;
+
+  /// No description provided for @orderReady.
+  ///
+  /// In az, this message translates to:
+  /// **'Hazırdır'**
+  String get orderReady;
+
+  /// No description provided for @orderServed.
+  ///
+  /// In az, this message translates to:
+  /// **'Təqdim edildi'**
+  String get orderServed;
+
+  /// No description provided for @orderCancelled.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv edildi'**
+  String get orderCancelled;
+
+  /// No description provided for @orderRefunded.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödəniş geri qaytarıldı'**
+  String get orderRefunded;
+
+  /// No description provided for @orderUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifariş tapılmadı.'**
+  String get orderUnavailable;
+
+  /// No description provided for @orderUncertain.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifarişin yaradıldığını təsdiqləyə bilmədik. Təkrar sifariş verməzdən əvvəl restoranla dəqiqləşdirin.'**
+  String get orderUncertain;
+
+  /// No description provided for @orderRejected.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeməkləri, masanı və kuponu yenidən yoxlayın.'**
+  String get orderRejected;
+
+  /// No description provided for @orderRefreshError.
+  ///
+  /// In az, this message translates to:
+  /// **'Status yenilənmədi. Son məlumat göstərilir.'**
+  String get orderRefreshError;
+
+  /// No description provided for @cartBack.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbətə qayıt'**
+  String get cartBack;
+
   /// No description provided for @comingSoon.
   ///
   /// In az, this message translates to:

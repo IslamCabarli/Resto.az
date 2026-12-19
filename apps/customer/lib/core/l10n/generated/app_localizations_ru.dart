@@ -151,6 +151,78 @@ class AppLocalizationsRu extends AppLocalizations {
   String get orderStatus => 'Статус заказа';
 
   @override
+  String get checkout => 'Проверить заказ';
+
+  @override
+  String get placeOrder => 'Оформить заказ';
+
+  @override
+  String get checkoutSignIn => 'Войдите, чтобы оформить заказ.';
+
+  @override
+  String get couponLabel => 'Купон';
+
+  @override
+  String get couponEmpty => 'Нет активных купонов.';
+
+  @override
+  String get couponNone => 'Без купона';
+
+  @override
+  String couponNumber(int id) {
+    return 'Купон №$id';
+  }
+
+  @override
+  String get orderTotal => 'Итого';
+
+  @override
+  String orderNumber(int id) {
+    return 'Заказ №$id';
+  }
+
+  @override
+  String get orderCreated => 'Заказ создан';
+
+  @override
+  String get orderPaid => 'Оплачено';
+
+  @override
+  String get orderAccepted => 'Принят';
+
+  @override
+  String get orderPreparing => 'Готовится';
+
+  @override
+  String get orderReady => 'Готов';
+
+  @override
+  String get orderServed => 'Подан';
+
+  @override
+  String get orderCancelled => 'Отменён';
+
+  @override
+  String get orderRefunded => 'Деньги возвращены';
+
+  @override
+  String get orderUnavailable => 'Заказ не найден.';
+
+  @override
+  String get orderUncertain =>
+      'Не удалось подтвердить создание заказа. Уточните в ресторане, прежде чем заказывать снова.';
+
+  @override
+  String get orderRejected => 'Проверьте блюда, столик и купон.';
+
+  @override
+  String get orderRefreshError =>
+      'Не удалось обновить статус. Показаны последние данные.';
+
+  @override
+  String get cartBack => 'Вернуться в корзину';
+
+  @override
   String get comingSoon => 'Этот раздел появится на следующем этапе.';
 
   @override

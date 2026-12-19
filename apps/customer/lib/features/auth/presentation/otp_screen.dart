@@ -54,7 +54,13 @@ class _OtpScreenState extends ConsumerState<OtpScreen>
     });
     try {
       await ref.read(otpProvider.notifier).verify(_code.text);
-      if (mounted) context.goNamed('profile');
+      if (mounted) {
+        context.goNamed(
+          GoRouterState.of(context).extra == 'checkout'
+              ? 'checkout'
+              : 'profile',
+        );
+      }
     } catch (error) {
       if (mounted) {
         setState(
@@ -90,14 +96,15 @@ class _OtpScreenState extends ConsumerState<OtpScreen>
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final challenge = ref.watch(otpProvider);
+    void phone() => context.goNamed(
+      'phone',
+      extra: GoRouterState.of(context).extra == 'checkout' ? 'checkout' : null,
+    );
     if (challenge == null) {
       return Scaffold(
         appBar: AppBar(title: Text(l.verifyCode)),
         body: Center(
-          child: TextButton(
-            onPressed: () => context.goNamed('phone'),
-            child: Text(l.signIn),
-          ),
+          child: TextButton(onPressed: phone, child: Text(l.signIn)),
         ),
       );
     }
@@ -159,7 +166,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen>
                 child: Text(seconds > 0 ? l.resendIn(seconds) : l.resendCode),
               ),
               TextButton(
-                onPressed: _busy ? null : () => context.goNamed('phone'),
+                onPressed: _busy ? null : phone,
                 child: Text(l.changePhone),
               ),
             ],

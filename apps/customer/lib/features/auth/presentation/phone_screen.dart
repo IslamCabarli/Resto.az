@@ -36,7 +36,14 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
       await ref
           .read(otpProvider.notifier)
           .request(normalizeAzPhone(_phone.text)!);
-      if (mounted) context.pushNamed('otp');
+      if (mounted) {
+        context.pushNamed(
+          'otp',
+          extra: GoRouterState.of(context).extra == 'checkout'
+              ? 'checkout'
+              : null,
+        );
+      }
     } catch (error) {
       if (mounted) {
         setState(
