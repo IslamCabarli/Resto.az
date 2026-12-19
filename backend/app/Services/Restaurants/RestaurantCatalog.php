@@ -38,7 +38,8 @@ final class RestaurantCatalog
     {
         $id = $this->validId($restaurantId);
         $at = CarbonImmutable::now();
-        $restaurant = $this->restaurantAt($id, $at);
+        // Menu resources use the active venue's ID, not its profile, cuisines or sale badge.
+        $restaurant = Restaurant::query()->active()->select('id')->findOrFail($id);
         $restaurant->load([
             'menuCategories' => fn (HasMany $query) => $query->orderBy('sort')->orderBy('id'),
             'menuCategories.translations',

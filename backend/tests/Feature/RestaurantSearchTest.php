@@ -112,6 +112,7 @@ class RestaurantSearchTest extends TestCase
         DB::flushQueryLog();
         $this->assertSame([$a->id, $b->id, $c->id], $this->ids(['q' => 'Restaurant']));
         $this->assertSame($queries, count(DB::getQueryLog()));
+        $this->assertSame(4, $queries); // Count, page, translations and cuisines.
         DB::disableQueryLog();
         $this->assertSame([$b->id, $c->id, $a->id], $this->ids(['sort' => 'rating']));
         $this->assertSame([$a->id, $c->id, $b->id], $this->ids(['sort' => 'price_asc']));
