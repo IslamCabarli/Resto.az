@@ -75,7 +75,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 ### PHASE D (29 Dec-4 Jan, holiday week: lighter): reviews, coupons, payments
 
 - [x] T13 be/reviews + app/reviews-profile
-- [ ] T14 be/coupons-loyalty
+- [x] T14 be/coupons-loyalty
 - [ ] T15 be/payments-sandbox
 - [ ] T16 app/payments
 
@@ -258,6 +258,8 @@ Backend: POST / GET /restaurants/{id}/reviews : only a user with a served order 
 ### T14 be/coupons-loyalty
 
 Scope: loyalty_progress, coupons; rules in section 3; GET /me/coupons, GET /me/loyalty; coupon applied in POST /orders; hook called when an order becomes paid (T15) and on refund. Done: tests: counter 9->10 issues a 500 coupon and resets; orders under 3000 do not count; refunded order does not count; coupon used once; expired coupon rejected; total never below 0.
+
+2026-12-19 T14 acceptance: [loyalty evidence](verification/T14_LOYALTY.md). Existing T08 redemption and T12 reads, authenticated GET /me/loyalty, one credit per eligible order, 90-day rewards and one-time reversals. Staff cancellation wired. T15 must call Loyalty::synchronize after saving paid/refunded within the same transaction. Effective on checked develop merge.
 
 ### T15 be/payments-sandbox
 

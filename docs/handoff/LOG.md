@@ -184,3 +184,8 @@
 - Nə edildi: Profil adı və dili, şəxsi sifariş tarixçəsi, served sifarişə rəy, restoran məlumatlarının yenilənməsi və kupon sayğacı üçün API bağlantısı.
 - Necə yoxlandı: Flutter analyze/211, backend 738/10263, Pint146, strict validate, iki audit və dev-stack. Android-də profil → tarixçə → 5 ballıq rəy → restoran səhifəsi. apps/customer/verification/t13-reviews-profile.md.
 - Sərhəd: Yoxlanmış develop merge ilə tamamlanır. Sifariş test bazasında served idi; ödəniş yoxlanılmayıb. Sayğacın real backend hissəsi T14-dədir.
+
+## 2026-12-19 — T14 be/coupons-loyalty
+- Nə edildi: GET /me/loyalty, 3000 qəpik həddi, 10 ödənişə 90 günlük 500 qəpiklik kupon, təkrarsız sayğac, ləğv və geri ödəniş. Kupon tətbiqi T08-dəki kimi qalır.
+- Necə yoxlandı: 751 test/10411 assertion, Pint150, strict validate, iki audit, dev-stack, Flutter analyze/211. PostgreSQL 20 HTTP və üç paralel sınaq, LOCAL bir miqrasiya/3 HTTP. docs/verification/T14_LOYALTY.md.
+- Sərhəd: Yalnız yoxlanmış develop merge ilə tamamlanır. T15 paid/refunded statuslarını saxladıqdan sonra eyni tranzaksiyada Loyalty::synchronize çağırmalıdır. Real ödəniş yoxdur.
