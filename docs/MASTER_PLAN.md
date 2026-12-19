@@ -81,7 +81,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 
 ### PHASE E (5-11 Jan): kitchen, split, admin
 
-- [ ] T17 be/realtime-kitchen
+- [x] T17 be/realtime-kitchen
 - [ ] T18 app/shared-core
 - [ ] T19 app/kitchen-orders (restaurant tablet app)
 - [ ] T20 be/payouts-split
@@ -282,6 +282,8 @@ Scope: payment screen: Google Pay (Android) / Apple Pay (iOS) button via the pay
 ### T17 be/realtime-kitchen
 
 Scope: Laravel Reverb; private channel restaurant.{id}.orders (authorization: only that restaurant's staff); events OrderCreated (when paid) and OrderStatusChanged; write docs/api/realtime.md (channel, auth endpoint /broadcasting/auth with Sanctum bearer, event payloads = Order resource). Done: a test script/client receives an event when an order becomes paid; unauthorized subscription is refused.
+
+2026-12-19 T17 acceptance: [private channel protocol](api/realtime.md), [verification](verification/T17_REALTIME.md). Two real Reverb runs delivered paid and accepted order snapshots only to the correct venue. Rebuild the development PHP image for pcntl. T19 must separately measure tablet display latency. Effective on verified develop merge.
 
 ### T18 app/shared-core
 
