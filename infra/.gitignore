@@ -1,0 +1,8 @@
+*.env
+*.env.*
+!staging/server.env.template
+*.pem
+*.key
+*.rdb
+*.dump
+*.tar.gz

@@ -234,3 +234,8 @@
 - Nə edildi: JSON yoxlaması, restoranın menyu və masalarla bir əməliyyatda yaradılması, məxfi A4 QR kartları. Filament üçün yerli ext-intl çatışmadığından plandakı CLI alternativi seçildi.
 - Necə yoxlandı: Hazır fayldan PDF-ə 22 saniyə, 7/7 masa, 11 HTTP. Backend 798/11119, Pint181, validate, iki audit, stack; Flutter 229 + 18 + 4. docs/verification/T21_ADMIN.md.
 - Sərhəd: Fiziki çap və restoranın yerində yoxlanması ayrıca qalır. T22 staging üçün server, domen və giriş icazəsi lazımdır.
+
+## 2026-12-19 — T22 infra/staging (hazırlıq)
+- Nə edildi: İki PHP-FPM, nginx TLS, PostGIS, Redis, Reverb, worker, monitorinq, ehtiyat nüsxə və server təlimatı. infra/README.md.
+- Necə yoxlandı: Ayrı lokal mühitdə 6 HTTPS cavabı, hər iki replika, WSS, ortaq keş, baza bərpası və RDB. Backend 798/11119, Pint181, validate, iki audit, stack; Flutter 229 + 18 + 4.
+- Sərhəd: T22 açıqdır. Server, DNS, sertifikat, Sentry, icazəli yerləşdirmə və xarici health yoxlaması gözlənilir. Real məlumat və canlı ödəniş istifadə edilməyib.
