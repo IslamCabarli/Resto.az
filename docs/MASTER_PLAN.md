@@ -74,7 +74,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 
 ### PHASE D (29 Dec-4 Jan, holiday week: lighter): reviews, coupons, payments
 
-- [ ] T13 be/reviews + app/reviews-profile
+- [x] T13 be/reviews + app/reviews-profile
 - [ ] T14 be/coupons-loyalty
 - [ ] T15 be/payments-sandbox
 - [ ] T16 app/payments
@@ -249,9 +249,11 @@ Scope: checkout screen from the cart (restaurant, table, items, subtotal, discou
 
 ### T13 be/reviews + app/reviews-profile
 
-2026-12-19 backend: [review verification](verification/T13_REVIEWS.md). Authenticated POST uses the existing ReviewCreate schema, requires an owned served order at this active venue and returns 422 for duplicates or ineligible orders. T07 provides public GET. Mobile profile/history/review and device proof still required.
+2026-12-19 backend: [review verification](verification/T13_REVIEWS.md). Authenticated POST uses the existing ReviewCreate schema, requires an owned served order at this active venue and returns 422 for duplicates or ineligible orders. T07 provides public GET. Mobile evidence below.
 
 Backend: POST / GET /restaurants/{id}/reviews : only a user with a served order of that restaurant, one review per order, rating 1-5; update restaurant rating / reviews_count; list newest first. App: profile (name, language, logout), order history ( GET /orders ), write a review after served, loyalty progress "7/10" ( GET /me/loyalty, T14). Done: backend tests (no order => 422/403, duplicate => 409/422); app shows the new review on the restaurant page.
+
+2026-12-19 T13 acceptance: [Android review and profile](../apps/customer/verification/t13-reviews-profile.md). Profile update, private history, served review and refreshed public restaurant page verified on an isolated LOCAL server. Loyalty UI tested with fixture data pending T14. Effective on verified develop merge only.
 
 ### T14 be/coupons-loyalty
 

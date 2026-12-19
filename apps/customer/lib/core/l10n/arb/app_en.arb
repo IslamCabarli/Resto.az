@@ -77,6 +77,41 @@
   },
   "payment": "Payment",
   "orderStatus": "Order status",
+  "loyaltyError": "Could not load coupon progress.",
+  "profileName": "Your name",
+  "profileEdit": "Edit name",
+  "profileSave": "Save",
+  "profileVisibility": "Your name will appear on your reviews.",
+  "orderHistory": "My orders",
+  "historyEmpty": "You haven’t placed an order yet.",
+  "pagePrevious": "Previous page",
+  "pageNext": "Next page",
+  "pageNumber": "Page {page}",
+  "@pageNumber": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "loyaltyTitle": "Coupon progress",
+  "loyaltyMinimum": "Minimum order amount",
+  "reviewWrite": "Write a review",
+  "reviewPrompt": "Rate the restaurant",
+  "reviewOptional": "Comment (optional)",
+  "reviewPublic": "Your review and display name will be public.",
+  "reviewSend": "Publish review",
+  "reviewPosted": "Review published.",
+  "reviewDenied": "This order is not eligible or has already been reviewed.",
+  "reviewStars": "{stars} out of 5",
+  "@reviewStars": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewView": "View restaurant",
   "checkout": "Review order",
   "placeOrder": "Place order",
   "checkoutSignIn": "Sign in to place your order.",

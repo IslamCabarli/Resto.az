@@ -253,6 +253,15 @@ five seconds while active, skipping slow requests and stopping at a terminal
 status. An uncertain submission is never retried automatically: check with the
 restaurant before submitting again. See [Android evidence](verification/t12-checkout.md).
 
+## T13 — Profile, history and reviews
+
+Sign in and open Profile to change your public name or language, sign out,
+or open My orders. Select a served order to leave a 1–5 rating and optional
+public comment. After publication open the venue to see its refreshed reviews.
+The profile uses GET /me/loyalty for coupon progress. If unavailable, it
+shows a localized error with retry rather than a simulated count. The backend
+counter is scheduled for T14. See [Android evidence](verification/t13-reviews-profile.md).
+
 ## Git
 
 One feature per app/<topic> branch from develop; PRs into develop only. Do not edit

@@ -151,6 +151,74 @@ class AppLocalizationsRu extends AppLocalizations {
   String get orderStatus => 'Статус заказа';
 
   @override
+  String get loyaltyError => 'Не удалось загрузить прогресс до купона.';
+
+  @override
+  String get profileName => 'Ваше имя';
+
+  @override
+  String get profileEdit => 'Изменить имя';
+
+  @override
+  String get profileSave => 'Сохранить';
+
+  @override
+  String get profileVisibility => 'Ваше имя будет видно в ваших отзывах.';
+
+  @override
+  String get orderHistory => 'Мои заказы';
+
+  @override
+  String get historyEmpty => 'У вас пока нет заказов.';
+
+  @override
+  String get pagePrevious => 'Предыдущая страница';
+
+  @override
+  String get pageNext => 'Следующая страница';
+
+  @override
+  String pageNumber(int page) {
+    return 'Страница $page';
+  }
+
+  @override
+  String get loyaltyTitle => 'Прогресс до купона';
+
+  @override
+  String get loyaltyMinimum => 'Минимальная сумма заказа';
+
+  @override
+  String get reviewWrite => 'Написать отзыв';
+
+  @override
+  String get reviewPrompt => 'Оцените ресторан';
+
+  @override
+  String get reviewOptional => 'Комментарий (необязательно)';
+
+  @override
+  String get reviewPublic => 'Ваш отзыв и имя будут видны всем.';
+
+  @override
+  String get reviewSend => 'Опубликовать отзыв';
+
+  @override
+  String get reviewPosted => 'Отзыв опубликован.';
+
+  @override
+  String get reviewDenied =>
+      'Нельзя оставить отзыв по этому заказу. Возможно, отзыв уже отправлен.';
+
+  @override
+  String reviewStars(int stars) {
+    return '$stars из 5';
+  }
+
+  @override
+  String get reviewView => 'Открыть ресторан';
+
+  @override
   String get checkout => 'Проверить заказ';
 
   @override

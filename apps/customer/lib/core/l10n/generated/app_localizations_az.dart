@@ -150,6 +150,74 @@ class AppLocalizationsAz extends AppLocalizations {
   String get orderStatus => 'Sifarişin vəziyyəti';
 
   @override
+  String get loyaltyError => 'Kupon sayğacını yükləmək mümkün olmadı.';
+
+  @override
+  String get profileName => 'Adınız';
+
+  @override
+  String get profileEdit => 'Adı dəyiş';
+
+  @override
+  String get profileSave => 'Yadda saxla';
+
+  @override
+  String get profileVisibility => 'Adınız yazdığınız rəylərdə görünəcək.';
+
+  @override
+  String get orderHistory => 'Sifarişlərim';
+
+  @override
+  String get historyEmpty => 'Hələ sifarişiniz yoxdur.';
+
+  @override
+  String get pagePrevious => 'Əvvəlki səhifə';
+
+  @override
+  String get pageNext => 'Növbəti səhifə';
+
+  @override
+  String pageNumber(int page) {
+    return 'Səhifə $page';
+  }
+
+  @override
+  String get loyaltyTitle => 'Kupona doğru';
+
+  @override
+  String get loyaltyMinimum => 'Minimum sifariş məbləği';
+
+  @override
+  String get reviewWrite => 'Rəy yaz';
+
+  @override
+  String get reviewPrompt => 'Restoranı qiymətləndirin';
+
+  @override
+  String get reviewOptional => 'Şərh (istəyə görə)';
+
+  @override
+  String get reviewPublic => 'Rəyiniz restoranda adınızla açıq paylaşılacaq.';
+
+  @override
+  String get reviewSend => 'Rəyi paylaş';
+
+  @override
+  String get reviewPosted => 'Rəyiniz paylaşıldı.';
+
+  @override
+  String get reviewDenied =>
+      'Bu sifariş üçün rəy qəbul edilmədi. Artıq rəy yazmış ola bilərsiniz.';
+
+  @override
+  String reviewStars(int stars) {
+    return '5 üzərindən $stars bal';
+  }
+
+  @override
+  String get reviewView => 'Restorana bax';
+
+  @override
   String get checkout => 'Sifarişi yoxla';
 
   @override

@@ -352,6 +352,132 @@ abstract class AppLocalizations {
   /// **'Sifarişin vəziyyəti'**
   String get orderStatus;
 
+  /// No description provided for @loyaltyError.
+  ///
+  /// In az, this message translates to:
+  /// **'Kupon sayğacını yükləmək mümkün olmadı.'**
+  String get loyaltyError;
+
+  /// No description provided for @profileName.
+  ///
+  /// In az, this message translates to:
+  /// **'Adınız'**
+  String get profileName;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In az, this message translates to:
+  /// **'Adı dəyiş'**
+  String get profileEdit;
+
+  /// No description provided for @profileSave.
+  ///
+  /// In az, this message translates to:
+  /// **'Yadda saxla'**
+  String get profileSave;
+
+  /// No description provided for @profileVisibility.
+  ///
+  /// In az, this message translates to:
+  /// **'Adınız yazdığınız rəylərdə görünəcək.'**
+  String get profileVisibility;
+
+  /// No description provided for @orderHistory.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifarişlərim'**
+  String get orderHistory;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Hələ sifarişiniz yoxdur.'**
+  String get historyEmpty;
+
+  /// No description provided for @pagePrevious.
+  ///
+  /// In az, this message translates to:
+  /// **'Əvvəlki səhifə'**
+  String get pagePrevious;
+
+  /// No description provided for @pageNext.
+  ///
+  /// In az, this message translates to:
+  /// **'Növbəti səhifə'**
+  String get pageNext;
+
+  /// No description provided for @pageNumber.
+  ///
+  /// In az, this message translates to:
+  /// **'Səhifə {page}'**
+  String pageNumber(int page);
+
+  /// No description provided for @loyaltyTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Kupona doğru'**
+  String get loyaltyTitle;
+
+  /// No description provided for @loyaltyMinimum.
+  ///
+  /// In az, this message translates to:
+  /// **'Minimum sifariş məbləği'**
+  String get loyaltyMinimum;
+
+  /// No description provided for @reviewWrite.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəy yaz'**
+  String get reviewWrite;
+
+  /// No description provided for @reviewPrompt.
+  ///
+  /// In az, this message translates to:
+  /// **'Restoranı qiymətləndirin'**
+  String get reviewPrompt;
+
+  /// No description provided for @reviewOptional.
+  ///
+  /// In az, this message translates to:
+  /// **'Şərh (istəyə görə)'**
+  String get reviewOptional;
+
+  /// No description provided for @reviewPublic.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəyiniz restoranda adınızla açıq paylaşılacaq.'**
+  String get reviewPublic;
+
+  /// No description provided for @reviewSend.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəyi paylaş'**
+  String get reviewSend;
+
+  /// No description provided for @reviewPosted.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəyiniz paylaşıldı.'**
+  String get reviewPosted;
+
+  /// No description provided for @reviewDenied.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu sifariş üçün rəy qəbul edilmədi. Artıq rəy yazmış ola bilərsiniz.'**
+  String get reviewDenied;
+
+  /// No description provided for @reviewStars.
+  ///
+  /// In az, this message translates to:
+  /// **'5 üzərindən {stars} bal'**
+  String reviewStars(int stars);
+
+  /// No description provided for @reviewView.
+  ///
+  /// In az, this message translates to:
+  /// **'Restorana bax'**
+  String get reviewView;
+
   /// No description provided for @checkout.
   ///
   /// In az, this message translates to:

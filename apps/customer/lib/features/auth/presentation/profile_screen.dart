@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/error_message.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../settings/presentation/language_picker.dart';
+import '../../profile/presentation/profile_options.dart';
 import 'session_controller.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -19,6 +20,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final session = ref.watch(sessionProvider);
+    final owner = session.asData?.value?.id;
     return Scaffold(
       appBar: AppBar(
         title: Text(l.profile),
@@ -66,12 +68,36 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         ),
                         const SizedBox(height: 8),
                         Text(user.phone),
-                        const SizedBox(height: 24),
+                        TextButton(
+                          key: const Key('edit-name'),
+                          onPressed: _busy
+                              ? null
+                              : () => showDialog<void>(
+                                  context: context,
+                                  builder: (_) =>
+                                      NameEditor(user.id, user.name),
+                                ),
+                          child: Text(l.profileEdit),
+                        ),
+                        FilledButton(
+                          key: const Key('history'),
+                          onPressed: _busy
+                              ? null
+                              : () => context.pushNamed('history'),
+                          child: Text(l.orderHistory),
+                        ),
                       ],
                     ),
             ),
             const SizedBox(height: 24),
-            const LanguagePicker(),
+            LanguagePicker(
+              key: ValueKey(owner),
+              saveToProfile: owner == null
+                  ? null
+                  : (locale) => ref
+                        .read(sessionProvider.notifier)
+                        .updateProfile(owner, locale: locale),
+            ),
             const SizedBox(height: 24),
             if (session.value != null || session.hasError)
               OutlinedButton(
@@ -95,6 +121,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       },
                 child: Text(_busy ? l.pleaseWait : l.logout),
               ),
+            if (owner != null) ...[
+              const SizedBox(height: 16),
+              LoyaltyCard(owner, key: ValueKey('loyalty-$owner')),
+            ],
           ],
         ),
       ),

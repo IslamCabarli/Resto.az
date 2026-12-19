@@ -9,6 +9,7 @@ import '../../../core/api/app_error.dart';
 import '../../../core/l10n/error_message.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../menu/presentation/cart_widgets.dart';
+import '../../reviews/presentation/review_action.dart';
 import '../data/order_repository.dart';
 import '../domain/order.dart';
 import 'order_widgets.dart';
@@ -192,6 +193,7 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
             key: const ValueKey('current-status'),
             style: Theme.of(context).textTheme.titleLarge,
           ),
+          if (current.status == OrderStatus.served) ReviewAction(current),
           if (current.status != OrderStatus.cancelled &&
               current.status != OrderStatus.refunded)
             for (final stage in OrderStatus.values.takeWhile(

@@ -179,3 +179,8 @@
 - Nə edildi: Aktiv restoranda yalnız öz served sifarişinə bir rəy, 1–5 bal, eyni tranzaksiyada orta bal və say yenilənməsi.
 - Necə yoxlandı: 738 test/10263 assertion, Pint146, strict validate, iki audit, dev-stack, Flutter analyze/197. Ayrı PostgreSQL-də 32 HTTP, paralel 201/422 və 201/201, əsas LOCAL 401. docs/verification/T13_REVIEWS.md.
 - Sərhəd: Mövcud POST və GET müqaviləsi, miqrasiya yoxdur. T13 profil, tarixçə və mobil rəy yoxlamasından sonra tamamlanır.
+
+## 2026-12-19 — T13 app/reviews-profile
+- Nə edildi: Profil adı və dili, şəxsi sifariş tarixçəsi, served sifarişə rəy, restoran məlumatlarının yenilənməsi və kupon sayğacı üçün API bağlantısı.
+- Necə yoxlandı: Flutter analyze/211, backend 738/10263, Pint146, strict validate, iki audit və dev-stack. Android-də profil → tarixçə → 5 ballıq rəy → restoran səhifəsi. apps/customer/verification/t13-reviews-profile.md.
+- Sərhəd: Yoxlanmış develop merge ilə tamamlanır. Sifariş test bazasında served idi; ödəniş yoxlanılmayıb. Sayğacın real backend hissəsi T14-dədir.
