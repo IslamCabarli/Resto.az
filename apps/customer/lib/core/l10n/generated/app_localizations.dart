@@ -166,6 +166,126 @@ abstract class AppLocalizations {
   /// **'Səbət'**
   String get cart;
 
+  /// No description provided for @menuEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Menyuda hələ yemək yoxdur.'**
+  String get menuEmpty;
+
+  /// No description provided for @categoryEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu bölmədə hələ yemək yoxdur.'**
+  String get categoryEmpty;
+
+  /// No description provided for @dishUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Hazırda yoxdur'**
+  String get dishUnavailable;
+
+  /// No description provided for @cartEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbətiniz boşdur.'**
+  String get cartEmpty;
+
+  /// No description provided for @dishNote.
+  ///
+  /// In az, this message translates to:
+  /// **'Yemək üçün qeyd'**
+  String get dishNote;
+
+  /// No description provided for @dishNoteHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Məsələn: soğansız'**
+  String get dishNoteHint;
+
+  /// No description provided for @cartSubtotal.
+  ///
+  /// In az, this message translates to:
+  /// **'Ara cəm'**
+  String get cartSubtotal;
+
+  /// No description provided for @cartDiscount.
+  ///
+  /// In az, this message translates to:
+  /// **'Endirim'**
+  String get cartDiscount;
+
+  /// No description provided for @cartEstimate.
+  ///
+  /// In az, this message translates to:
+  /// **'Təxmini yekun'**
+  String get cartEstimate;
+
+  /// No description provided for @previewNotice.
+  ///
+  /// In az, this message translates to:
+  /// **'Yekun qiymət sifariş yaradılarkən hesablanır.'**
+  String get previewNotice;
+
+  /// No description provided for @changeCart.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbət təmizlənsin?'**
+  String get changeCart;
+
+  /// No description provided for @changeCartBody.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbət başqa restorana və ya masaya aiddir. Davam etsəniz, əvvəlki yeməklər və qeydlər silinəcək.'**
+  String get changeCartBody;
+
+  /// No description provided for @keepCart.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbəti saxla'**
+  String get keepCart;
+
+  /// No description provided for @replaceCart.
+  ///
+  /// In az, this message translates to:
+  /// **'Təmizlə və davam et'**
+  String get replaceCart;
+
+  /// No description provided for @unboundCart.
+  ///
+  /// In az, this message translates to:
+  /// **'Masa seçilməyib'**
+  String get unboundCart;
+
+  /// No description provided for @tableNumber.
+  ///
+  /// In az, this message translates to:
+  /// **'Masa {number}'**
+  String tableNumber(int number);
+
+  /// No description provided for @cartCount.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbət ({count})'**
+  String cartCount(int count);
+
+  /// No description provided for @increaseDish.
+  ///
+  /// In az, this message translates to:
+  /// **'Əlavə et: {dish}'**
+  String increaseDish(String dish);
+
+  /// No description provided for @decreaseDish.
+  ///
+  /// In az, this message translates to:
+  /// **'Birini çıxar: {dish}'**
+  String decreaseDish(String dish);
+
+  /// No description provided for @restaurantNumber.
+  ///
+  /// In az, this message translates to:
+  /// **'Restoran №{id}'**
+  String restaurantNumber(int id);
+
   /// No description provided for @payment.
   ///
   /// In az, this message translates to:

@@ -144,3 +144,8 @@
 - Nə edildi: #27 contract, auth tələb edən sifariş yaratma, şəxsi tarixçə və detal, sabit məhsul qiyməti/adı, kuponun bir dəfə istifadəsi, 409 status qaydaları, reviews.order_id FK və limitlər.
 - Necə yoxlandı: 649 test/9122 assertion, Pint138, strict validate, iki audit, dev-stack, Flutter analyze/106 keçdi; disposable PG 23 HTTP (iki gözləyən sessiya, bir kupon → 201/422), primary yalnız yeni migration və 4 HTTP. docs/verification/T08_ORDERS.md.
 - Sərhəd: Primary müştəri məlumatı dəyişməyib. T08 yalnız checked develop merge ilə tamamlanır. T09 menyu/səbət, T12 checkout, T14 loyallıq, T15 ödənişdir.
+
+## 2026-12-19 — T09 app/menu-cart
+- Nə edildi: real menyu, kateqoriyalar və endirimli qiymətlər, restoran/masa üzrə Riverpod səbəti, miqdar və qeydlər; fərqli restoran üçün təsdiq, çıxışda təmizləmə.
+- Necə yoxlandı: Flutter analyze/134, 320 px AZ/EN/RU 100% və 200%, real Android demo menyu/səbət; backend 649/9122, Pint138, strict validate, hər iki audit (şəbəkə timeout-dan sonra təkrar), dev-stack keçdi. apps/customer/verification/t09-menu-cart.md.
+- Sərhəd: Yalnız checked develop merge ilə tamamlanır. Məbləğ ilkin hesablamadır. QR oxuma T10, sifarişin göndərilməsi T12, kupon qazanma T14.

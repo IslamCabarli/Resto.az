@@ -11,6 +11,61 @@
   "restaurant": "Ресторан",
   "menu": "Меню",
   "cart": "Корзина",
+  "menuEmpty": "В меню пока нет блюд.",
+  "categoryEmpty": "В этом разделе пока нет блюд.",
+  "dishUnavailable": "Сейчас недоступно",
+  "cartEmpty": "Корзина пуста.",
+  "dishNote": "Пожелание к блюду",
+  "dishNoteHint": "Например: без лука",
+  "cartSubtotal": "Подытог",
+  "cartDiscount": "Скидка",
+  "cartEstimate": "Примерная сумма",
+  "previewNotice": "Итоговая сумма рассчитывается при оформлении заказа.",
+  "changeCart": "Очистить корзину?",
+  "changeCartBody": "Корзина относится к другому ресторану или столику. При продолжении блюда и заметки будут удалены.",
+  "keepCart": "Оставить корзину",
+  "replaceCart": "Очистить и продолжить",
+  "unboundCart": "Столик не выбран",
+  "tableNumber": "Столик {number}",
+  "@tableNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "cartCount": "Корзина ({count})",
+  "@cartCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "increaseDish": "Добавить: {dish}",
+  "@increaseDish": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "decreaseDish": "Убрать: {dish}",
+  "@decreaseDish": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "restaurantNumber": "Ресторан №{id}",
+  "@restaurantNumber": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
   "payment": "Оплата",
   "orderStatus": "Статус заказа",
   "comingSoon": "Этот раздел появится на следующем этапе.",

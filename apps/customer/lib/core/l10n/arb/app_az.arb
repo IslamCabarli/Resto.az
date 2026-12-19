@@ -11,6 +11,61 @@
   "restaurant": "Restoran",
   "menu": "Menyu",
   "cart": "Səbət",
+  "menuEmpty": "Menyuda hələ yemək yoxdur.",
+  "categoryEmpty": "Bu bölmədə hələ yemək yoxdur.",
+  "dishUnavailable": "Hazırda yoxdur",
+  "cartEmpty": "Səbətiniz boşdur.",
+  "dishNote": "Yemək üçün qeyd",
+  "dishNoteHint": "Məsələn: soğansız",
+  "cartSubtotal": "Ara cəm",
+  "cartDiscount": "Endirim",
+  "cartEstimate": "Təxmini yekun",
+  "previewNotice": "Yekun qiymət sifariş yaradılarkən hesablanır.",
+  "changeCart": "Səbət təmizlənsin?",
+  "changeCartBody": "Səbət başqa restorana və ya masaya aiddir. Davam etsəniz, əvvəlki yeməklər və qeydlər silinəcək.",
+  "keepCart": "Səbəti saxla",
+  "replaceCart": "Təmizlə və davam et",
+  "unboundCart": "Masa seçilməyib",
+  "tableNumber": "Masa {number}",
+  "@tableNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "cartCount": "Səbət ({count})",
+  "@cartCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "increaseDish": "Əlavə et: {dish}",
+  "@increaseDish": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "decreaseDish": "Birini çıxar: {dish}",
+  "@decreaseDish": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "restaurantNumber": "Restoran №{id}",
+  "@restaurantNumber": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
   "payment": "Ödəniş",
   "orderStatus": "Sifarişin vəziyyəti",
   "comingSoon": "Bu bölmə növbəti mərhələdə hazırlanacaq.",

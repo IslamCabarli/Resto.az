@@ -44,6 +44,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cart => 'Cart';
 
   @override
+  String get menuEmpty => 'No dishes on the menu yet.';
+
+  @override
+  String get categoryEmpty => 'No dishes in this category yet.';
+
+  @override
+  String get dishUnavailable => 'Currently unavailable';
+
+  @override
+  String get cartEmpty => 'Your cart is empty.';
+
+  @override
+  String get dishNote => 'Note for the kitchen';
+
+  @override
+  String get dishNoteHint => 'For example: no onions';
+
+  @override
+  String get cartSubtotal => 'Subtotal';
+
+  @override
+  String get cartDiscount => 'Discount';
+
+  @override
+  String get cartEstimate => 'Estimated total';
+
+  @override
+  String get previewNotice =>
+      'The final price is calculated when you place the order.';
+
+  @override
+  String get changeCart => 'Clear your cart?';
+
+  @override
+  String get changeCartBody =>
+      'This cart is for another restaurant or table. Continuing will remove its dishes and notes.';
+
+  @override
+  String get keepCart => 'Keep cart';
+
+  @override
+  String get replaceCart => 'Clear and continue';
+
+  @override
+  String get unboundCart => 'No table selected';
+
+  @override
+  String tableNumber(int number) {
+    return 'Table $number';
+  }
+
+  @override
+  String cartCount(int count) {
+    return 'Cart ($count)';
+  }
+
+  @override
+  String increaseDish(String dish) {
+    return 'Add one: $dish';
+  }
+
+  @override
+  String decreaseDish(String dish) {
+    return 'Remove one: $dish';
+  }
+
+  @override
+  String restaurantNumber(int id) {
+    return 'Restaurant #$id';
+  }
+
+  @override
   String get payment => 'Payment';
 
   @override

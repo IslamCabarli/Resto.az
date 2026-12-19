@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:customer/app.dart';
+import 'package:customer/features/menu/data/menu_repository.dart';
 import 'package:customer/core/api/app_error.dart';
 import 'package:customer/core/l10n/locale_controller.dart';
 import 'package:customer/core/router/app_router.dart';
@@ -27,6 +28,7 @@ Future<ProviderContainer> mountDetail(
   final c = ProviderContainer(
     overrides: [
       storageProvider.overrideWithValue(MemoryStorage()),
+      menuProvider(1).overrideWith((_) async => []),
       restaurantRepositoryProvider.overrideWithValue(FakeRestaurants()),
       initialLocaleProvider.overrideWithValue(locale),
       restaurantDetailRepositoryProvider.overrideWithValue(repo),
@@ -73,10 +75,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('view-menu')));
       await tester.pumpAndSettle();
       expect(c.read(routerProvider).state.uri.path, '/restaurants/1/menu');
-      expect(
-        find.text('Bu bölmə növbəti mərhələdə hazırlanacaq.'),
-        findsOneWidget,
-      );
+      expect(find.text('Menyuda hələ yemək yoxdur.'), findsOneWidget);
     },
   );
   testWidgets('404 and malformed route show not found, not raw exceptions', (
