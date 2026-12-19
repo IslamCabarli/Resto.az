@@ -460,6 +460,12 @@ abstract class AppLocalizations {
   /// **'Azərbaycan'**
   String get cuisineAzerbaijani;
 
+  /// No description provided for @cuisineDemoAzerbaijani.
+  ///
+  /// In az, this message translates to:
+  /// **'Azərbaycan (demo)'**
+  String get cuisineDemoAzerbaijani;
+
   /// No description provided for @cuisineGrill.
   ///
   /// In az, this message translates to:

@@ -62,7 +62,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 
 - [x] T05 be/restaurants-menu
 - [x] T06 be/search-budget
-- [ ] T07 app/use-real-backend
+- [x] T07 app/use-real-backend
 - [ ] T08 be/orders
 
 ### PHASE C (22-28 Dec): menu, cart, QR, staff, checkout
@@ -202,6 +202,8 @@ Scope: GET /restaurants with q (restaurant or item name, ILIKE in current locale
 Scope: run list/detail/reviews against the real backend; fix anything the mock
 
 hid (pagination, filters, empty states, locale text); add API_BASE_URL instructions to the app README; keep mock mode available. Done: on the emulator the list shows the 5 seeded restaurants, filters change results, detail opens, Google Maps/Waze buttons work with real coordinates.
+
+2026-12-19 T07 acceptance: [Android evidence](../apps/customer/verification/t07-real-discovery.md). Default real API list/detail/reviews, optional explicit debug mock. Real five-venue list, filter change, localized names, empty result, page requests, detail, empty reviews and coordinate handoff passed. Native Maps and absent-Waze Chrome fallback, not Waze itself. Flutter analyze/106 passed. Effective only on checked develop merge.
 
 ### T08 be/orders
 

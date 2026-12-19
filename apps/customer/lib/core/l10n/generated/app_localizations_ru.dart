@@ -205,6 +205,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cuisineAzerbaijani => 'Азербайджанская';
 
   @override
+  String get cuisineDemoAzerbaijani => 'Азербайджанская (демо)';
+
+  @override
   String get cuisineGrill => 'Гриль';
 
   @override

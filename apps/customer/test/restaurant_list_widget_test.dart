@@ -1,4 +1,3 @@
-
 import 'package:customer/app.dart';
 import 'package:customer/core/api/app_error.dart';
 import 'package:customer/core/l10n/locale_controller.dart';
@@ -44,6 +43,48 @@ Future<void> mount(
 }
 
 void main() {
+  for (final entry in {
+    'az': 'Azərbaycan (demo)',
+    'en': 'Azerbaijani (demo)',
+    'ru': 'Азербайджанская (демо)',
+  }.entries) {
+    testWidgets('Real cuisine codes survive an empty result in ${entry.key}', (
+      tester,
+    ) async {
+      final repo = FakeRestaurants((filters, page) {
+        if (filters.cuisine != null) return restaurantPage(total: 0, ids: []);
+        return const RestaurantPage([
+          Restaurant(
+            id: 3,
+            name: 'Demo',
+            cuisines: ['demo-azerbaijani', 'demo-azerbaijani', 'grill'],
+          ),
+        ], PageMeta(page: 1, perPage: 20, total: 1));
+      });
+      await mount(tester, repo, locale: entry.key);
+      final open = find.byKey(const ValueKey('open-filters'));
+      await tester.tap(open);
+      await tester.pumpAndSettle();
+      final option = find.widgetWithText(ChoiceChip, entry.value);
+      expect(option, findsOneWidget);
+      await tester.ensureVisible(option);
+      await tester.tap(option);
+      await tester.pumpAndSettle();
+      final apply = find.byKey(const ValueKey('apply-filters'));
+      await tester.ensureVisible(apply);
+      await tester.pumpAndSettle();
+      await tester.tap(apply);
+      await tester.pumpAndSettle();
+      expect(
+        repo.calls.last.filters.parameters(1)['cuisine'],
+        'demo-azerbaijani',
+      );
+      await tester.tap(open);
+      await tester.pumpAndSettle();
+      expect(tester.widget<ChoiceChip>(option).selected, isTrue);
+    });
+  }
+
   testWidgets('Search waits 400ms, coalesces typing and clears query', (
     tester,
   ) async {

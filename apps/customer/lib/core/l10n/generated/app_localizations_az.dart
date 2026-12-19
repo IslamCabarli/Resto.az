@@ -205,6 +205,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get cuisineAzerbaijani => 'Azərbaycan';
 
   @override
+  String get cuisineDemoAzerbaijani => 'Azərbaycan (demo)';
+
+  @override
   String get cuisineGrill => 'Qril';
 
   @override
