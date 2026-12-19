@@ -207,6 +207,8 @@ hid (pagination, filters, empty states, locale text); add API_BASE_URL instructi
 
 ### T08 be/orders
 
+2026-12-19 contract/t08-order-fields: return the existing per-line note as an optional nullable OrderItem.note for the customer and kitchen. Document 429 on order creation/reads and 422 on invalid history pagination. No renamed fields or changes to prices, status transitions or payment routes.
+
 Scope: orders + order_items; POST /orders (validates every item belongs to the table's restaurant and is available, quantity >= 1, computes subtotal, discount, coupon (if coupon_id valid and owned by the user), total on the server; freezes unit prices; transaction), GET /orders (own, paginated), GET /orders/{id} (own only). Status state machine class (section 3) with a unit test for every allowed and forbidden transition. Done: tests: foreign-restaurant item rejected, unavailable item rejected, discount math, other user's order 404/403, stable totals if menu changes later.
 
 ### T09 app/menu-cart

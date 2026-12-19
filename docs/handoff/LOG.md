@@ -134,3 +134,8 @@
 - Nə edildi: Real API-ni standart işəsalma yolu kimi sənədləşdirdik, seçimlərə real mətbəx kodlarını və üç dildə demo adını əlavə etdik. #25 public review GET asılılığı birləşdi; debug mock yalnız explicit override ilədir.
 - Necə yoxlandı: API36 Android emulatorunda real 5 restoran, AZ/EN/RU, boş axtarış, kombinə filtr→2, səhifə 1/2, detail, boş rəylər, Maps və Waze→Chrome handoff keçdi. Flutter analyze/106, backend486/8472, Pint125, strict validate, iki audit və dev-stack keçdi.
 - Sərhəd: Chrome first-run göründü, native Waze və iOS təsdiqlənməyib. Normal main bərpa edildi. T07 yalnız checked develop merge ilə tamamlanır. Növbəti T08: orders və reviews.order_id FK.
+
+## 2026-12-19 — T08 contract/t08-order-fields
+- Nə edildi: OrderItem.note nullable cavab sahəsi, sifariş sorğularına 429 və tarixçənin səhifə xətasına 422 əlavə olundu. Köhnə sahələr saxlanıldı.
+- Necə yoxlandı: Əlavələri çıxardıqda əvvəlki sxemlə eynidir. Redocly 2.90.0 keçdi (28 xəbərdarlıq), Prism 26 HTTP və 6 metadata yoxlaması keçdi. Backend və Flutter mənbəyi lokal yoxlanmış #26 ilə eynidir.
+- Sərhəd: Mock real sifariş, məxfilik və qiymət sübutu deyil. Eyni seriyanın be/orders PR-i faktiki backend testlərini və DB sübutunu gətirir.

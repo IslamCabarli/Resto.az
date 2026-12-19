@@ -422,6 +422,12 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '422':
           $ref: '#/components/responses/ValidationError'
+        '429':
+          description: Çox sayda sorğu; Retry-After başlığına baxın
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
     get:
       tags: [Orders]
       summary: Mənim sifarişlərim
@@ -447,6 +453,14 @@ paths:
                     $ref: '#/components/schemas/PageMeta'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          description: Çox sayda sorğu; Retry-After başlığına baxın
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 
   /orders/{orderId}:
     get:
@@ -468,6 +482,12 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
+        '429':
+          description: Çox sayda sorğu; Retry-After başlığına baxın
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 
   /orders/{orderId}/pay:
     post:
@@ -930,6 +950,10 @@ components:
         quantity:
           type: integer
           example: 2
+        note:
+          type: string
+          nullable: true
+          example: Soğansız
         unit_price_minor:
           type: integer
           description: Sifariş anındakı qiymət (endirimli)
