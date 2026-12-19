@@ -7,6 +7,7 @@ use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionMethod;
 use Tests\Feature\CustomerOrderTest;
+use Tests\Feature\KitchenChannelTest;
 use Tests\Feature\LoyaltyTest;
 use Tests\Feature\PaymentTest;
 use Tests\Feature\RestaurantBudgetTest;
@@ -65,7 +66,7 @@ class RestaurantIsolationGuardTest extends TestCase
     public static function unsafeConfigurations(): array
     {
         $cases = [];
-        foreach ([RestaurantSchemaTest::class, RestaurantDemoSeederTest::class, RestaurantCatalogTest::class, RestaurantContractTest::class, TableResolveTest::class, RestaurantSearchTest::class, RestaurantBudgetTest::class, RestaurantReviewListTest::class, RestaurantReviewWriteTest::class, CustomerOrderTest::class, LoyaltyTest::class, PaymentTest::class, StaffOrderTest::class] as $class) {
+        foreach ([RestaurantSchemaTest::class, RestaurantDemoSeederTest::class, RestaurantCatalogTest::class, RestaurantContractTest::class, TableResolveTest::class, RestaurantSearchTest::class, RestaurantBudgetTest::class, RestaurantReviewListTest::class, RestaurantReviewWriteTest::class, CustomerOrderTest::class, LoyaltyTest::class, PaymentTest::class, KitchenChannelTest::class, StaffOrderTest::class] as $class) {
             foreach (['environment', 'driver', 'file', 'url', 'zero-url'] as $kind) {
                 $cases[$class.' '.$kind] = [$class, $kind];
             }

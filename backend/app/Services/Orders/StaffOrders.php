@@ -5,6 +5,7 @@ namespace App\Services\Orders;
 use App\Enums\OrderStatus;
 use App\Enums\RestaurantStaffRole;
 use App\Enums\UserRole;
+use App\Jobs\PublishKitchenOrder;
 use App\Models\Order;
 use App\Models\RestaurantStaff;
 use App\Models\User;
@@ -56,13 +57,20 @@ final class StaffOrders
                 throw new ConflictHttpException;
             }
             $this->transitions->assertAllowed($order->status, $target, kitchen: $membership->role === RestaurantStaffRole::Kitchen);
+            $visible = $order->status !== OrderStatus::Created;
             $order->status = $target;
             $order->saveOrFail();
             if ($target === OrderStatus::Cancelled) {
                 $this->loyalty->synchronize($order->id);
             }
 
-            return $order->load('items');
+            $order->load('items');
+            if ($visible) {
+                $snapshot = clone $order;
+                DB::afterCommit(static fn () => PublishKitchenOrder::enqueue($snapshot));
+            }
+
+            return $order;
         }, attempts: 3);
     }
 }

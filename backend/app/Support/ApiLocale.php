@@ -11,7 +11,7 @@ final class ApiLocale
 
     public static function isApi(Request $request): bool
     {
-        return $request->is('api', 'api/*');
+        return $request->is('api', 'api/*', 'broadcasting/auth');
     }
 
     public static function resolve(Request $request): string
