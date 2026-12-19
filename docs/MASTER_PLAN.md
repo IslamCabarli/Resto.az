@@ -61,7 +61,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 ### PHASE B (15-21 Dec): restaurants, search, orders
 
 - [x] T05 be/restaurants-menu
-- [ ] T06 be/search-budget
+- [x] T06 be/search-budget
 - [ ] T07 app/use-real-backend
 - [ ] T08 be/orders
 
@@ -192,6 +192,8 @@ Scope: migrations for restaurants, translations, cuisines, tables, categories, i
 2026-12-19 contract/t06-search-validation: public list query bounds and 422 documented; default distance uses ID order without coordinates. Radius needs both coordinates. Mock checks validate shape only. Backend filter, pagination and real PostgreSQL/PostGIS acceptance are separate; the contract does not complete T06.
 
 Scope: GET /restaurants with q (restaurant or item name, ILIKE in current locale), min_budget_minor, max_budget_minor (on avg_price_per_person_minor), cuisine, has_discount, lat / lng / radius_m (PostGIS ST_DWithin, distance_m in results), sort (distance|rating|price_asc|price_desc), page / per_page (max 50), correct meta.total. restaurants:recalc-prices command + automatic recalculation. GIST index on location. Done: filter tests (each filter alone and combined), pagination returns different rows on page 2 with correct total, distance sort works.
+
+2026-12-19 T06 acceptance: [verification](verification/T06_SEARCH_BUDGET.md). Backend 478 tests / 8371 assertions, Pint121, validate, both uncached audits, dev-stack and Flutter analyze/103 passed. Real PostGIS + 37 disposable and 34 primary HTTP cases passed. Checkbox takes effect on checked develop merge only. T07 handles app integration.
 
 ### T07 app/use-real-backend
 

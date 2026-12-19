@@ -18,6 +18,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::patch('/me', [MeController::class, 'update']);
 });
 
+Route::get('/restaurants', [RestaurantController::class, 'index']);
 Route::get('/restaurants/{restaurantId}', [RestaurantController::class, 'show']);
 Route::get('/restaurants/{restaurantId}/menu', [RestaurantController::class, 'menu']);
 Route::get('/tables/resolve', TableResolveController::class);

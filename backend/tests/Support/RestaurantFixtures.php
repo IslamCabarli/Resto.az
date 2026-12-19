@@ -86,7 +86,7 @@ trait RestaurantFixtures
         ], $attributes));
     }
 
-    private function assertRestaurantPayload(array $actual, Restaurant $restaurant, string $locale = 'az', bool $hasDiscounts = false, array $cuisines = []): void
+    private function assertRestaurantPayload(array $actual, Restaurant $restaurant, string $locale = 'az', bool $hasDiscounts = false, array $cuisines = [], int $budget = 4321): void
     {
         // Check key names first, so a private-field regression cannot print its values.
         $this->assertSame([
@@ -108,7 +108,7 @@ trait RestaurantFixtures
             'lat' => (float) $restaurant->lat,
             'lng' => (float) $restaurant->lng,
             'cuisines' => $cuisines,
-            'avg_price_per_person_minor' => 4321,
+            'avg_price_per_person_minor' => $budget,
             'rating' => 4.25,
             'reviews_count' => 12,
             'has_discounts' => $hasDiscounts,
