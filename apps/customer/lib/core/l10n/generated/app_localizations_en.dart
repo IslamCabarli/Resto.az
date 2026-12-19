@@ -41,6 +41,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menu => 'Menu';
 
   @override
+  String get scanTable => 'Scan table QR';
+
+  @override
+  String get scanGuide => 'Point the camera at the QR code on your table.';
+
+  @override
+  String get scanDenied =>
+      'Camera permission is off. Allow camera access in app settings and try again.';
+
+  @override
+  String get scanCameraError => 'Camera unavailable. Please try again.';
+
+  @override
+  String get scanInvalid =>
+      'Table not found. Scan the Resto QR code on your table again.';
+
+  @override
+  String get scanChecking => 'Checking the table…';
+
+  @override
+  String get scanManual => 'Enter test token';
+
+  @override
+  String get scanSubmit => 'Check table';
+
+  @override
+  String get scanAgain => 'Back to camera';
+
+  @override
   String get cart => 'Cart';
 
   @override

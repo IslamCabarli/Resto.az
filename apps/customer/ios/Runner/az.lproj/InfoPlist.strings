@@ -1,1 +1,2 @@
 "NSLocationWhenInUseUsageDescription" = "Yaxınlıqdakı restoranları tapmaq üçün məkanınızdan bir dəfə istifadə olunur. Məkan paylaşmadan da davam edə bilərsiniz.";
+"NSCameraUsageDescription" = "Restoranın menyusunu açmaq üçün masadakı QR kodu oxudun. Kamerasız da restoranlara baxa bilərsiniz.";

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
@@ -14,7 +15,16 @@ class CartScreen extends ConsumerWidget {
     final cart = ref.watch(cartProvider);
     final lines = cart.lines.values.toList();
     return Scaffold(
-      appBar: AppBar(title: Text(l.cart)),
+      appBar: AppBar(
+        title: Text(l.cart),
+        actions: [
+          IconButton(
+            tooltip: l.scanTable,
+            onPressed: () => context.pushNamed('scan'),
+            icon: const Icon(Icons.qr_code_scanner),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: lines.isEmpty
             ? Center(child: Text(l.cartEmpty))

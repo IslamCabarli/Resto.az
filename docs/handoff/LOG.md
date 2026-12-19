@@ -149,3 +149,8 @@
 - Nə edildi: real menyu, kateqoriyalar və endirimli qiymətlər, restoran/masa üzrə Riverpod səbəti, miqdar və qeydlər; fərqli restoran üçün təsdiq, çıxışda təmizləmə.
 - Necə yoxlandı: Flutter analyze/134, 320 px AZ/EN/RU 100% və 200%, real Android demo menyu/səbət; backend 649/9122, Pint138, strict validate, hər iki audit (şəbəkə timeout-dan sonra təkrar), dev-stack keçdi. apps/customer/verification/t09-menu-cart.md.
 - Sərhəd: Yalnız checked develop merge ilə tamamlanır. Məbləğ ilkin hesablamadır. QR oxuma T10, sifarişin göndərilməsi T12, kupon qazanma T14.
+
+## 2026-12-19 — T10 app/qr-scan
+- Nə edildi: mobile_scanner 7.5.1, QR_HOST yoxlaması, icazə və xəta ekranları, public tables/resolve, masa konteksti, menyuya keçid, səbət təsdiqi, yalnız debug-da test kodu.
+- Necə yoxlandı: Android API36 emulator kamerasında icazə rədd edildi, təkrar icazə verildi, real demo QR → Demo Nar Bağı masa 5 → menyu/səbət; Flutter analyze/168, backend 649/9122, Pint138, strict validate, iki audit, dev-stack keçdi. apps/customer/verification/t10-qr-scan.md.
+- Sərhəd: Yalnız checked develop merge ilə tamamlanır. Fiziki telefon/iOS sınağı deyil. Çap üçün tables:qr-pdf T21-dədir. Növbəti T11 personal sifarişləridir.

@@ -41,6 +41,35 @@ class AppLocalizationsRu extends AppLocalizations {
   String get menu => 'Меню';
 
   @override
+  String get scanTable => 'Сканировать QR-код';
+
+  @override
+  String get scanGuide => 'Наведите камеру на QR-код на столике.';
+
+  @override
+  String get scanDenied =>
+      'Нет доступа к камере. Разрешите доступ в настройках приложения и повторите попытку.';
+
+  @override
+  String get scanCameraError => 'Камера недоступна. Попробуйте ещё раз.';
+
+  @override
+  String get scanInvalid =>
+      'Столик не найден. Снова отсканируйте QR-код Resto на столике.';
+
+  @override
+  String get scanChecking => 'Проверяем столик…';
+
+  @override
+  String get scanManual => 'Ввести тестовый код';
+
+  @override
+  String get scanSubmit => 'Проверить столик';
+
+  @override
+  String get scanAgain => 'Вернуться к камере';
+
+  @override
   String get cart => 'Корзина';
 
   @override

@@ -230,6 +230,19 @@ are replaced. The per-dish note is shared by all units of that line. Cart
 state is in memory only. Prices are estimates, not orders or payment requests.
 See [T09 verification](verification/t09-menu-cart.md).
 
+## T10 — Scan a table
+
+Tap the QR icon beside the language picker or on the menu/cart screen. Allow
+camera access and aim at a Resto table code. On denial you can retry or browse
+without the camera. A successful scan opens the restaurant menu with the table
+number. A conflicting cart requires confirmation before it is cleared.
+
+Use `--dart-define=QR_HOST=resto.az` to set the expected host (default shown).
+The QR is an HTTPS link with path `/t/<token>`. The app does not open that URL;
+it sends only the token to the configured discovery API's table resolver.
+Debug builds also offer manual entry of a raw test token. Never publish a real
+QR, token, request query or screenshot containing one. See [Android evidence](verification/t10-qr-scan.md).
+
 ## Git
 
 One feature per app/<topic> branch from develop; PRs into develop only. Do not edit

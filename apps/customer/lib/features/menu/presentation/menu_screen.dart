@@ -26,6 +26,11 @@ class MenuScreen extends ConsumerWidget {
         title: Text(l.menu),
         actions: [
           IconButton(
+            tooltip: l.scanTable,
+            icon: const Icon(Icons.qr_code_scanner),
+            onPressed: () => context.pushNamed('scan'),
+          ),
+          IconButton(
             tooltip: l.cart,
             icon: const Icon(Icons.shopping_bag_outlined),
             onPressed: () => context.pushNamed('cart'),

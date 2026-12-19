@@ -24,6 +24,8 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Scan a table QR code to open the restaurant menu. You can browse without the camera.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Use your location once to find restaurants near you. You can browse without sharing it.</string>
 	<key>LSRequiresIPhoneOS</key>

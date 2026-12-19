@@ -68,7 +68,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 ### PHASE C (22-28 Dec): menu, cart, QR, staff, checkout
 
 - [x] T09 app/menu-cart
-- [ ] T10 app/qr-scan
+- [x] T10 app/qr-scan
 - [ ] T11 be/staff-orders
 - [ ] T12 app/checkout-order
 
@@ -226,6 +226,8 @@ table (adding from another restaurant asks to clear the cart), bottom bar
 ### T10 app/qr-scan
 
 Scope: mobile_scanner, camera permission flow, parse https://<QR_HOST>/t/<token> ( QR_HOST configurable), call GET /tables/resolve, store restaurant + table context ("Table 5"), open the menu; invalid QR error screen; debug-only manual token entry. Provide a QR generator script ( backend artisan command tables:qr-pdf {restaurant} that prints QR codes for tables — implement in T21 or simple version here). Done: scanning a printed/seeded QR on a device or emulator camera image opens the right menu; denied permission and bad QR show friendly errors.
+
+2026-12-19 T10 acceptance: [camera and QR evidence](../apps/customer/verification/t10-qr-scan.md). Real Android camera input: denied permission → retry → grant → actual seeded table QR → real menu with table 5 → bound cart. Invalid QR and conflict paths covered by tests. Production printable QR command remains in T21 as allowed above. Effective only on checked develop merge.
 
 ### T11 be/staff-orders
 
