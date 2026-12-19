@@ -1,7 +1,4 @@
-import 'menu.dart';
-
-/// Context from a resolved table, never a raw QR token. Null means browsing.
-typedef MenuTable = ({int restaurantId, int id, int number});
+import 'package:resto_core/resto_core.dart';
 
 class CartLine {
   const CartLine(this.item, this.quantity, this.note);

@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:resto_core/resto_core.dart';
 
 import '../../../core/l10n/error_message.dart';
-import '../../../core/l10n/locale_controller.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 
 class LanguagePicker extends ConsumerStatefulWidget {

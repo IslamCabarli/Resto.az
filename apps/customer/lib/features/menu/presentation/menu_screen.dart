@@ -1,14 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:resto_core/resto_core.dart';
 
-import '../../../core/api/app_error.dart';
 import '../../../core/l10n/error_message.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../restaurants/presentation/restaurant_image.dart';
 import '../data/menu_repository.dart';
-import '../domain/cart.dart';
-import '../domain/menu.dart';
 import 'cart_controller.dart';
 import 'cart_widgets.dart';
 

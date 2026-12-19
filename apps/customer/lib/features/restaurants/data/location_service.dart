@@ -1,8 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
-
-import '../domain/restaurant.dart';
+import 'package:resto_core/resto_core.dart';
 
 enum LocationIssue { disabled, denied, deniedForever, unavailable }
 

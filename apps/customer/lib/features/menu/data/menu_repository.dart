@@ -1,10 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../../../core/api/api_client.dart';
-import '../../../core/api/app_error.dart';
-import '../../../core/l10n/locale_controller.dart';
-import '../domain/menu.dart';
+import 'package:resto_core/resto_core.dart';
 
 final menuProvider = FutureProvider.autoDispose.family<List<MenuCategory>, int>(
   (ref, id) async {

@@ -1,11 +1,9 @@
 import 'package:customer/app.dart';
-import 'package:customer/core/storage/app_storage.dart';
-import 'package:customer/features/auth/data/auth_repository.dart';
-import 'package:customer/features/auth/presentation/session_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:resto_core/resto_core.dart';
 
 import 'auth_device_test.dart' show waitFor;
 

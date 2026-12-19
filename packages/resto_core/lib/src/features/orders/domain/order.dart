@@ -1,5 +1,5 @@
 import '../../../core/api/app_error.dart';
-import '../../menu/domain/cart.dart';
+import '../../menu/domain/table.dart';
 import '../../restaurants/domain/restaurant.dart';
 
 Never _bad() => throw const AppError('invalid_response');

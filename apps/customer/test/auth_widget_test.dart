@@ -1,15 +1,12 @@
 import 'dart:async';
 
 import 'package:customer/app.dart';
-import 'package:customer/core/api/app_error.dart';
 import 'package:customer/core/l10n/generated/app_localizations.dart';
-import 'package:customer/core/l10n/locale_controller.dart';
-import 'package:customer/core/storage/app_storage.dart';
-import 'package:customer/features/auth/data/auth_repository.dart';
 import 'package:customer/features/restaurants/data/restaurant_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:resto_core/resto_core.dart';
 
 import 'auth_test.dart' show FakeAuth;
 import 'support/fakes.dart';

@@ -1,12 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:resto_core/resto_core.dart';
 
-import '../../../core/api/api_client.dart';
-import '../../../core/api/app_error.dart';
 import '../../menu/domain/cart.dart';
-import '../../restaurants/domain/restaurant.dart';
-import '../../restaurants/domain/review.dart';
-import '../domain/order.dart';
 
 final orderRepositoryProvider = Provider(
   (ref) => OrderRepository(ref.watch(apiClientProvider)),

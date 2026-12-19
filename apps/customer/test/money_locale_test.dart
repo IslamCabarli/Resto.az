@@ -1,5 +1,5 @@
-import 'package:customer/core/utils/money.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:resto_core/resto_core.dart';
 
 void main() {
   test('Money keeps integer qepik and localizes display without changing invariant output', () {

@@ -1,4 +1,4 @@
-import 'package:customer/features/menu/domain/menu.dart';
+import 'package:resto_core/resto_core.dart';
 
 const discountedJson = <String, dynamic>{
   'id': 31,

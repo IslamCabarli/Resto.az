@@ -1,15 +1,13 @@
 // Debug-only. Writes a profile name and one public review on the isolated
 // LOCAL demo server with one pre-seeded served order. Never use real accounts.
 import 'package:customer/app.dart';
-import 'package:customer/core/api/api_client.dart';
-import 'package:customer/core/storage/app_storage.dart';
-import 'package:customer/features/auth/presentation/session_controller.dart';
 import 'package:customer/features/restaurants/presentation/restaurant_detail_providers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:resto_core/resto_core.dart';
 
 import '../test/support/fakes.dart' show MemoryStorage;
 import 'real_auth_device_test.dart' show enterRealAuthFixtureText;

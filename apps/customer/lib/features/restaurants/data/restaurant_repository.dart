@@ -1,9 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:resto_core/resto_core.dart';
 
-import '../../../core/api/api_client.dart';
-import '../../../core/api/app_error.dart';
-import '../domain/restaurant.dart';
 import '../domain/restaurant_filters.dart';
 
 abstract interface class RestaurantRepository {

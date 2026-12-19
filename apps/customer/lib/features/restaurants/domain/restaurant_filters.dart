@@ -1,4 +1,4 @@
-import 'restaurant.dart';
+import 'package:resto_core/resto_core.dart';
 
 /// Money is parsed using integer qepik, never a floating-point slider or parse.
 int? parseBudgetMinor(String text) {

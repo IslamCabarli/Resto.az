@@ -1,11 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:resto_core/resto_core.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/utils/money.dart';
 import '../../restaurants/presentation/restaurant_detail_providers.dart';
-import '../domain/cart.dart';
-import '../domain/menu.dart';
 import 'cart_controller.dart';
 
 String previewMoney(BuildContext context, int minor) =>

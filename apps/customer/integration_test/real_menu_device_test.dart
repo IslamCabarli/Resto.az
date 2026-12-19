@@ -1,10 +1,6 @@
 // LOCAL disposable Android emulator, demo catalog. No order submission.
 import 'package:customer/app.dart';
-import 'package:customer/core/api/api_client.dart';
-import 'package:customer/core/l10n/locale_controller.dart';
 import 'package:customer/core/router/app_router.dart';
-import 'package:customer/core/storage/app_storage.dart';
-import 'package:customer/core/utils/money.dart';
 import 'package:customer/features/menu/data/menu_repository.dart';
 import 'package:customer/features/menu/presentation/cart_controller.dart';
 import 'package:customer/features/restaurants/presentation/restaurant_list_controller.dart';
@@ -12,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:resto_core/resto_core.dart';
 
 import '../test/support/fakes.dart' show MemoryStorage;
 import 'auth_device_test.dart' show waitFor;
