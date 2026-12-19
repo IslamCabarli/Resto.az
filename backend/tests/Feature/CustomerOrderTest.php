@@ -237,6 +237,27 @@ class CustomerOrderTest extends TestCase
         }
     }
 
+    public function test_history_and_detail_share_a_read_budget_that_resets_without_affecting_writes(): void
+    {
+        Sanctum::actingAs($this->customer);
+        $id = $this->postJson(self::URL, $this->body())->assertCreated()->json('data.id');
+        $detail = self::URL.'/'.$id;
+        foreach (range(1, 60) as $i) {
+            $this->getJson(self::URL)->assertOk();
+            $this->getJson($detail)->assertOk();
+        }
+        foreach ([self::URL, $detail] as $url) {
+            $this->getJson($url)->assertTooManyRequests()->assertHeader('Retry-After')
+                ->assertJsonPath('code', 'rate_limited');
+        }
+        $this->postJson(self::URL, $this->body())->assertCreated();
+        Sanctum::actingAs(User::factory()->create());
+        $this->getJson(self::URL)->assertOk()->assertJsonCount(0, 'data');
+        Sanctum::actingAs($this->customer);
+        $this->travel(61)->seconds();
+        $this->getJson($detail)->assertOk();
+    }
+
     public function test_order_create_limit_is_per_customer_and_does_not_block_reads(): void
     {
         Sanctum::actingAs($this->customer);

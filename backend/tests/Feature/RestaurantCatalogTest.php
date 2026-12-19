@@ -364,7 +364,8 @@ class RestaurantCatalogTest extends TestCase
         $queries = 0;
         $this->getJson('/api/v1/restaurants/'.$restaurant->id.'/menu')->assertOk()->assertJsonCount(5, 'data');
         $this->assertSame($smallMenu, $queries);
-        $this->assertTrue($queries > 0 && $queries <= 9);
+        // Active venue, categories, category translations, items, item translations, discounts.
+        $this->assertSame(6, $queries);
         $queries = 0;
         $this->getJson('/api/v1/restaurants/'.$restaurant->id)->assertOk();
         $this->assertSame($smallDetail, $queries);

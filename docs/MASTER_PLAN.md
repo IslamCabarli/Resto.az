@@ -90,7 +90,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 ### PHASE F (12-18 Jan): ship
 
 - [ ] T22 infra/staging
-- [ ] T23 be/hardening + load test
+- [x] T23 be/hardening + load test
 - [ ] T24 app/release-prep
 
 - [ ] T25 qa-e2e
@@ -320,6 +320,8 @@ Scope: production Dockerfile (PHP 8.4, Octane/FrankenPHP or php-fpm+nginx), dock
 ### T23 be/hardening + load test
 
 Scope: rate limits on auth/pay/orders; validation review; fix N+1 queries (list, menu); indexes (restaurants location, orders restaurant+status, payments idempotency); composer audit; k6 load script (200 concurrent users: list -> menu -> create order) with results in docs/load-test.md. Done: error rate under 1% in the test; documented p95 latency; no known critical audit findings.
+
+2026-12-19 T23: Murad explicitly authorized local T23 while T22 external acceptance remains open. [Isolated k6 measurements and validation](load-test.md): 200 simultaneous VUs, 600 journeys, 1800 requests, 0 errors, HTTP p95 921.32 ms, journey p95 2622.05 ms on the final run. All three PostgreSQL index definitions checked, list/menu query budgets 4/6, both Composer audits clean. Not a staging or production benchmark.
 
 ### T24 app/release-prep
 

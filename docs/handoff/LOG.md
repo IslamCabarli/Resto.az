@@ -244,3 +244,8 @@
 - Nə edildi: Domen almadan sabit IPv4 ilə HTTPS və WSS, daxili Reverb bağlantısı, sertifikat yoxlaması və nginx reload-tls əmri. infra/README.md.
 - Necə yoxlandı: Lokal IP və DNS mühitlərində 12 HTTPS cavabı, hər iki replika, WSS, Reverb, yanlış IP-nin rəddi və yeni sertifikat. Backend 800/11136, Pint182, validate, iki audit, stack; Flutter 229 + 18 + 4.
 - Sərhəd: T22 açıqdır. VPS, real TLS və avtomatik yenilənmə, Sentry, icazəli yerləşdirmə və xarici health yoxlaması gözlənilir.
+
+## 2026-12-19 — T23 be/hardening
+- Nə edildi: Menyu sorğuları optimallaşdırıldı, siyahı/menyu 4/6 sorğu ilə yoxlandı, sifariş oxuma limiti və ayrıca lokal k6 sınağı əlavə edildi. docs/load-test.md.
+- Necə yoxlandı: 200 VU, 1800 sorğu, 600 sifariş, 0 xəta; HTTP p95 921,32 ms, tam axın p95 2622,05 ms. PostgreSQL indeksləri və yekunlar, 801/11273, Pint182, validate, iki təmiz audit, stack; Flutter 229 + 18 + 4.
+- Sərhəd: Murad lokal T23-ə keçidi təsdiqlədi. T22 real serverə yerləşdirmə hələ açıqdır. Nəticə VPS tutumu, canlı ödəniş və ya buraxılış təsdiqi deyil.

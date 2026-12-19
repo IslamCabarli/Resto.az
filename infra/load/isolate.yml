@@ -1,0 +1,35 @@
+# Only through run.py, with generated settings and a unique Compose project.
+# No published ports. No developer database, credential or external endpoint.
+services:
+  db:
+    environment:
+      POSTGRES_DB: ${LOAD_DATABASE:?}
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, resto_owner, -d, "${LOAD_DATABASE}"]
+  api-a: &load-api
+    environment:
+      DB_DATABASE: ${LOAD_DATABASE}
+    logging: {driver: none}
+  api-b: *load-api
+  reverb: *load-api
+  gateway:
+    ports: !reset []
+    networks: !override
+      private:
+        aliases: [load.test]
+  k6:
+    image: grafana/k6:1.6.1@sha256:a5ad6bc089a08d77c3ec49f3db8c6fa7a148e4073efcac44c675dbaf3568d8e1
+    networks: [private]
+    environment:
+      SSL_CERT_FILE: /load/ca.pem
+    logging: {driver: none}
+    tmpfs: ["/scratch:mode=1777,size=2m"]
+    volumes:
+      - ${TLS_DIR}/fullchain.pem:/load/ca.pem:ro
+      - ./load/journey.js:/load/journey.js:ro
+    entrypoint: [sh, -ec]
+    command:
+      - |
+        umask 077
+        cat > /scratch/fixtures.json
+        exec k6 run --quiet --no-usage-report --address '' /load/journey.js
