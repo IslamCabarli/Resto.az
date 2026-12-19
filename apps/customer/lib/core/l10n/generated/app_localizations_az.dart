@@ -41,6 +41,35 @@ class AppLocalizationsAz extends AppLocalizations {
   String get menu => 'Menyu';
 
   @override
+  String get scanTable => 'Masa QR kodunu oxut';
+
+  @override
+  String get scanGuide => 'Kameranı masadakı QR koda yönəldin.';
+
+  @override
+  String get scanDenied =>
+      'Kameraya icazə verilməyib. Tətbiqin ayarlarında kamera icazəsini aktiv edib yenidən cəhd edin.';
+
+  @override
+  String get scanCameraError => 'Kamera əlçatan deyil. Yenidən cəhd edin.';
+
+  @override
+  String get scanInvalid =>
+      'Masa tapılmadı. Masadakı Resto QR kodunu yenidən oxudun.';
+
+  @override
+  String get scanChecking => 'Masa yoxlanılır…';
+
+  @override
+  String get scanManual => 'Test üçün kod daxil et';
+
+  @override
+  String get scanSubmit => 'Masanı yoxla';
+
+  @override
+  String get scanAgain => 'Kameraya qayıt';
+
+  @override
   String get cart => 'Səbət';
 
   @override

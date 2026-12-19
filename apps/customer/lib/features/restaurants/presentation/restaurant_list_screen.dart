@@ -200,7 +200,18 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
                       const SizedBox(height: 8),
                       Text(l.guestNotice),
                       const SizedBox(height: 16),
-                      const LanguagePicker(),
+                      Row(
+                        children: [
+                          const Expanded(child: LanguagePicker()),
+                          const SizedBox(width: 12),
+                          IconButton.filled(
+                            key: const ValueKey('scan-table'),
+                            tooltip: l.scanTable,
+                            onPressed: () => context.pushNamed('scan'),
+                            icon: const Icon(Icons.qr_code_scanner),
+                          ),
+                        ],
+                      ),
                       const SizedBox(height: 16),
                       Row(
                         children: [

@@ -6,6 +6,7 @@ import '../../features/auth/presentation/otp_screen.dart';
 import '../../features/auth/presentation/profile_screen.dart';
 import '../../features/menu/presentation/menu_screen.dart';
 import '../../features/menu/presentation/cart_screen.dart';
+import '../../features/qr/presentation/scan_screen.dart';
 import '../../features/shell/presentation/home_screen.dart';
 import '../../features/restaurants/presentation/restaurant_detail_screen.dart';
 import '../../features/shell/presentation/placeholder_screen.dart';
@@ -36,6 +37,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: 'menu',
         builder: (_, state) =>
             MenuScreen(id: int.tryParse(state.pathParameters['id'] ?? '') ?? 0),
+      ),
+      GoRoute(
+        path: '/scan',
+        name: 'scan',
+        builder: (_, _) => const ScanScreen(),
       ),
       GoRoute(
         path: '/cart',

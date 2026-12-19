@@ -160,6 +160,60 @@ abstract class AppLocalizations {
   /// **'Menyu'**
   String get menu;
 
+  /// No description provided for @scanTable.
+  ///
+  /// In az, this message translates to:
+  /// **'Masa QR kodunu oxut'**
+  String get scanTable;
+
+  /// No description provided for @scanGuide.
+  ///
+  /// In az, this message translates to:
+  /// **'Kameranı masadakı QR koda yönəldin.'**
+  String get scanGuide;
+
+  /// No description provided for @scanDenied.
+  ///
+  /// In az, this message translates to:
+  /// **'Kameraya icazə verilməyib. Tətbiqin ayarlarında kamera icazəsini aktiv edib yenidən cəhd edin.'**
+  String get scanDenied;
+
+  /// No description provided for @scanCameraError.
+  ///
+  /// In az, this message translates to:
+  /// **'Kamera əlçatan deyil. Yenidən cəhd edin.'**
+  String get scanCameraError;
+
+  /// No description provided for @scanInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'Masa tapılmadı. Masadakı Resto QR kodunu yenidən oxudun.'**
+  String get scanInvalid;
+
+  /// No description provided for @scanChecking.
+  ///
+  /// In az, this message translates to:
+  /// **'Masa yoxlanılır…'**
+  String get scanChecking;
+
+  /// No description provided for @scanManual.
+  ///
+  /// In az, this message translates to:
+  /// **'Test üçün kod daxil et'**
+  String get scanManual;
+
+  /// No description provided for @scanSubmit.
+  ///
+  /// In az, this message translates to:
+  /// **'Masanı yoxla'**
+  String get scanSubmit;
+
+  /// No description provided for @scanAgain.
+  ///
+  /// In az, this message translates to:
+  /// **'Kameraya qayıt'**
+  String get scanAgain;
+
   /// No description provided for @cart.
   ///
   /// In az, this message translates to:

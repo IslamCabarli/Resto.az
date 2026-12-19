@@ -1,1 +1,2 @@
 "NSLocationWhenInUseUsageDescription" = "Use your location once to find restaurants near you. You can browse without sharing it.";
+"NSCameraUsageDescription" = "Scan a table QR code to open the restaurant menu. You can browse without the camera.";
