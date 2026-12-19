@@ -367,6 +367,8 @@ class RestaurantSchemaTest extends TestCase
 
         $budgets = $this->migration('2026_12_19_000001_index_location_and_maintain_restaurant_budgets.php');
         $reviews = $this->migration('2026_12_19_000002_create_restaurant_reviews_table.php');
+        $orders = $this->migration('2026_12_19_000003_create_customer_orders.php');
+        $orders->down();
         $reviews->down();
         $budgets->down();
         $this->migration(self::MIGRATIONS[3])->down();
@@ -387,6 +389,7 @@ class RestaurantSchemaTest extends TestCase
         }
         $budgets->up();
         $reviews->up();
+        $orders->up();
         $this->assertTrue(Schema::hasTable('restaurants'));
         $this->assertSame($indexes, Schema::getIndexes('users'));
         $this->assertSame($restaurant->id, $user->refresh()->restaurant_id);

@@ -2,13 +2,17 @@
 
 namespace App\Providers;
 
+use App\Models\Order;
 use App\Models\User;
+use App\Policies\OrderPolicy;
 use App\Policies\UserPolicy;
 use App\Services\Sms\LogSmsSender;
 use App\Services\Sms\SmsSender;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Http\Middleware\TrimStrings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Sanctum\Sanctum;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
@@ -35,6 +39,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(Order::class, OrderPolicy::class);
+        RateLimiter::for('order-create', fn (Request $request) => Limit::perMinute(20)->by($request->user()->id));
+        RateLimiter::for('order-read', fn (Request $request) => Limit::perMinute(120)->by($request->user()->id));
         Sanctum::getAccessTokenFromRequestUsing(static function (Request $request): ?string {
             $token = $request->bearerToken();
             if (empty($token)) {

@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionMethod;
+use Tests\Feature\CustomerOrderTest;
 use Tests\Feature\RestaurantBudgetTest;
 use Tests\Feature\RestaurantCatalogTest;
 use Tests\Feature\RestaurantContractTest;
@@ -60,7 +61,7 @@ class RestaurantIsolationGuardTest extends TestCase
     public static function unsafeConfigurations(): array
     {
         $cases = [];
-        foreach ([RestaurantSchemaTest::class, RestaurantDemoSeederTest::class, RestaurantCatalogTest::class, RestaurantContractTest::class, TableResolveTest::class, RestaurantSearchTest::class, RestaurantBudgetTest::class, RestaurantReviewListTest::class] as $class) {
+        foreach ([RestaurantSchemaTest::class, RestaurantDemoSeederTest::class, RestaurantCatalogTest::class, RestaurantContractTest::class, TableResolveTest::class, RestaurantSearchTest::class, RestaurantBudgetTest::class, RestaurantReviewListTest::class, CustomerOrderTest::class] as $class) {
             foreach (['environment', 'driver', 'file', 'url', 'zero-url'] as $kind) {
                 $cases[$class.' '.$kind] = [$class, $kind];
             }
