@@ -85,7 +85,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 - [x] T18 app/shared-core
 - [x] T19 app/kitchen-orders (restaurant tablet app)
 - [x] T20 be/payouts-split
-- [ ] T21 be/admin-tools
+- [x] T21 be/admin-tools
 
 ### PHASE F (12-18 Jan): ship
 
@@ -306,6 +306,8 @@ Scope: payouts ledger row per succeeded payment using the formulas in section 3 
 ### T21 be/admin-tools
 
 Scope: easiest way to add a restaurant with menu: try Filament admin (check it supports Laravel 13 first); if not, implement artisan import from CSV/JSON ( restaurants:import file ) plus tables:qr-pdf {restaurant} that outputs a printable PDF/PNG set of table QR codes ( QR_BASE_URL/t/<token> ). Done: a new restaurant with menu and tables can be created in 15 minutes and QR codes are printable.
+
+2026-12-19 T21 acceptance: [operator steps and verification](verification/T21_ADMIN.md). Prepared JSON to printable PDF in 22 seconds, 7/7 rendered codes resolved to the correct table. Physical print test pending.
 
 ### T22 infra/staging
 
