@@ -28,6 +28,17 @@ assert.equal(schema('per_page').minimum, 1);
 assert.equal(schema('per_page').maximum, 50);
 console.log('PASS contract metadata: restaurant search bounds and validation');
 
+const orders = contract.paths['/orders'];
+for (const operation of [orders.post, orders.get, contract.paths['/orders/{orderId}'].get]) {
+  assert.equal(operation.responses['429'].content['application/json'].schema.$ref, '#/components/schemas/Error');
+}
+assert.equal(orders.get.responses['422'].$ref, '#/components/responses/ValidationError');
+const orderItem = contract.components.schemas.OrderItem;
+assert.equal(orderItem.properties.note.type, 'string');
+assert.equal(orderItem.properties.note.nullable, true);
+assert.ok(!orderItem.required?.includes('note'));
+console.log('PASS contract metadata: optional order item note and order errors');
+
 function checkRestaurantCover(restaurant) {
   assert.ok(Object.hasOwn(restaurant, 'cover_image_url'));
   assert.ok(restaurant.cover_image_url === null || typeof restaurant.cover_image_url === 'string');
@@ -53,6 +64,8 @@ const cases = [
   ['GET', '/tables/resolve', 422],
   ['GET', `/tables/resolve?token=${'x'.repeat(256)}`, 422],
   ['POST', '/orders', 201, { table_id: 12, items: [{ menu_item_id: 31, quantity: 2 }] }],
+  ['POST', '/orders', 201, { table_id: 12, items: [{ menu_item_id: 31, quantity: 1, note: 'Soğansız' }] }],
+  ['POST', '/orders', 422, { table_id: 12, items: [{ menu_item_id: 31, quantity: 0 }] }],
   ['GET', '/orders', 200],
   ['GET', '/orders/101', 200],
   ['POST', '/orders/101/pay', 200, { method: 'google_pay' }],
@@ -111,4 +124,4 @@ for (const [method, path, status, body] of cases) {
   }
   console.log(`PASS ${method} ${path} -> ${status}`);
 }
-console.log(`Passed ${cases.length} HTTP mock checks and 5 contract metadata checks. Prism is stateless, not a backend.`);
+console.log(`Passed ${cases.length} HTTP mock checks and 6 contract metadata checks. Prism is stateless, not a backend.`);
