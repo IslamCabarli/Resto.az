@@ -159,3 +159,8 @@
 - Nə edildi: personal sifarişlərinin GET/PATCH sorğuları üçün 422/429, PATCH üçün 401/404 sənədləşdirildi. Mövcud statuslar və uğurlu cavablar dəyişmədi.
 - Yoxlama: əvvəlki müqavilə ilə semantik müqayisə, Redocly, Prism status filtri və səhv status sorğuları, PR CI.
 - Sərhəd: Prism avtorizasiyanı yoxlamır. Restoran üzvlüyü, keçidlər və real DB sübutu be/staff-orders PR-indədir. T11 açıqdır.
+
+## 2026-12-19 — T11 be/staff-orders
+- Nə edildi: işçi hesabı, restoran təyinatı və üzvlük üzrə yoxlama, statusla süzülən siyahı, tranzaksiya daxilində status dəyişikliyi, ayrı limitlər və #31 müqaviləsinə uyğun xətalar.
+- Necə yoxlandı: 705 test/9905 assertion, Pint142, strict validate, iki audit, dev-stack, Flutter analyze/168. İzolyasiya edilmiş PostgreSQL 34 HTTP: iki paralel qəbul 200/409, üzvlük ləğvində 403. LOCAL iki 401. docs/verification/T11_STAFF_ORDERS.md.
+- Sərhəd: Yalnız checked develop merge ilə tamamlanır. Ödəniş provayderi və planşet tətbiqi ayrıca mərhələlərdir. T12 mobil sifariş təsdiqidir.

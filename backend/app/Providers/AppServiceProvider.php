@@ -40,6 +40,8 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Order::class, OrderPolicy::class);
+        RateLimiter::for('staff-order-read', fn (Request $request) => Limit::perMinute(120)->by($request->user()->id));
+        RateLimiter::for('staff-order-update', fn (Request $request) => Limit::perMinute(60)->by($request->user()->id));
         RateLimiter::for('order-create', fn (Request $request) => Limit::perMinute(20)->by($request->user()->id));
         RateLimiter::for('order-read', fn (Request $request) => Limit::perMinute(120)->by($request->user()->id));
         Sanctum::getAccessTokenFromRequestUsing(static function (Request $request): ?string {

@@ -14,6 +14,7 @@ use Tests\Feature\RestaurantDemoSeederTest;
 use Tests\Feature\RestaurantReviewListTest;
 use Tests\Feature\RestaurantSchemaTest;
 use Tests\Feature\RestaurantSearchTest;
+use Tests\Feature\StaffOrderTest;
 use Tests\Feature\TableResolveTest;
 use Tests\TestCase;
 
@@ -61,7 +62,7 @@ class RestaurantIsolationGuardTest extends TestCase
     public static function unsafeConfigurations(): array
     {
         $cases = [];
-        foreach ([RestaurantSchemaTest::class, RestaurantDemoSeederTest::class, RestaurantCatalogTest::class, RestaurantContractTest::class, TableResolveTest::class, RestaurantSearchTest::class, RestaurantBudgetTest::class, RestaurantReviewListTest::class, CustomerOrderTest::class] as $class) {
+        foreach ([RestaurantSchemaTest::class, RestaurantDemoSeederTest::class, RestaurantCatalogTest::class, RestaurantContractTest::class, TableResolveTest::class, RestaurantSearchTest::class, RestaurantBudgetTest::class, RestaurantReviewListTest::class, CustomerOrderTest::class, StaffOrderTest::class] as $class) {
             foreach (['environment', 'driver', 'file', 'url', 'zero-url'] as $kind) {
                 $cases[$class.' '.$kind] = [$class, $kind];
             }
