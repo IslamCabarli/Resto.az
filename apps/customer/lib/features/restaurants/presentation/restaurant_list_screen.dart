@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/error_message.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../auth/presentation/session_controller.dart';
+import '../../menu/presentation/cart_controller.dart';
 import '../../settings/presentation/language_picker.dart';
 import '../data/location_service.dart';
 import '../domain/restaurant_filters.dart';
@@ -162,6 +163,12 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
       appBar: AppBar(
         title: Text(l.appName),
         actions: [
+          if (ref.watch(cartProvider.select((cart) => cart.lines.isNotEmpty)))
+            IconButton(
+              tooltip: l.cart,
+              onPressed: () => context.pushNamed('cart'),
+              icon: const Icon(Icons.shopping_bag_outlined),
+            ),
           if (!signedIn)
             TextButton(
               onPressed: () => context.pushNamed('phone'),

@@ -44,6 +44,78 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cart => 'Корзина';
 
   @override
+  String get menuEmpty => 'В меню пока нет блюд.';
+
+  @override
+  String get categoryEmpty => 'В этом разделе пока нет блюд.';
+
+  @override
+  String get dishUnavailable => 'Сейчас недоступно';
+
+  @override
+  String get cartEmpty => 'Корзина пуста.';
+
+  @override
+  String get dishNote => 'Пожелание к блюду';
+
+  @override
+  String get dishNoteHint => 'Например: без лука';
+
+  @override
+  String get cartSubtotal => 'Подытог';
+
+  @override
+  String get cartDiscount => 'Скидка';
+
+  @override
+  String get cartEstimate => 'Примерная сумма';
+
+  @override
+  String get previewNotice =>
+      'Итоговая сумма рассчитывается при оформлении заказа.';
+
+  @override
+  String get changeCart => 'Очистить корзину?';
+
+  @override
+  String get changeCartBody =>
+      'Корзина относится к другому ресторану или столику. При продолжении блюда и заметки будут удалены.';
+
+  @override
+  String get keepCart => 'Оставить корзину';
+
+  @override
+  String get replaceCart => 'Очистить и продолжить';
+
+  @override
+  String get unboundCart => 'Столик не выбран';
+
+  @override
+  String tableNumber(int number) {
+    return 'Столик $number';
+  }
+
+  @override
+  String cartCount(int count) {
+    return 'Корзина ($count)';
+  }
+
+  @override
+  String increaseDish(String dish) {
+    return 'Добавить: $dish';
+  }
+
+  @override
+  String decreaseDish(String dish) {
+    return 'Убрать: $dish';
+  }
+
+  @override
+  String restaurantNumber(int id) {
+    return 'Ресторан №$id';
+  }
+
+  @override
   String get payment => 'Оплата';
 
   @override

@@ -44,6 +44,77 @@ class AppLocalizationsAz extends AppLocalizations {
   String get cart => 'Səbət';
 
   @override
+  String get menuEmpty => 'Menyuda hələ yemək yoxdur.';
+
+  @override
+  String get categoryEmpty => 'Bu bölmədə hələ yemək yoxdur.';
+
+  @override
+  String get dishUnavailable => 'Hazırda yoxdur';
+
+  @override
+  String get cartEmpty => 'Səbətiniz boşdur.';
+
+  @override
+  String get dishNote => 'Yemək üçün qeyd';
+
+  @override
+  String get dishNoteHint => 'Məsələn: soğansız';
+
+  @override
+  String get cartSubtotal => 'Ara cəm';
+
+  @override
+  String get cartDiscount => 'Endirim';
+
+  @override
+  String get cartEstimate => 'Təxmini yekun';
+
+  @override
+  String get previewNotice => 'Yekun qiymət sifariş yaradılarkən hesablanır.';
+
+  @override
+  String get changeCart => 'Səbət təmizlənsin?';
+
+  @override
+  String get changeCartBody =>
+      'Səbət başqa restorana və ya masaya aiddir. Davam etsəniz, əvvəlki yeməklər və qeydlər silinəcək.';
+
+  @override
+  String get keepCart => 'Səbəti saxla';
+
+  @override
+  String get replaceCart => 'Təmizlə və davam et';
+
+  @override
+  String get unboundCart => 'Masa seçilməyib';
+
+  @override
+  String tableNumber(int number) {
+    return 'Masa $number';
+  }
+
+  @override
+  String cartCount(int count) {
+    return 'Səbət ($count)';
+  }
+
+  @override
+  String increaseDish(String dish) {
+    return 'Əlavə et: $dish';
+  }
+
+  @override
+  String decreaseDish(String dish) {
+    return 'Birini çıxar: $dish';
+  }
+
+  @override
+  String restaurantNumber(int id) {
+    return 'Restoran №$id';
+  }
+
+  @override
   String get payment => 'Ödəniş';
 
   @override

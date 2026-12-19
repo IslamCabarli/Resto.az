@@ -11,6 +11,61 @@
   "restaurant": "Restaurant",
   "menu": "Menu",
   "cart": "Cart",
+  "menuEmpty": "No dishes on the menu yet.",
+  "categoryEmpty": "No dishes in this category yet.",
+  "dishUnavailable": "Currently unavailable",
+  "cartEmpty": "Your cart is empty.",
+  "dishNote": "Note for the kitchen",
+  "dishNoteHint": "For example: no onions",
+  "cartSubtotal": "Subtotal",
+  "cartDiscount": "Discount",
+  "cartEstimate": "Estimated total",
+  "previewNotice": "The final price is calculated when you place the order.",
+  "changeCart": "Clear your cart?",
+  "changeCartBody": "This cart is for another restaurant or table. Continuing will remove its dishes and notes.",
+  "keepCart": "Keep cart",
+  "replaceCart": "Clear and continue",
+  "unboundCart": "No table selected",
+  "tableNumber": "Table {number}",
+  "@tableNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "cartCount": "Cart ({count})",
+  "@cartCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "increaseDish": "Add one: {dish}",
+  "@increaseDish": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "decreaseDish": "Remove one: {dish}",
+  "@decreaseDish": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "restaurantNumber": "Restaurant #{id}",
+  "@restaurantNumber": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
   "payment": "Payment",
   "orderStatus": "Order status",
   "comingSoon": "This section will be built in the next phase.",
