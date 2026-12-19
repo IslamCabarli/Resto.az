@@ -1,0 +1,74 @@
+{
+  "@@locale": "az",
+  "title": "Resto • Mətbəx",
+  "signIn": "Əməkdaş girişi",
+  "phone": "Mobil nömrə",
+  "send": "Kod göndər",
+  "code": "6 rəqəmli kod",
+  "verify": "Daxil ol",
+  "change": "Nömrəni dəyiş",
+  "resend": "Yenidən göndər",
+  "wait": "{seconds} san. sonra yenidən göndər",
+  "@wait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "signOut": "Çıxış",
+  "retry": "Yenidən cəhd et",
+  "denied": "Bu restoranın sifarişlərinə girişiniz yoxdur.",
+  "sessionError": "Sessiya bitib. Yenidən daxil olun.",
+  "failure": "Sorğunu tamamlamaq mümkün olmadı.",
+  "validation": "Nömrəni və ya kodu yoxlayın.",
+  "limited": "Bir qədər gözləyib yenidən cəhd edin.",
+  "fresh": "Yeni",
+  "preparing": "Hazırlanır",
+  "ready": "Hazır",
+  "accept": "Qəbul et",
+  "start": "Hazırlamağa başla",
+  "finish": "Hazırdır",
+  "serve": "Təhvil ver",
+  "table": "Masa {number}",
+  "@table": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "ticket": "Sifariş №{id}",
+  "@ticket": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "venue": "Restoran №{id}",
+  "@venue": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "empty": "Sifariş yoxdur",
+  "newTicket": "Yeni sifariş • Masa {number}",
+  "@newTicket": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "live": "Canlı",
+  "polling": "5 saniyədən bir yenilənir",
+  "stale": "Yeniləmə alınmadı. Son məlumat göstərilir.",
+  "updateError": "Status dəyişmədi. Sifarişi yenidən yoxlayın.",
+  "refresh": "Yenilə",
+  "language": "Dil",
+  "dismiss": "Bağla",
+  "wakeFailed": "Ekranı açıq saxlamaq mümkün olmadı."
+}

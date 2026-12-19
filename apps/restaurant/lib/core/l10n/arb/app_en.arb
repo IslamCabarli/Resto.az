@@ -1,0 +1,74 @@
+{
+  "@@locale": "en",
+  "title": "Resto • Kitchen",
+  "signIn": "Staff sign-in",
+  "phone": "Mobile number",
+  "send": "Send code",
+  "code": "6-digit code",
+  "verify": "Sign in",
+  "change": "Change number",
+  "resend": "Resend code",
+  "wait": "Resend in {seconds}s",
+  "@wait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "signOut": "Sign out",
+  "retry": "Try again",
+  "denied": "You don’t have access to this restaurant’s orders.",
+  "sessionError": "Session expired. Sign in again.",
+  "failure": "Could not complete the request.",
+  "validation": "Check the phone number or code.",
+  "limited": "Please wait before trying again.",
+  "fresh": "New",
+  "preparing": "Preparing",
+  "ready": "Ready",
+  "accept": "Accept",
+  "start": "Start preparing",
+  "finish": "Mark ready",
+  "serve": "Mark served",
+  "table": "Table {number}",
+  "@table": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "ticket": "Order #{id}",
+  "@ticket": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "venue": "Restaurant #{id}",
+  "@venue": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "empty": "No orders",
+  "newTicket": "New order • Table {number}",
+  "@newTicket": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "live": "Live",
+  "polling": "Refreshing every 5 seconds",
+  "stale": "Refresh failed. Showing the last update.",
+  "updateError": "Status not confirmed. Check the order again.",
+  "refresh": "Refresh",
+  "language": "Language",
+  "dismiss": "Dismiss",
+  "wakeFailed": "Could not keep the screen awake."
+}

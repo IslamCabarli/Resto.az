@@ -160,3 +160,16 @@ jobs:
       - name: Run unit and widget tests only
         # Live/native auth fixtures are opt-in and are not invoked in CI.
         run: flutter test --no-pub --reporter expanded
+      - name: Verify the shared mobile package
+        working-directory: packages/resto_core
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter analyze --no-pub
+          flutter test --no-pub --reporter expanded
+      - name: Verify the kitchen tablet app
+        working-directory: apps/restaurant
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter gen-l10n
+          flutter analyze --no-pub
+          flutter test --no-pub --reporter expanded
