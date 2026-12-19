@@ -1,0 +1,16 @@
+# T15 — Sandbox payment acceptance · 2026-12-19
+
+Backend source c46714f4212f084b9b1564a1a04008793a2dbaca, additive contract #38. See [development flow and limits](../api/dev-endpoints.md). No live money, production provider, Android wallet or merchant account was used.
+
+## State, integrity and scope
+
+Order lock precedes payment lock. The original idempotency key and method can replay the session; the database enforces uniqueness per order/key, provider/reference and one nonfailed attempt per order. The private payment resource never returns the key, owner or raw payload. Signature verification uses the exact body before interpreting the sandbox notice. Only a payment ID and validated outcome enter the encrypted job, not callback bodies or secrets. Raw payload storage stays null.
+
+A worker validates the frozen order amount and pending state, changes created → paid or handles failure, and processes a refund only from paid/accepted. Payment, status, T14 loyalty and payout effects share one transaction. The payout uses gross before coupon, integer floor(gross / 20) for 5%, and the platform funds the coupon. A refund appends a matching reversal. PaymentSettled is dispatched after commit for future T17 integration. No Reverb delivery claimed. T20 summary/reconciliation remains separate. No external refund authorization API.
+
+## Evidence
+
+- 80 focused payment and guard tests / 536 assertions. Full 771 tests / 10658 assertions; Pint 163, strict Composer validation, fresh installed and locked audits and dev-stack passed. Flutter analyze / 211 passed. Includes wrong owner/status, strict amount and key, missing secret, duplicate and out-of-order notices, failed attempt, stale cancellation, rollback on ledger failure, throttling and split edge cases. Static self-review, not external approval.
+- Disposable PostgreSQL: 15 prior migrations plus demo seed, apply T15, roll back the empty migration, reapply and compare snapshots. Two dedicated loopback servers, isolated Redis prefix and unique queue. Initial probe failed closed with 503 when the test server did not receive its ephemeral signing secret. Passed after supplying it only to the owned processes, without changing application settings.
+- 29 real HTTP checks. Two requests waited concurrently on one order and received identical sessions, one payment. Invalid signature and wrong amount did not queue. Duplicate signed events left the order created until processing; two actual Redis workers waited concurrently, then produced one paid order, one credit and a single split (3333 = 166 + 3167). Two refund workers similarly produced one reversal and zero progress. Owner-only simulation of a second order completed through a fifth Redis job. No failed jobs or raw payment payloads. Route listings: simulation present on staging, absent on production. Owned servers, database, probe and nonce queue cleaned up.
+- LOCAL: verified the exact pending migration and inspected the pretend SQL for two new tables and indexes. Applied only 2026_12_19_000005_create_sandbox_payments.php. Existing snapshots and both env files unchanged. Health 200 and unauthenticated pay, simulation and unsigned callback 401. No primary payment, customer or payout fixture.

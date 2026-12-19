@@ -194,3 +194,8 @@
 - Nə edildi: Ödəniş üçün 422/429/503, imzalı bildiriş və yalnız local/staging mühiti üçün test əməliyyatı. Mövcud metodlar və UUID açarı saxlanıldı.
 - Necə yoxlandı: Əvvəlki müqavilə dəyişməyib, Redocly 2.90.0 keçdi (28 xəbərdarlıq), Prism 34 HTTP + 8 metadata. Dəyişməyən kod: backend 751/10411, Pint150, strict validate, iki audit, dev-stack, Flutter analyze/211.
 - Sərhəd: 202 yalnız qəbul deməkdir. İmza, növbə və təkrar yoxlamaları T15 backend PR-da olacaq; mock ödəniş sübutu deyil.
+
+## 2026-12-19 — T15 be/payments-sandbox
+- Nə edildi: Test sessiyası, UUID açarı, imzalı bildiriş, şifrələnmiş növbə işi, ödəniş və geri ödənişlə loyallıq və hesablaşma qeydləri. Simulyasiya yalnız local/staging mühitlərindədir.
+- Necə yoxlandı: 771 test/10658 assertion, Pint163, strict validate, iki audit, dev-stack, Flutter analyze/211. PostgreSQL 29 HTTP, Redis 5 iş, üç paralel sınaq. LOCAL yalnız bir miqrasiya və 4 HTTP yoxlaması. docs/verification/T15_PAYMENTS.md.
+- Sərhəd: Yoxlanmış develop merge ilə tamamlanır. Bank, canlı pul və cüzdan inteqrasiyası yoxdur. T16 mobil simulyasiya, T17 yayım, T20 hesabatdır.

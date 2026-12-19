@@ -6,6 +6,8 @@ use App\Models\Order;
 use App\Models\User;
 use App\Policies\OrderPolicy;
 use App\Policies\UserPolicy;
+use App\Services\Payments\FakeProvider;
+use App\Services\Payments\PaymentProvider;
 use App\Services\Sms\LogSmsSender;
 use App\Services\Sms\SmsSender;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -24,6 +26,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->bind(PaymentProvider::class, function (): PaymentProvider {
+            if (! app()->environment('local', 'staging', 'testing') || config('payments.provider') !== 'fake') {
+                throw new ServiceUnavailableHttpException;
+            }
+
+            return new FakeProvider;
+        });
         $this->app->bind(SmsSender::class, function (): SmsSender {
             if (config('otp.sms_driver') !== 'log') {
                 throw new ServiceUnavailableHttpException;
@@ -42,6 +51,8 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Order::class, OrderPolicy::class);
         RateLimiter::for('staff-order-read', fn (Request $request) => Limit::perMinute(120)->by($request->user()->id));
         RateLimiter::for('staff-order-update', fn (Request $request) => Limit::perMinute(60)->by($request->user()->id));
+        RateLimiter::for('payment-open', fn (Request $request) => Limit::perMinute(20)->by($request->user()->id));
+        RateLimiter::for('payment-notice', fn (Request $request) => Limit::perMinute(120)->by($request->ip()));
         RateLimiter::for('order-create', fn (Request $request) => Limit::perMinute(20)->by($request->user()->id));
         RateLimiter::for('order-read', fn (Request $request) => Limit::perMinute(120)->by($request->user()->id));
         Sanctum::getAccessTokenFromRequestUsing(static function (Request $request): ?string {
