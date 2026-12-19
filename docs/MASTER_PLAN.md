@@ -241,6 +241,8 @@ forbidden transitions return 409, guests get 403.
 
 ### T12 app/checkout-order
 
+2026-12-19 dependency: the existing GET /me/coupons contract is needed by checkout before T14. The authenticated read uses T08 storage, returns only the caller's coupons (empty if none), and reflects expiry without writing. Earning and loyalty remain T14. Backend 45046d36: 707 tests / 9931 assertions, Pint143, strict validation, both fresh audits, dev-stack, Flutter analyze/168, ten disposable PostgreSQL HTTP checks including consumption and one primary 401. No primary coupons created. T12 remains open until mobile checkout and Android acceptance.
+
 Scope: checkout screen from the cart (restaurant, table, items, subtotal, discount, coupon selector via GET /me/coupons — empty until T14, total), login required here if not signed in, POST /orders, order status screen polling GET /orders/{id} every 5 s with the status steps. Done: on the emulator an order is created against the real backend and appears in GET /orders; totals shown are the server's.
 
 ### T13 be/reviews + app/reviews-profile

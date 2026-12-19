@@ -120,6 +120,37 @@ class CustomerOrderTest extends TestCase
         $this->assertDatabaseHas('coupons', ['id' => $coupon, 'status' => 'active', 'used_order_id' => null]);
     }
 
+    public function test_coupon_reads_are_authenticated_private_and_empty_before_earning(): void
+    {
+        $url = '/api/v1/me/coupons';
+        $this->getJson($url)->assertUnauthorized()->assertJsonPath('code', 'unauthenticated');
+        $other = User::factory()->create();
+        $this->coupon(['user_id' => $other->id]);
+        Sanctum::actingAs($this->customer);
+        $response = $this->getJson($url.'?user_id='.$other->id)->assertOk()->assertExactJson(['data' => []]);
+        $this->assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
+    }
+
+    public function test_coupon_listing_shares_expiry_boundary_with_checkout_and_never_mutates_rows(): void
+    {
+        Sanctum::actingAs($this->customer);
+        $expired = $this->coupon(['expires_at' => now()]);
+        $used = $this->coupon(['expires_at' => now()->addSecond()]);
+        $this->postJson(self::URL, $this->body() + ['coupon_id' => $used])->assertCreated();
+        $valid = $this->coupon(['expires_at' => null]);
+        $newest = $this->coupon(['expires_at' => now()->addSeconds(2)]);
+        $this->coupon(['user_id' => User::factory()->create()->id]);
+        $first = $this->getJson('/api/v1/me/coupons')->assertOk()->assertJsonCount(4, 'data')->json('data');
+        $this->assertSame([$newest, $valid, $used, $expired], array_column($first, 'id'));
+        $this->assertSame(['active', 'active', 'used', 'expired'], array_column($first, 'status'));
+        $this->assertSame(['id' => $valid, 'amount_minor' => 500, 'status' => 'active', 'expires_at' => null], $first[1]);
+        $this->assertSame(now()->addSeconds(2)->toIso8601String(), $first[0]['expires_at']);
+        $this->travel(2)->seconds();
+        $this->assertSame(['expired', 'active', 'used', 'expired'], array_column($this->getJson('/api/v1/me/coupons')->assertOk()->json('data'), 'status'));
+        $this->assertDatabaseHas('coupons', ['id' => $newest, 'status' => 'active']);
+        $this->postJson(self::URL, $this->body() + ['coupon_id' => $newest])->assertUnprocessable();
+    }
+
     public function test_coupon_expiry_ownership_reuse_and_zero_floor(): void
     {
         Sanctum::actingAs($this->customer);

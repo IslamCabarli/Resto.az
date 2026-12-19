@@ -164,3 +164,8 @@
 - Nə edildi: işçi hesabı, restoran təyinatı və üzvlük üzrə yoxlama, statusla süzülən siyahı, tranzaksiya daxilində status dəyişikliyi, ayrı limitlər və #31 müqaviləsinə uyğun xətalar.
 - Necə yoxlandı: 705 test/9905 assertion, Pint142, strict validate, iki audit, dev-stack, Flutter analyze/168. İzolyasiya edilmiş PostgreSQL 34 HTTP: iki paralel qəbul 200/409, üzvlük ləğvində 403. LOCAL iki 401. docs/verification/T11_STAFF_ORDERS.md.
 - Sərhəd: Yalnız checked develop merge ilə tamamlanır. Ödəniş provayderi və planşet tətbiqi ayrıca mərhələlərdir. T12 mobil sifariş təsdiqidir.
+
+## 2026-12-19 — be/t12-coupons
+- Nə edildi: T12 üçün mövcud GET /me/coupons müqaviləsi, şəxsi siyahı, yalnız dörd açıq sahə, istifadə və son tarix yoxlaması. Yeni sxem yoxdur.
+- Necə yoxlandı: 707 test/9931 assertion, Pint143, strict validate, iki audit, dev-stack, Flutter analyze/168; disposable PostgreSQL 10 HTTP, primary auth 401.
+- Sərhəd: T12 hələ açıqdır. Mobil checkout növbətidir; kupon qazanma və loyallıq T14-də qalır.
