@@ -263,6 +263,8 @@ Scope: loyalty_progress, coupons; rules in section 3; GET /me/coupons, GET /me/l
 
 ### T15 be/payments-sandbox
 
+2026-12-19 contract/t15-payment-sandbox: preserve the required UUID Idempotency-Key and method; document 422/429/503. Add the signed sandbox callback and owner-only local/staging completion operation. A 202 acknowledges intake, not payment. Neither the example signature in the stateless mock nor a client action is proof of bank settlement. Runtime implementation and backend contract tests follow in the T15 backend PR.
+
 Scope: PaymentProvider interface (create session, verify webhook, refund), FakeProvider (sandbox). POST /orders/{id}/pay with required Idempotency-Key : creates the payment + session, returns PaymentSession ( client_payload : {"provider":"fake","session_id":"..."} ); same key returns the same response. POST /webhooks/payment : HMAC-verified, queued, idempotent; on success order created->paid, payment succeeded, loyalty hook, kitchen event (T17), payout row (T20). Dev-only endpoint POST /dev/payments/{session_id}/complete (only when APP_ENV is local or staging) that triggers the same internal path as the webhook. Document it in docs/api/dev-endpoints.md. A real provider is a later class implementing the
 
 interface (section 8). Done: tests: duplicate /pay with same key = one payment; duplicate webhook = one paid transition; bad signature rejected; paying another user's order forbidden; paying a non- created order => 409.

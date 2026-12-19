@@ -189,3 +189,8 @@
 - Nə edildi: GET /me/loyalty, 3000 qəpik həddi, 10 ödənişə 90 günlük 500 qəpiklik kupon, təkrarsız sayğac, ləğv və geri ödəniş. Kupon tətbiqi T08-dəki kimi qalır.
 - Necə yoxlandı: 751 test/10411 assertion, Pint150, strict validate, iki audit, dev-stack, Flutter analyze/211. PostgreSQL 20 HTTP və üç paralel sınaq, LOCAL bir miqrasiya/3 HTTP. docs/verification/T14_LOYALTY.md.
 - Sərhəd: Yalnız yoxlanmış develop merge ilə tamamlanır. T15 paid/refunded statuslarını saxladıqdan sonra eyni tranzaksiyada Loyalty::synchronize çağırmalıdır. Real ödəniş yoxdur.
+
+## 2026-12-19 — contract/t15-payment-sandbox
+- Nə edildi: Ödəniş üçün 422/429/503, imzalı bildiriş və yalnız local/staging mühiti üçün test əməliyyatı. Mövcud metodlar və UUID açarı saxlanıldı.
+- Necə yoxlandı: Əvvəlki müqavilə dəyişməyib, Redocly 2.90.0 keçdi (28 xəbərdarlıq), Prism 34 HTTP + 8 metadata. Dəyişməyən kod: backend 751/10411, Pint150, strict validate, iki audit, dev-stack, Flutter analyze/211.
+- Sərhəd: 202 yalnız qəbul deməkdir. İmza, növbə və təkrar yoxlamaları T15 backend PR-da olacaq; mock ödəniş sübutu deyil.
