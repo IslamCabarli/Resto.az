@@ -603,6 +603,15 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          description: Çox sayda sorğu; Retry-After başlığına baxın
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
   /staff/orders/{orderId}/status:
     patch:
       tags: [Staff]
@@ -630,14 +639,27 @@ paths:
                 properties:
                   data:
                     $ref: '#/components/schemas/Order'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '403':
           description: İcazə yoxdur
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '404':
+          $ref: '#/components/responses/NotFound'
         '409':
           description: Bu status keçidi icazəli deyil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          description: Çox sayda sorğu; Retry-After başlığına baxın
           content:
             application/json:
               schema:

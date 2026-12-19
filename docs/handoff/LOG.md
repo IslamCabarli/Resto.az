@@ -154,3 +154,8 @@
 - Nə edildi: mobile_scanner 7.5.1, QR_HOST yoxlaması, icazə və xəta ekranları, public tables/resolve, masa konteksti, menyuya keçid, səbət təsdiqi, yalnız debug-da test kodu.
 - Necə yoxlandı: Android API36 emulator kamerasında icazə rədd edildi, təkrar icazə verildi, real demo QR → Demo Nar Bağı masa 5 → menyu/səbət; Flutter analyze/168, backend 649/9122, Pint138, strict validate, iki audit, dev-stack keçdi. apps/customer/verification/t10-qr-scan.md.
 - Sərhəd: Yalnız checked develop merge ilə tamamlanır. Fiziki telefon/iOS sınağı deyil. Çap üçün tables:qr-pdf T21-dədir. Növbəti T11 personal sifarişləridir.
+
+## 2026-12-19 — contract/t11-staff-errors
+- Nə edildi: personal sifarişlərinin GET/PATCH sorğuları üçün 422/429, PATCH üçün 401/404 sənədləşdirildi. Mövcud statuslar və uğurlu cavablar dəyişmədi.
+- Yoxlama: əvvəlki müqavilə ilə semantik müqayisə, Redocly, Prism status filtri və səhv status sorğuları, PR CI.
+- Sərhəd: Prism avtorizasiyanı yoxlamır. Restoran üzvlüyü, keçidlər və real DB sübutu be/staff-orders PR-indədir. T11 açıqdır.
