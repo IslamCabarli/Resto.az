@@ -249,3 +249,8 @@
 - Nə edildi: Menyu sorğuları optimallaşdırıldı, siyahı/menyu 4/6 sorğu ilə yoxlandı, sifariş oxuma limiti və ayrıca lokal k6 sınağı əlavə edildi. docs/load-test.md.
 - Necə yoxlandı: 200 VU, 1800 sorğu, 600 sifariş, 0 xəta; HTTP p95 921,32 ms, tam axın p95 2622,05 ms. PostgreSQL indeksləri və yekunlar, 801/11273, Pint182, validate, iki təmiz audit, stack; Flutter 229 + 18 + 4.
 - Sərhəd: Murad lokal T23-ə keçidi təsdiqlədi. T22 real serverə yerləşdirmə hələ açıqdır. Nəticə VPS tutumu, canlı ödəniş və ya buraxılış təsdiqi deyil.
+
+## 2026-12-19 — T24 app/release-prep (lokal hazırlıq)
+- Nə edildi: Resto adı, ikon, açılış ekranı, xarici Android imzalama konfiqurasiyası, üç dildə mağaza və məxfilik layihələri, 9 ekran şəkli. docs/release/README.md.
+- Necə yoxlandı: API 36 emulyatorunda debug APK, açılış ekranı, AZ/EN/RU siyahı, menyu və səbət; açarsız release bloklandı. Flutter 229 + 18 + 4; backend 801/11273, Pint182, validate, iki audit, stack.
+- Sərhəd: T22 və T24 açıqdır. VPS, təsdiqli imzalama və iki ehtiyat nüsxə, HTTPS APK/AAB, cihaz və hüquqi baxış gözlənilir. iOS statik yoxlanılıb, heç nə yayımlanmayıb.
