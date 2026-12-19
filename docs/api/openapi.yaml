@@ -647,6 +647,70 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
 
+  /broadcasting/auth:
+    servers:
+      - url: /
+        description: Reverb protokolu üçün serverin kök ünvanı (api/v1 prefiksi olmadan)
+    post:
+      operationId: authorizeKitchenChannel
+      tags: [Staff]
+      summary: Mətbəxin özəl sifariş kanalına qoşulma icazəsi
+      description: Yalnız həmin restorana təyin edilmiş əməkdaş. Cavab Pusher protokoluna uyğun olaraq auth sahəsini birbaşa qaytarır.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [socket_id, channel_name]
+              properties:
+                socket_id:
+                  type: string
+                  pattern: '^[0-9]{1,20}\.[0-9]{1,20}$'
+                  example: '123.456'
+                channel_name:
+                  type: string
+                  pattern: '^private-restaurant\.[1-9][0-9]{0,18}\.orders$'
+                  example: private-restaurant.1.orders
+      responses:
+        '200':
+          description: Yalnız bu bağlantı və kanal üçün icazə
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [auth]
+                properties:
+                  auth:
+                    type: string
+                    example: 'mock:placeholder'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Bu restoranın sifarişlərinə giriş icazəsi yoxdur
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          description: Çox sayda sorğu; Retry-After başlığına baxın
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Canlı sifariş xidməti əlçatan deyil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
   /staff/orders:
     get:
       tags: [Staff]
