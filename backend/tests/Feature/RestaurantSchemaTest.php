@@ -369,6 +369,8 @@ class RestaurantSchemaTest extends TestCase
         $reviews = $this->migration('2026_12_19_000002_create_restaurant_reviews_table.php');
         $orders = $this->migration('2026_12_19_000003_create_customer_orders.php');
         $loyalty = $this->migration('2026_12_19_000004_create_loyalty_progress.php');
+        $payments = $this->migration('2026_12_19_000005_create_sandbox_payments.php');
+        $payments->down();
         $loyalty->down();
         $orders->down();
         $reviews->down();
@@ -393,6 +395,7 @@ class RestaurantSchemaTest extends TestCase
         $reviews->up();
         $orders->up();
         $loyalty->up();
+        $payments->up();
         $this->assertTrue(Schema::hasTable('restaurants'));
         $this->assertSame($indexes, Schema::getIndexes('users'));
         $this->assertSame($restaurant->id, $user->refresh()->restaurant_id);

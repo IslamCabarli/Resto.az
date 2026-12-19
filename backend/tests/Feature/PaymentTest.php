@@ -1,0 +1,279 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Enums\OrderStatus;
+use App\Jobs\ApplyPaymentNotice;
+use App\Models\Order;
+use App\Models\User;
+use App\Services\Orders\CreateOrder;
+use App\Services\Payments\PaymentProvider;
+use App\Services\Payments\Payments;
+use Illuminate\Contracts\Queue\ShouldBeEncrypted;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Str;
+use Illuminate\Testing\TestResponse;
+use Laravel\Sanctum\Sanctum;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\RestaurantFixtures;
+use Tests\TestCase;
+
+final class PaymentTest extends TestCase
+{
+    use RefreshDatabase;
+    use RestaurantFixtures;
+
+    private User $buyer;
+
+    private Order $order;
+
+    private string $key;
+
+    private string $secret;
+
+    private string $url;
+
+    private const WEBHOOK = '/api/v1/webhooks/payment';
+
+    protected function beforeRefreshingDatabase(): void
+    {
+        $this->assertTrue(app()->environment('testing'));
+        $this->assertSame('sqlite', config('database.default'));
+        $this->assertSame(':memory:', config('database.connections.sqlite.database'));
+        $this->assertContains(config('database.connections.sqlite.url'), [null, '']);
+        $this->assertSame('array', config('cache.default'));
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->secret = bin2hex(random_bytes(32));
+        config(['payments.webhook_secret' => $this->secret, 'payments.provider' => 'fake']);
+        $this->buyer = User::factory()->create();
+        $this->order = $this->place();
+        $this->key = (string) Str::uuid();
+        $this->url = '/api/v1/orders/'.$this->order->id.'/pay';
+    }
+
+    private function place(int $gross = 3333, int $coupon = 500): Order
+    {
+        $venue = $this->restaurantFixture();
+        $item = $this->itemFixture($this->categoryFixture($venue), ['price_minor' => $gross]);
+        $body = ['table_id' => $this->tableFixture($venue)->id, 'items' => [['menu_item_id' => $item->id, 'quantity' => 1]]];
+        if ($coupon > 0) {
+            $body['coupon_id'] = DB::table('coupons')->insertGetId(['user_id' => $this->buyer->id, 'amount_minor' => $coupon]);
+        }
+
+        return app(CreateOrder::class)->execute($this->buyer, $body, 'az');
+    }
+
+    private function open(?string $key = null, string $method = 'google_pay', ?string $url = null): TestResponse
+    {
+        return $this->postJson($url ?? $this->url, ['method' => $method], ['Idempotency-Key' => $key ?? $this->key]);
+    }
+
+    private function notice(?Order $order = null): array
+    {
+        $payment = app(Payments::class)->open($this->buyer, (string) ($order ?? $this->order)->id, $this->key, 'google_pay');
+
+        return ['session_id' => $payment->provider_ref, 'amount_minor' => $payment->amount_minor, 'status' => 'succeeded', 'currency' => 'AZN'];
+    }
+
+    private function send(array $notice, ?string $signature = null): TestResponse
+    {
+        $raw = json_encode($notice, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
+
+        return $this->call('POST', self::WEBHOOK, [], [], [], [
+            'CONTENT_TYPE' => 'application/json', 'HTTP_ACCEPT' => 'application/json',
+            'HTTP_X_PAYMENT_SIGNATURE' => $signature ?? hash_hmac('sha256', $raw, $this->secret),
+        ], $raw);
+    }
+
+    public function test_auth_and_ownership_precede_order_access(): void
+    {
+        $this->open()->assertUnauthorized();
+        Sanctum::actingAs(User::factory()->create());
+        $this->open()->assertNotFound();
+        foreach (['99999', '-1', '0', '9223372036854775808', '1e2'] as $id) {
+            $this->open(url: '/api/v1/orders/'.$id.'/pay')->assertNotFound();
+        }
+        $this->assertDatabaseCount('payments', 0);
+    }
+
+    public function test_idempotent_contract_and_single_pending_session(): void
+    {
+        Sanctum::actingAs($this->buyer);
+        $result = $this->open()->assertOk();
+        $this->assertStringContainsString('no-store', $result->headers->get('Cache-Control'));
+        $payment = DB::table('payments')->sole();
+        $this->assertTrue(Str::isUuid($payment->provider_ref));
+        $this->assertNull($payment->raw_payload);
+        $this->assertSame('pending', $payment->status);
+        $result->assertExactJson(['data' => ['method' => 'google_pay', 'amount_minor' => 2833, 'payment_id' => $payment->id, 'client_payload' => ['provider' => 'fake', 'session_id' => $payment->provider_ref]]]);
+        $this->open(strtoupper($this->key))->assertOk()->assertExactJson($result->json());
+        $this->open(method: 'apple_pay')->assertConflict();
+        $this->open((string) Str::uuid())->assertConflict();
+        $this->assertDatabaseCount('payments', 1);
+        $second = $this->place();
+        $this->open(method: 'apple_pay', url: '/api/v1/orders/'.$second->id.'/pay')->assertOk()->assertJsonPath('data.method', 'apple_pay');
+        $this->assertDatabaseCount('payments', 2);
+        $this->assertSame(OrderStatus::Created, $this->order->refresh()->status);
+        $this->assertDatabaseCount('payouts', 0);
+    }
+
+    public function test_only_created_orders_and_uuid_header_and_allowed_method(): void
+    {
+        Sanctum::actingAs($this->buyer);
+        $this->postJson($this->url, ['method' => 'google_pay', 'key' => $this->key])->assertUnprocessable();
+        $this->postJson($this->url, ['method' => 'google_pay'])->assertUnprocessable();
+        $this->open('bad')->assertUnprocessable();
+        $this->open(method: 'cash')->assertUnprocessable();
+        foreach (['amount_minor' => 1, 'order_id' => 2, 'user_id' => 1, 'provider' => 'fake', 'status' => 'succeeded'] as $key => $value) {
+            $this->postJson($this->url, ['method' => 'google_pay', $key => $value], ['Idempotency-Key' => $this->key])->assertUnprocessable();
+        }
+        foreach (OrderStatus::cases() as $status) {
+            if ($status === OrderStatus::Created) {
+                continue;
+            }
+            $this->order->status = $status;
+            $this->order->save();
+            $this->open()->assertConflict();
+        }
+        $this->assertDatabaseCount('payments', 0);
+    }
+
+    public function test_signed_notice_is_queued_without_payload_and_does_not_confirm_early(): void
+    {
+        Queue::fake();
+        $body = $this->notice();
+        $this->send($body)->assertStatus(202)->assertExactJson(['data' => ['accepted' => true]]);
+        $this->assertSame(OrderStatus::Created, $this->order->refresh()->status);
+        Queue::assertPushed(ApplyPaymentNotice::class, 1);
+        Queue::assertPushed(ApplyPaymentNotice::class, function ($job) use ($body) {
+            $this->assertInstanceOf(ShouldBeEncrypted::class, $job);
+            $this->assertFalse(str_contains(serialize($job), $body['session_id']));
+            $this->assertFalse(str_contains(serialize($job), $this->secret));
+
+            return $job->status === 'succeeded';
+        });
+    }
+
+    public function test_bad_signature_unknown_session_amount_or_shape_never_dispatches(): void
+    {
+        Queue::fake();
+        $body = $this->notice();
+        $this->postJson(self::WEBHOOK, $body)->assertUnauthorized();
+        $this->send($body, str_repeat('0', 64))->assertUnauthorized();
+        $this->send($body, hash_hmac('sha256', json_encode($body).' ', $this->secret))->assertUnauthorized();
+        foreach ([['currency' => 'USD'], ['status' => 'paid'], ['amount_minor' => 2833.0], ['amount_minor' => '2833'], ['amount_minor' => 3333], ['amount_minor' => -1], ['session_id' => (string) Str::uuid()], ['session_id' => 'bad'], ['extra' => 1], ['status' => 'refunded']] as $invalid) {
+            $this->send($invalid + $body)->assertUnprocessable();
+        }
+        config(['payments.webhook_secret' => null]);
+        $this->send($body)->assertStatus(503);
+        Queue::assertNothingPushed();
+        $this->assertDatabaseCount('payouts', 0);
+    }
+
+    public function test_duplicate_webhooks_confirm_once_replay_is_stable_and_refund_offsets_once(): void
+    {
+        $body = $this->notice();
+        foreach ([1, 2] as $i) {
+            $this->send($body)->assertStatus(202);
+        }
+        $this->send(['status' => 'failed'] + $body)->assertStatus(202);
+        $this->assertSame(OrderStatus::Paid, $this->order->refresh()->status);
+        $this->assertDatabaseCount('payments', 1);
+        $this->assertDatabaseHas('payments', ['status' => 'succeeded', 'raw_payload' => null]);
+        $this->assertDatabaseCount('payouts', 1);
+        $this->assertDatabaseHas('payouts', ['gross_minor' => 3333, 'commission_minor' => 166, 'restaurant_minor' => 3167, 'coupon_minor' => 500, 'status' => 'pending']);
+        $this->assertDatabaseHas('loyalty_progress', ['user_id' => $this->buyer->id, 'qualifying_payments_count' => 1]);
+        Sanctum::actingAs($this->buyer);
+        $this->open()->assertOk()->assertJsonPath('data.client_payload.session_id', $body['session_id']);
+        $this->open((string) Str::uuid())->assertConflict();
+        $refund = app(PaymentProvider::class)->refund($body['session_id'], 2833);
+        $this->assertSame('refunded', $refund->status);
+        foreach ([1, 2] as $i) {
+            $this->send(['status' => $refund->status] + $body)->assertStatus(202);
+        }
+        $this->send($body)->assertStatus(202);
+        $this->assertSame(OrderStatus::Refunded, $this->order->refresh()->status);
+        $this->assertDatabaseHas('payments', ['status' => 'refunded']);
+        $this->assertDatabaseHas('loyalty_progress', ['user_id' => $this->buyer->id, 'qualifying_payments_count' => 0]);
+        $this->assertDatabaseCount('payouts', 2);
+        $this->assertDatabaseHas('payouts', ['gross_minor' => 3333, 'commission_minor' => 166, 'restaurant_minor' => 3167, 'coupon_minor' => 500, 'status' => 'reversed']);
+    }
+
+    public static function amounts(): array
+    {
+        return [[1, 0, 0], [3000, 0, 150], [3333, 500, 166], [500, 500, 25]];
+    }
+
+    #[DataProvider('amounts')]
+    public function test_gross_split_includes_platform_funded_coupons(int $gross, int $coupon, int $commission): void
+    {
+        $body = $this->notice($this->place($gross, $coupon));
+        $this->assertSame($gross - $coupon, $body['amount_minor']);
+        $this->send($body)->assertStatus(202);
+        $row = DB::table('payouts')->sole();
+        $this->assertSame($gross, $row->gross_minor);
+        $this->assertSame($commission, $row->commission_minor);
+        $this->assertSame($gross - $commission, $row->restaurant_minor);
+    }
+
+    public function test_decline_allows_fresh_attempt_and_late_success_cannot_revive_it(): void
+    {
+        $body = $this->notice();
+        $this->send(['status' => 'failed'] + $body)->assertStatus(202);
+        $this->send($body)->assertStatus(202);
+        $this->assertDatabaseHas('payments', ['status' => 'failed']);
+        $this->assertDatabaseCount('payouts', 0);
+        Sanctum::actingAs($this->buyer);
+        $this->open((string) Str::uuid())->assertOk();
+        $this->assertDatabaseCount('payments', 2);
+    }
+
+    public function test_cancelled_order_never_settles(): void
+    {
+        $body = $this->notice();
+        $this->order->status = OrderStatus::Cancelled;
+        $this->order->save();
+        $this->send($body)->assertStatus(202);
+        $this->assertSame(OrderStatus::Cancelled, $this->order->refresh()->status);
+        $this->assertDatabaseCount('payouts', 0);
+        $this->assertDatabaseCount('loyalty_progress', 0);
+    }
+
+    public function test_all_writes_roll_back_on_failed_ledger_write(): void
+    {
+        $body = $this->notice();
+        DB::statement("CREATE TRIGGER block_payout BEFORE INSERT ON payouts BEGIN SELECT RAISE(ABORT, 'fixture'); END");
+        $this->send($body)->assertStatus(503);
+        $this->assertDatabaseHas('payments', ['status' => 'pending']);
+        $this->assertSame(OrderStatus::Created, $this->order->refresh()->status);
+        $this->assertDatabaseCount('loyalty_order_credits', 0);
+        DB::statement('DROP TRIGGER block_payout');
+        $this->send($body)->assertStatus(202);
+        $this->assertDatabaseCount('payouts', 1);
+    }
+
+    public function test_simulation_route_is_absent_outside_local_or_staging_and_provider_is_fail_closed(): void
+    {
+        Sanctum::actingAs($this->buyer);
+        $this->postJson('/api/v1/dev/payments/'.$this->key.'/complete')->assertNotFound();
+        config(['payments.provider' => 'not-configured']);
+        $this->open()->assertStatus(503);
+        $this->assertDatabaseCount('payments', 0);
+    }
+
+    public function test_session_throttle_has_retry_after(): void
+    {
+        Sanctum::actingAs($this->buyer);
+        foreach (range(1, 20) as $i) {
+            $this->open()->assertOk();
+        }
+        $this->open()->assertStatus(429)->assertHeader('Retry-After');
+        $this->assertDatabaseCount('payments', 1);
+    }
+}
