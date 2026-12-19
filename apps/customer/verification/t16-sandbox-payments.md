@@ -1,0 +1,17 @@
+# T16 — Customer payment sandbox · 2026-12-19
+
+Source 252dd5d32f2c0ab74240e542e354b8e7de4e2496. See [T15 sandbox](../../../docs/api/dev-endpoints.md). No payment API, database or infrastructure changes.
+
+## Behavior
+
+- Only the signed-in owner of a created order reaches the payment actions. Uses the integer total on the receipt. A missing or wrong-owner route extra never displays the receipt. No session parameters in navigation.
+- pay 4.0.1 renders inactive native button previews (Google Pay on Android, Apple Pay on iOS). No merchant configuration, payment sheet, tokenization or real charge. Only a debug build has the separate simulation button and its repository path is also debug-gated. The server still enforces local/staging and ownership.
+- uuid 4.6.0 was already locked, now direct. Store the attempt UUID before POST by user/order via AppStorage (secure storage in the ordinary app). Keep the key across transport and parsing failures, navigation and repository recreation. Reject malformed or mismatched sessions before completion. Rotate after a definitive ineligible completion, not an ambiguous network error. The client does not save the provider session ID. A confirmed non-created status triggers best-effort retry-key cleanup.
+- One request chain at a time. On acknowledgement, return to the tracker, fetch immediately, then poll every five seconds. No optimistic paid state. After six still-created reads the action returns for a manual retry; GET polling continues. No automatic payment POST retry. Account changes dispose the private UI and cancel the in-flight request, not already accepted server work.
+
+## Verification
+
+- Focused payment + checkout 33 passed. Flutter analyze clean, full 229 tests passed, 179 matching AZ/EN/RU keys. Narrow 320px/200% payment tests initially attempted to tap an unbuilt list child; scroll to it first. Existing unrelated price-sort tap warnings remain. Malformed responses, storage failure, scope, duplicate taps, owner logout, pending state and explicit retry covered. Backend unchanged: 771/10658, Pint 163, strict validation, both uncached audits and stack passed. Static self-review, not independent signoff.
+- Android 36 emulator, integration_test/real_payment_device_test.dart, debug API_BASE_URL=http://10.0.2.2:18160/api/v1 with T16_ISOLATED=true. Dedicated migrated and seeded disposable LOCAL PostgreSQL, private Redis prefix/queue, actual worker and API. In-memory app storage for this integration run. Resolved Demo Nar Bağı table 5 supplied (native scanner verified at T10). Real menu, cart, LOCAL OTP, checkout and original created order. First rapid double tap sent one session POST. A test-only interceptor discarded the actual HTTP 200 response; retry was shown. Second rapid double tap reused the UUID and sent just one completion. A new order GET confirmed paid and the current-status label changed to Ödənildi. RESTO_T16_PAYMENT_PASS and test completion observed.
+- Separate SQL check: one order, one succeeded fake payment and one matching pending payout, no failed jobs. Quantity 2 × 1001; subtotal 2502 minus discount 500, coupon 0, total **2002 qəpik**. Queue drained, owned server and database removed, env files unchanged. No primary transactions.
+- Test APK SHA-256 f39c7f4dac4f39100ee7fc5e44999f0ca8034db317ab6bd81dcc3f45da02f2ae; ordinary main debug APK restored and resumed a5de7c946b7e0feb29315eee33a91355f82a402d7d95e5e34ac13ec7f7161928. No iOS, physical phone, live payment, production or manual visual signoff claimed.

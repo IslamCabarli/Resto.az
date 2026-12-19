@@ -199,3 +199,8 @@
 - Nə edildi: Test sessiyası, UUID açarı, imzalı bildiriş, şifrələnmiş növbə işi, ödəniş və geri ödənişlə loyallıq və hesablaşma qeydləri. Simulyasiya yalnız local/staging mühitlərindədir.
 - Necə yoxlandı: 771 test/10658 assertion, Pint163, strict validate, iki audit, dev-stack, Flutter analyze/211. PostgreSQL 29 HTTP, Redis 5 iş, üç paralel sınaq. LOCAL yalnız bir miqrasiya və 4 HTTP yoxlaması. docs/verification/T15_PAYMENTS.md.
 - Sərhəd: Yoxlanmış develop merge ilə tamamlanır. Bank, canlı pul və cüzdan inteqrasiyası yoxdur. T16 mobil simulyasiya, T17 yayım, T20 hesabatdır.
+
+## 2026-12-19 — T16 app/payments
+- Nə edildi: Sifarişdən ödənişə keçid, mobil cüzdanın qeyri-aktiv düyməsi, debug simulyasiyası, etibarlı təkrar cəhd və server təsdiqinin izlənməsi.
+- Necə yoxlandı: Android API36, PostgreSQL, Redis — itmiş cavabdan sonra eyni açar, sürətli toxunuşlarda bir ödəniş, 2002 qəpik. Flutter analyze/229, backend 771/10658, Pint163, validate, iki audit və dev-stack. apps/customer/verification/t16-sandbox-payments.md.
+- Sərhəd: Yoxlanmış develop merge ilə tamamlanır. Real cüzdan, bank və iOS sınağı yoxdur. Növbəti T17 mətbəx kanalıdır.

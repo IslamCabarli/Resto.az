@@ -77,7 +77,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 - [x] T13 be/reviews + app/reviews-profile
 - [x] T14 be/coupons-loyalty
 - [x] T15 be/payments-sandbox
-- [ ] T16 app/payments
+- [x] T16 app/payments
 
 ### PHASE E (5-11 Jan): kitchen, split, admin
 
@@ -274,6 +274,8 @@ interface (section 8). Done: tests: duplicate /pay with same key = one payment; 
 ### T16 app/payments
 
 Scope: payment screen: Google Pay (Android) / Apple Pay (iOS) button via the pay package (production wiring waits for the provider, section 8). In debug builds a "Simulate payment" button calls the backend dev endpoint with the session id. POST /orders/{id}/pay uses a fresh uuid Idempotency-Key per attempt (reuse it on retry of the same attempt). After success poll the order until paid. Disable the button while a request is in flight. Done: on the emulator: order -> simulate payment -> order shows paid; double tap sends one request; failure shows a retry option.
+
+2026-12-19 T16 acceptance: [customer payment verification](../apps/customer/verification/t16-sandbox-payments.md). On Android a deliberate lost response, double taps and one explicit retry produced one paid sandbox order through Redis and a confirmed GET. Native pay buttons are inactive previews, not live wallet wiring. Effective on verified develop merge.
 
 ### T17 be/realtime-kitchen
 
