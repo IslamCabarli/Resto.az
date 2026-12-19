@@ -77,6 +77,41 @@
   },
   "payment": "Ödəniş",
   "orderStatus": "Sifarişin vəziyyəti",
+  "loyaltyError": "Kupon sayğacını yükləmək mümkün olmadı.",
+  "profileName": "Adınız",
+  "profileEdit": "Adı dəyiş",
+  "profileSave": "Yadda saxla",
+  "profileVisibility": "Adınız yazdığınız rəylərdə görünəcək.",
+  "orderHistory": "Sifarişlərim",
+  "historyEmpty": "Hələ sifarişiniz yoxdur.",
+  "pagePrevious": "Əvvəlki səhifə",
+  "pageNext": "Növbəti səhifə",
+  "pageNumber": "Səhifə {page}",
+  "@pageNumber": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "loyaltyTitle": "Kupona doğru",
+  "loyaltyMinimum": "Minimum sifariş məbləği",
+  "reviewWrite": "Rəy yaz",
+  "reviewPrompt": "Restoranı qiymətləndirin",
+  "reviewOptional": "Şərh (istəyə görə)",
+  "reviewPublic": "Rəyiniz restoranda adınızla açıq paylaşılacaq.",
+  "reviewSend": "Rəyi paylaş",
+  "reviewPosted": "Rəyiniz paylaşıldı.",
+  "reviewDenied": "Bu sifariş üçün rəy qəbul edilmədi. Artıq rəy yazmış ola bilərsiniz.",
+  "reviewStars": "5 üzərindən {stars} bal",
+  "@reviewStars": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewView": "Restorana bax",
   "checkout": "Sifarişi yoxla",
   "placeOrder": "Sifarişi təsdiqlə",
   "checkoutSignIn": "Sifariş vermək üçün daxil olun.",

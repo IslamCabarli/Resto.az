@@ -77,6 +77,41 @@
   },
   "payment": "Оплата",
   "orderStatus": "Статус заказа",
+  "loyaltyError": "Не удалось загрузить прогресс до купона.",
+  "profileName": "Ваше имя",
+  "profileEdit": "Изменить имя",
+  "profileSave": "Сохранить",
+  "profileVisibility": "Ваше имя будет видно в ваших отзывах.",
+  "orderHistory": "Мои заказы",
+  "historyEmpty": "У вас пока нет заказов.",
+  "pagePrevious": "Предыдущая страница",
+  "pageNext": "Следующая страница",
+  "pageNumber": "Страница {page}",
+  "@pageNumber": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "loyaltyTitle": "Прогресс до купона",
+  "loyaltyMinimum": "Минимальная сумма заказа",
+  "reviewWrite": "Написать отзыв",
+  "reviewPrompt": "Оцените ресторан",
+  "reviewOptional": "Комментарий (необязательно)",
+  "reviewPublic": "Ваш отзыв и имя будут видны всем.",
+  "reviewSend": "Опубликовать отзыв",
+  "reviewPosted": "Отзыв опубликован.",
+  "reviewDenied": "Нельзя оставить отзыв по этому заказу. Возможно, отзыв уже отправлен.",
+  "reviewStars": "{stars} из 5",
+  "@reviewStars": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewView": "Открыть ресторан",
   "checkout": "Проверить заказ",
   "placeOrder": "Оформить заказ",
   "checkoutSignIn": "Войдите, чтобы оформить заказ.",

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/app_error.dart';
 import '../../../core/storage/app_storage.dart';
+import '../../profile/data/profile_repository.dart';
 import '../data/auth_repository.dart';
 import '../domain/auth_user.dart';
 
@@ -70,6 +71,17 @@ class SessionController extends AsyncNotifier<AuthUser?> {
       if (ref.mounted) state = AsyncData(result.user);
     },
   );
+
+  Future<void> updateProfile(int owner, {String? name, String? locale}) =>
+      _serialize(() async {
+        if (state.asData?.value?.id != owner) throw const AppError('cancelled');
+        final user = await ref
+            .read(profileRepositoryProvider)
+            .update(owner, name: name, locale: locale);
+        if (ref.mounted && state.asData?.value?.id == owner) {
+          state = AsyncData(user);
+        }
+      });
 
   Future<void> retry() => _serialize(() async {
     state = const AsyncLoading();

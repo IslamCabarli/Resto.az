@@ -151,6 +151,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderStatus => 'Order status';
 
   @override
+  String get loyaltyError => 'Could not load coupon progress.';
+
+  @override
+  String get profileName => 'Your name';
+
+  @override
+  String get profileEdit => 'Edit name';
+
+  @override
+  String get profileSave => 'Save';
+
+  @override
+  String get profileVisibility => 'Your name will appear on your reviews.';
+
+  @override
+  String get orderHistory => 'My orders';
+
+  @override
+  String get historyEmpty => 'You haven’t placed an order yet.';
+
+  @override
+  String get pagePrevious => 'Previous page';
+
+  @override
+  String get pageNext => 'Next page';
+
+  @override
+  String pageNumber(int page) {
+    return 'Page $page';
+  }
+
+  @override
+  String get loyaltyTitle => 'Coupon progress';
+
+  @override
+  String get loyaltyMinimum => 'Minimum order amount';
+
+  @override
+  String get reviewWrite => 'Write a review';
+
+  @override
+  String get reviewPrompt => 'Rate the restaurant';
+
+  @override
+  String get reviewOptional => 'Comment (optional)';
+
+  @override
+  String get reviewPublic => 'Your review and display name will be public.';
+
+  @override
+  String get reviewSend => 'Publish review';
+
+  @override
+  String get reviewPosted => 'Review published.';
+
+  @override
+  String get reviewDenied =>
+      'This order is not eligible or has already been reviewed.';
+
+  @override
+  String reviewStars(int stars) {
+    return '$stars out of 5';
+  }
+
+  @override
+  String get reviewView => 'View restaurant';
+
+  @override
   String get checkout => 'Review order';
 
   @override

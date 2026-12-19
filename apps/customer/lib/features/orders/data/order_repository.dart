@@ -5,6 +5,7 @@ import '../../../core/api/api_client.dart';
 import '../../../core/api/app_error.dart';
 import '../../menu/domain/cart.dart';
 import '../../restaurants/domain/restaurant.dart';
+import '../../restaurants/domain/review.dart';
 import '../domain/order.dart';
 
 final orderRepositoryProvider = Provider(
@@ -66,6 +67,51 @@ class OrderRepository {
       throw const AppError('invalid_response');
     }
     return order;
+  }
+
+  Future<OrderPage> history(int page, CancelToken cancel) async {
+    if (page < 1) throw const AppError('invalid_page');
+    final body = jsonObject(
+      await _api.request(
+        'orders',
+        queryParameters: {'page': page},
+        cancelToken: cancel,
+      ),
+    );
+    final meta = PageMeta.fromJson(body['meta']);
+    final rows = body['data'];
+    if (meta.page != page ||
+        rows is! List ||
+        rows.length > meta.perPage ||
+        rows.length > meta.total) {
+      throw const AppError('invalid_response');
+    }
+    final orders = OrderPage(rows.map(CustomerOrder.fromJson), meta);
+    if (orders.items.map((e) => e.id).toSet().length != rows.length) {
+      throw const AppError('invalid_response');
+    }
+    return orders;
+  }
+
+  Future<Review> review(CustomerOrder order, int rating, String text) async {
+    if (order.status != OrderStatus.served || rating < 1 || rating > 5) {
+      throw const AppError('validation_failed', status: 422);
+    }
+    final comment = text.trim();
+    final body = jsonObject(
+      await _api.request(
+        'restaurants/${order.table.restaurantId}/reviews',
+        method: 'POST',
+        data: {
+          'order_id': order.id,
+          'rating': rating,
+          if (comment.isNotEmpty) 'text': comment,
+        },
+      ),
+    );
+    final review = Review.fromJson(body['data']);
+    if (review.rating != rating) throw const AppError('invalid_response');
+    return review;
   }
 
   Future<CustomerOrder> detail(int id, CancelToken cancel) async {

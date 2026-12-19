@@ -10,6 +10,13 @@ DateTime _timestamp(Object? value) {
   return parsed;
 }
 
+class OrderPage {
+  OrderPage(Iterable<CustomerOrder> rows, this.meta)
+    : items = List.unmodifiable(rows);
+  final List<CustomerOrder> items;
+  final PageMeta meta;
+}
+
 enum OrderStatus {
   created,
   paid,
