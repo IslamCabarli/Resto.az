@@ -219,3 +219,8 @@
 - Nə edildi: API, OTP və sessiya, ortaq modellər, yaddaş, dil seçimi, mövzu və formatMoney packages/resto_core paketinə köçürüldü. Müştəri tətbiqi yerli paketi işlədir.
 - Necə yoxlandı: Hər iki Flutter analizindən və 229 + 4 testdən keçdi. Android-də əvvəlki test ödənişi yenidən yoxlandı. Backend 784/10852, Pint172, validate, iki audit və stack. apps/customer/verification/t18-shared-core.md.
 - Sərhəd: Yoxlanmış develop merge ilə tamamlanır. Xarici paket versiyaları dəyişməyib. Mətbəx tətbiqi və planşet sınağı T19-dadır.
+
+## 2026-12-19 — T19 app/kitchen-orders
+- Nə edildi: Personal üçün OTP, üç sütunlu mətbəx paneli, Reverb, 5 saniyəlik yeniləmə, bildiriş və statuslar. Flutter CI artıq hər iki tətbiqi və ortaq paketi yoxlayır.
+- Necə yoxlandı: İki Android emulyatorunda 925–1178 ms, mətbəxdən qəbul və müştəridə status. Flutter 18 + 229 + 4 test; backend 784/10852, Pint172, validate, iki audit, stack. apps/restaurant/verification/t19-kitchen.md.
+- Sərhəd: Yalnız LOCAL test ödənişi; fiziki səs və iOS yoxlanmayıb. Növbəti iş T20 hesabatıdır.
