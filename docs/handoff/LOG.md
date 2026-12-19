@@ -114,3 +114,8 @@
 - Nə edildi: T06-dan əvvəl hər iki audit 8 paketdə xəbərdarlıq tapdı. Guzzle 8.8.1 (tələb etdiyi PSR7 3.6.2), Predis 3.8.1 və altı Symfony komponenti 8.1.15-ə yeniləndi; yeni paket, ignore və composer.json dəyişikliyi yoxdur.
 - Necə yoxlandı: Lock müqayisəsində yalnız 9 paket dəyişdi; backend tests, Pint, strict validate, hər iki uncached audit, dev-stack, Flutter analyze və test keçdi. Env dəyişmədi.
 - Sərhəd: T06 axtarış contract və backend PR-ləri ayrıdır; bu yeniləmə T06-nı tamamlamır.
+
+## 2026-12-19 — T06 contract/t06-search-validation
+- Nə edildi: Mövcud GET /restaurants üçün seçimlərin sərhədləri, standart distance sıralaması, koordinat qaydaları və 422 əlavə olundu. Mövcud sahələr və cavablar saxlanıldı.
+- Necə yoxlandı: Redocly 2.90.0 keçdi (28 xəbərdarlıq), ayrıca Prism 4014-də 24 HTTP və 5 metadata yoxlaması keçdi. #22 ilə eyni backend və Flutter mənbəyində 431/7741, Pint, strict validate, iki audit, dev-stack və analyze/103 keçdi.
+- Sərhəd: Mock PostgreSQL filtrini sübut etmir; T06 backend testləri, real PostGIS və HTTP yoxlamaları be/search-budget üçündür. Mobil tətbiq dəyişməyib.
