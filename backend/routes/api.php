@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\MeController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\RestaurantController;
 use App\Http\Controllers\TableResolveController;
 use Illuminate\Support\Facades\Route;
@@ -16,6 +17,12 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::get('/me', [MeController::class, 'show']);
     Route::patch('/me', [MeController::class, 'update']);
+
+    Route::post('/orders', [OrderController::class, 'store'])->middleware('throttle:order-create');
+    Route::middleware('throttle:order-read')->group(function (): void {
+        Route::get('/orders', [OrderController::class, 'index']);
+        Route::get('/orders/{orderId}', [OrderController::class, 'show']);
+    });
 });
 
 Route::get('/restaurants', [RestaurantController::class, 'index']);

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\DiningTable;
 use App\Models\Restaurant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -26,7 +27,16 @@ class RestaurantReviewListTest extends TestCase
         $r = Restaurant::factory()->create(['status' => 'active']);
         $other = Restaurant::factory()->create(['status' => 'active']);
         $user = User::factory()->create(['name' => 'Test author']);
+        $firstTable = DiningTable::factory()->create(['restaurant_id' => $r->id]);
+        $otherTable = DiningTable::factory()->create(['restaurant_id' => $other->id]);
         foreach (range(1, 22) as $number) {
+            $table = $number === 22 ? $otherTable : $firstTable;
+            DB::table('orders')->insert([
+                'id' => 100 + $number, 'user_id' => $user->id, 'restaurant_id' => $table->restaurant_id,
+                'table_id' => $table->id, 'table_number' => $table->number, 'status' => 'served',
+                'subtotal_minor' => 500, 'discount_minor' => 0, 'coupon_minor' => 0, 'total_minor' => 500,
+                'created_at' => '2026-12-17 12:00:00', 'updated_at' => '2026-12-17 12:30:00',
+            ]);
             DB::table('reviews')->insert([
                 'id' => $number, 'order_id' => 100 + $number, 'user_id' => $user->id,
                 'restaurant_id' => $number === 22 ? $other->id : $r->id,
