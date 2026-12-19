@@ -249,6 +249,8 @@ Scope: checkout screen from the cart (restaurant, table, items, subtotal, discou
 
 ### T13 be/reviews + app/reviews-profile
 
+2026-12-19 backend: [review verification](verification/T13_REVIEWS.md). Authenticated POST uses the existing ReviewCreate schema, requires an owned served order at this active venue and returns 422 for duplicates or ineligible orders. T07 provides public GET. Mobile profile/history/review and device proof still required.
+
 Backend: POST / GET /restaurants/{id}/reviews : only a user with a served order of that restaurant, one review per order, rating 1-5; update restaurant rating / reviews_count; list newest first. App: profile (name, language, logout), order history ( GET /orders ), write a review after served, loyalty progress "7/10" ( GET /me/loyalty, T14). Done: backend tests (no order => 422/403, duplicate => 409/422); app shows the new review on the restaurant page.
 
 ### T14 be/coupons-loyalty

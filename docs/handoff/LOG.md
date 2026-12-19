@@ -174,3 +174,8 @@
 - Nə edildi: Səbətdən girişə və geri keçid, şəxsi kuponlar, sifariş yaratma, server məbləğləri və 5 saniyəlik status yoxlaması.
 - Necə yoxlandı: Flutter analyze/197, backend 707/9931, Pint143, strict validate, iki audit və dev-stack. Android + ayrıca PostgreSQL: 2502 − 500 = 2002 qəpik, tarixçə və status. apps/customer/verification/t12-checkout.md.
 - Sərhəd: Yalnız yoxlanmış develop merge ilə tamamlanır. Sifariş yaradılıb, ödənilməyib. Rəylər və profil T13, loyallıq T14.
+
+## 2026-12-19 — T13 be/reviews
+- Nə edildi: Aktiv restoranda yalnız öz served sifarişinə bir rəy, 1–5 bal, eyni tranzaksiyada orta bal və say yenilənməsi.
+- Necə yoxlandı: 738 test/10263 assertion, Pint146, strict validate, iki audit, dev-stack, Flutter analyze/197. Ayrı PostgreSQL-də 32 HTTP, paralel 201/422 və 201/201, əsas LOCAL 401. docs/verification/T13_REVIEWS.md.
+- Sərhəd: Mövcud POST və GET müqaviləsi, miqrasiya yoxdur. T13 profil, tarixçə və mobil rəy yoxlamasından sonra tamamlanır.
