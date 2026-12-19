@@ -189,6 +189,8 @@ Scope: migrations for restaurants, translations, cuisines, tables, categories, i
 
 ### T06 be/search-budget
 
+2026-12-19 contract/t06-search-validation: public list query bounds and 422 documented; default distance uses ID order without coordinates. Radius needs both coordinates. Mock checks validate shape only. Backend filter, pagination and real PostgreSQL/PostGIS acceptance are separate; the contract does not complete T06.
+
 Scope: GET /restaurants with q (restaurant or item name, ILIKE in current locale), min_budget_minor, max_budget_minor (on avg_price_per_person_minor), cuisine, has_discount, lat / lng / radius_m (PostGIS ST_DWithin, distance_m in results), sort (distance|rating|price_asc|price_desc), page / per_page (max 50), correct meta.total. restaurants:recalc-prices command + automatic recalculation. GIST index on location. Done: filter tests (each filter alone and combined), pagination returns different rows on page 2 with correct total, distance sort works.
 
 ### T07 app/use-real-backend

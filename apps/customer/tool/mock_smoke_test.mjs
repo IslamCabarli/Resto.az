@@ -13,6 +13,21 @@ assert.equal(contract.paths['/tables/resolve'].get.responses['422'].$ref, '#/com
 console.log('PASS contract metadata: bounded QR token');
 console.log('PASS contract metadata: QR validation response');
 
+const search = contract.paths['/restaurants'].get;
+const schema = name => search.parameters.find(p => p.name === name).schema;
+assert.equal(search.responses['422'].$ref, '#/components/responses/ValidationError');
+for (const key of ['q', 'cuisine']) assert.equal(schema(key).maxLength, 255);
+for (const key of ['min_budget_minor', 'max_budget_minor', 'radius_m']) assert.equal(schema(key).minimum, 0);
+for (const [key, bound] of [['lat', 90], ['lng', 180]]) {
+  assert.equal(schema(key).minimum, -bound);
+  assert.equal(schema(key).maximum, bound);
+}
+assert.equal(schema('sort').default, 'distance');
+assert.equal(schema('page').minimum, 1);
+assert.equal(schema('per_page').minimum, 1);
+assert.equal(schema('per_page').maximum, 50);
+console.log('PASS contract metadata: restaurant search bounds and validation');
+
 function checkRestaurantCover(restaurant) {
   assert.ok(Object.hasOwn(restaurant, 'cover_image_url'));
   assert.ok(restaurant.cover_image_url === null || typeof restaurant.cover_image_url === 'string');
@@ -29,6 +44,7 @@ const cases = [
   ['GET', '/me', 200],
   ['PATCH', '/me', 200, { name: 'Murad', locale: 'az' }],
   ['GET', '/restaurants?min_budget_minor=2000&max_budget_minor=5000', 200],
+  ['GET', '/restaurants?q=nar&cuisine=demo&has_discount=true&lat=40.4&lng=49.8&radius_m=3000&sort=distance&page=2&per_page=50', 200],
   ['GET', '/restaurants/1', 200],
   ['GET', '/restaurants/1/menu', 200],
   ['GET', '/restaurants/1/reviews', 200],
@@ -95,4 +111,4 @@ for (const [method, path, status, body] of cases) {
   }
   console.log(`PASS ${method} ${path} -> ${status}`);
 }
-console.log(`Passed ${cases.length} HTTP mock checks and 4 contract metadata checks. Prism is stateless, not a backend.`);
+console.log(`Passed ${cases.length} HTTP mock checks and 5 contract metadata checks. Prism is stateless, not a backend.`);

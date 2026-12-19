@@ -168,6 +168,11 @@ paths:
     get:
       tags: [Restaurants]
       summary: Restoran axtarışı və siyahısı
+      x-validation:
+        - lat və lng birlikdə verilir; radius_m üçün hər ikisi lazımdır.
+        - min_budget_minor maksimum büdcədən böyük ola bilməz.
+        - Tam ədədlər və səhifə sürüşməsi işarəli 64 bit həddində olmalıdır.
+        - Koordinatsız distance sıralaması id ardıcıllığı ilə işləyir.
       description: Giriş tələb etmir. Büdcə filtri adambaşı orta büdcəyə görə işləyir.
       security: []
       parameters:
@@ -177,23 +182,27 @@ paths:
           description: Restoran və ya yemək adı
           schema:
             type: string
+            maxLength: 255
         - name: min_budget_minor
           in: query
           description: Adambaşı minimum büdcə (qəpik)
           schema:
             type: integer
+            minimum: 0
             example: 2000
         - name: max_budget_minor
           in: query
           description: Adambaşı maksimum büdcə (qəpik)
           schema:
             type: integer
+            minimum: 0
             example: 5000
         - name: cuisine
           in: query
           description: Mətbəx növü kodu
           schema:
             type: string
+            maxLength: 255
             example: azerbaijani
         - name: has_discount
           in: query
@@ -203,32 +212,40 @@ paths:
           in: query
           schema:
             type: number
+            minimum: -90
+            maximum: 90
             format: double
         - name: lng
           in: query
           schema:
             type: number
+            minimum: -180
+            maximum: 180
             format: double
         - name: radius_m
           in: query
           description: lat və lng ilə birlikdə işləyir
           schema:
             type: integer
+            minimum: 0
             example: 3000
         - name: sort
           in: query
           schema:
             type: string
+            default: distance
             enum: [distance, rating, price_asc, price_desc]
         - name: page
           in: query
           schema:
             type: integer
+            minimum: 1
             default: 1
         - name: per_page
           in: query
           schema:
             type: integer
+            minimum: 1
             default: 20
             maximum: 50
       responses:
@@ -245,6 +262,8 @@ paths:
                       $ref: '#/components/schemas/Restaurant'
                   meta:
                     $ref: '#/components/schemas/PageMeta'
+        '422':
+          $ref: '#/components/responses/ValidationError'
 
   /restaurants/{restaurantId}:
     get:
