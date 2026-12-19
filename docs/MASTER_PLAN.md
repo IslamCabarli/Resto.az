@@ -84,7 +84,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 - [x] T17 be/realtime-kitchen
 - [x] T18 app/shared-core
 - [x] T19 app/kitchen-orders (restaurant tablet app)
-- [ ] T20 be/payouts-split
+- [x] T20 be/payouts-split
 - [ ] T21 be/admin-tools
 
 ### PHASE F (12-18 Jan): ship
@@ -300,6 +300,8 @@ Scope: new Flutter app az.resto.restaurant; staff OTP login; three columns (New,
 ### T20 be/payouts-split
 
 Scope: payouts ledger row per succeeded payment using the formulas in section 3 ( gross, commission = intdiv(gross*5,100), restaurant share, coupon funded by platform); reversal row on refund; payouts:summary {restaurant} artisan command that prints totals per restaurant for a date range. Done: tests: payments of 3000, 3333, 1 qepik and with coupon: restaurant share + commission == gross always; refund creates a reversal.
+
+2026-12-19 T20 acceptance: [payout report and reconciliation](verification/T20_PAYOUTS.md). Read-only CLI, inclusive Baku posting dates, integer splits and reversal offsets. No bank settlement.
 
 ### T21 be/admin-tools
 

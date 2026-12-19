@@ -224,3 +224,8 @@
 - Nə edildi: Personal üçün OTP, üç sütunlu mətbəx paneli, Reverb, 5 saniyəlik yeniləmə, bildiriş və statuslar. Flutter CI artıq hər iki tətbiqi və ortaq paketi yoxlayır.
 - Necə yoxlandı: İki Android emulyatorunda 925–1178 ms, mətbəxdən qəbul və müştəridə status. Flutter 18 + 229 + 4 test; backend 784/10852, Pint172, validate, iki audit, stack. apps/restaurant/verification/t19-kitchen.md.
 - Sərhəd: Yalnız LOCAL test ödənişi; fiziki səs və iOS yoxlanmayıb. Növbəti iş T20 hesabatıdır.
+
+## 2026-12-19 — T20 be/payouts-split
+- Nə edildi: payouts:summary restoran üzrə Bakı tarixləri ilə ilkin ödənişləri, geri ödənişləri, komissiyanı, kuponu və xalis məbləği qəpiklə göstərir.
+- Necə yoxlandı: 787 test / 10924 təsdiq, Pint174, validate, iki audit, stack; Flutter 229 + 18 + 4. Ayrı PostgreSQL bazasında 29 HTTP, 5 iş, 11 CLI sınağı. docs/verification/T20_PAYOUTS.md.
+- Sərhəd: Yalnız oxunan hesabatdır; real pul köçürmür. T21 restoranın əlavə edilməsi və çap üçün masa QR-larıdır.
