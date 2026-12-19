@@ -30,6 +30,10 @@ Bakı restoranları üçün mobil QR-menyu, sifariş və ödəniş layihəsi. M�
 
 Workflow `develop` PR-ları və `develop` push-larında işləyir, token yalnız `contents: read`-dir; action SHA-ları, Composer 2.11.3 və Flutter 3.50.1 arxiv checksum-u pinlənib. Host `.env`/açar/DB və telefon dəyişmir, production secret/deploy/native CI testi yoxdur. Yekun docs head-i də yaşıl yoxlanıb #18 yalnız `develop`-a merge ediləndə T04 formal tamamlanır. Ətraflı sübut və sərhədlər: [T04 verification](docs/verification/T04_CI.md).
 
+## T11 — Restoran işçilərinin sifarişləri
+
+İşçinin hesabı və üzvlüyü eyni restorana aid olmalıdır. İşçi öz restoranının sifarişlərini statusa görə süzə və icazə verilən mərhələyə keçirə bilər. Ödəniş və geri ödəniş bu əməliyyatlara daxil deyil. [API və paralel sorğuların yoxlanması](docs/verification/T11_STAFF_ORDERS.md).
+
 ## T08 — Müştəri sifarişləri
 
 Sanctum ilə `POST /api/v1/orders` sifarişi yaradır; `GET /api/v1/orders` və `GET /api/v1/orders/{orderId}` yalnız öz sifarişlərini qaytarır. Hesablamalar serverdə qəpiklə aparılır, sifariş verilən anın qiymətləri saxlanılır. [Qaydalar və real DB/HTTP yoxlamaları](docs/verification/T08_ORDERS.md). Ödəniş ayrıca mərhələdir.

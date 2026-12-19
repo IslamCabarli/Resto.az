@@ -69,7 +69,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 
 - [x] T09 app/menu-cart
 - [x] T10 app/qr-scan
-- [ ] T11 be/staff-orders
+- [x] T11 be/staff-orders
 - [ ] T12 app/checkout-order
 
 ### PHASE D (29 Dec-4 Jan, holiday week: lighter): reviews, coupons, payments
@@ -236,6 +236,8 @@ Scope: mobile_scanner, camera permission flow, parse https://<QR_HOST>/t/<token>
 Scope: staff role checks; GET /staff/orders?status= (only the staff member's restaurant), PATCH /staff/orders/{id}/status (allowed transitions only; kitchen cannot set paid / refunded ). Done: tests: staff of restaurant A cannot read or change restaurant B's orders,
 
 forbidden transitions return 409, guests get 403.
+
+2026-12-19 T11 acceptance: [staff order evidence](verification/T11_STAFF_ORDERS.md). Matching staff role, restaurant assignment and membership, private list and transactional PATCH. Two concurrent accepts returned 200 and 409. Staff cannot set payment/refund states. Active on checked develop merge only.
 
 ### T12 app/checkout-order
 
