@@ -352,6 +352,36 @@ abstract class AppLocalizations {
   /// **'Sifarişin vəziyyəti'**
   String get orderStatus;
 
+  /// No description provided for @walletUnavailable.
+  ///
+  /// In az, this message translates to:
+  /// **'Hazırda mobil cüzdanla ödəniş mümkün deyil.'**
+  String get walletUnavailable;
+
+  /// No description provided for @simulationInfo.
+  ///
+  /// In az, this message translates to:
+  /// **'Sınaq rejimi. Hesabınızdan pul çıxılmayacaq.'**
+  String get simulationInfo;
+
+  /// No description provided for @simulatePayment.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödənişi sınaqdan keçir'**
+  String get simulatePayment;
+
+  /// No description provided for @paymentSending.
+  ///
+  /// In az, this message translates to:
+  /// **'Sorğu göndərilir…'**
+  String get paymentSending;
+
+  /// No description provided for @paymentPending.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödənişin təsdiqini gözləyirik.'**
+  String get paymentPending;
+
   /// No description provided for @loyaltyError.
   ///
   /// In az, this message translates to:

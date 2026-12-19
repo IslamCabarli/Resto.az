@@ -104,6 +104,7 @@ class ApiClient {
     Map<String, dynamic>? queryParameters,
     CancelToken? cancelToken,
     bool authenticated = true,
+    String? idempotencyKey,
   }) async {
     // Relative paths preserve /api/v1 in Dio's baseUrl.
     if (path.startsWith('/') || path.contains('://')) {
@@ -117,6 +118,7 @@ class ApiClient {
         cancelToken: cancelToken,
         options: Options(
           method: method,
+          headers: {'Idempotency-Key': ?idempotencyKey},
           extra: {'authenticated': authenticated},
         ),
       );

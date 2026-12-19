@@ -9,6 +9,7 @@ import '../../../core/api/app_error.dart';
 import '../../../core/l10n/error_message.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../menu/presentation/cart_widgets.dart';
+import '../../payments/data/payment_repository.dart';
 import '../../reviews/presentation/review_action.dart';
 import '../data/order_repository.dart';
 import '../domain/order.dart';
@@ -54,7 +55,12 @@ class OrderScreen extends StatelessWidget {
                     seed.order.id == id
                 ? seed.order
                 : null;
-            return _OrderTracker(key: ValueKey(id), id: id, initial: order);
+            return _OrderTracker(
+              key: ValueKey(id),
+              id: id,
+              owner: owner,
+              initial: order,
+            );
           },
         ),
       ),
@@ -63,7 +69,13 @@ class OrderScreen extends StatelessWidget {
 }
 
 class _OrderTracker extends ConsumerStatefulWidget {
-  const _OrderTracker({super.key, required this.id, this.initial});
+  const _OrderTracker({
+    super.key,
+    required this.id,
+    required this.owner,
+    this.initial,
+  });
+  final int owner;
   final int id;
   final CustomerOrder? initial;
   @override
@@ -77,6 +89,26 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
   Timer? timer;
   CancelToken? pending;
   bool foreground = true;
+  bool paying = false;
+  int confirmationsLeft = 0;
+
+  Future<void> pay(CustomerOrder current) async {
+    if (paying || current.status != OrderStatus.created) return;
+    paying = true;
+    cancel();
+    final accepted = await context.pushNamed<bool>(
+      'payment',
+      extra: (owner: widget.owner, order: current),
+    );
+    if (!mounted) return;
+    setState(() {
+      paying = false;
+      confirmationsLeft = accepted == true ? 6 : 0;
+    });
+    schedule();
+    await fetch();
+  }
+
   bool get stopped =>
       order?.status.terminal == true ||
       (issue is AppError &&
@@ -92,7 +124,7 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
   }
 
   void schedule() {
-    if (!foreground || stopped) {
+    if (!foreground || paying || stopped) {
       timer?.cancel();
       timer = null;
     } else {
@@ -127,7 +159,7 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
   }
 
   Future<void> fetch() async {
-    if (pending != null || !foreground) return;
+    if (pending != null || !foreground || paying) return;
     final request = CancelToken();
     pending = request;
     try {
@@ -135,7 +167,14 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
           .read(orderRepositoryProvider)
           .detail(widget.id, request);
       if (!mounted || request.isCancelled) return;
+      if (latest.status != OrderStatus.created &&
+          (order == null || order!.status == OrderStatus.created)) {
+        unawaited(
+          ref.read(paymentRepositoryProvider).forget(widget.owner, latest.id),
+        );
+      }
       setState(() {
+        if (confirmationsLeft > 0) confirmationsLeft--;
         order = latest;
         issue = null;
       });
@@ -193,6 +232,15 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
             key: const ValueKey('current-status'),
             style: Theme.of(context).textTheme.titleLarge,
           ),
+          if (current.status == OrderStatus.created && error == null)
+            if (confirmationsLeft > 0)
+              Text(l.paymentPending, key: const ValueKey('payment-pending'))
+            else
+              FilledButton(
+                key: const ValueKey('pay-order'),
+                onPressed: () => pay(current),
+                child: Text(l.payment),
+              ),
           if (current.status == OrderStatus.served) ReviewAction(current),
           if (current.status != OrderStatus.cancelled &&
               current.status != OrderStatus.refunded)

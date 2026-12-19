@@ -151,6 +151,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderStatus => 'Order status';
 
   @override
+  String get walletUnavailable =>
+      'Mobile wallet payments are not available yet.';
+
+  @override
+  String get simulationInfo => 'Test mode. No money will be charged.';
+
+  @override
+  String get simulatePayment => 'Simulate payment';
+
+  @override
+  String get paymentSending => 'Sending request…';
+
+  @override
+  String get paymentPending => 'Waiting for payment confirmation.';
+
+  @override
   String get loyaltyError => 'Could not load coupon progress.';
 
   @override
