@@ -229,3 +229,8 @@
 - Nə edildi: payouts:summary restoran üzrə Bakı tarixləri ilə ilkin ödənişləri, geri ödənişləri, komissiyanı, kuponu və xalis məbləği qəpiklə göstərir.
 - Necə yoxlandı: 787 test / 10924 təsdiq, Pint174, validate, iki audit, stack; Flutter 229 + 18 + 4. Ayrı PostgreSQL bazasında 29 HTTP, 5 iş, 11 CLI sınağı. docs/verification/T20_PAYOUTS.md.
 - Sərhəd: Yalnız oxunan hesabatdır; real pul köçürmür. T21 restoranın əlavə edilməsi və çap üçün masa QR-larıdır.
+
+## 2026-12-19 — T21 be/admin-tools
+- Nə edildi: JSON yoxlaması, restoranın menyu və masalarla bir əməliyyatda yaradılması, məxfi A4 QR kartları. Filament üçün yerli ext-intl çatışmadığından plandakı CLI alternativi seçildi.
+- Necə yoxlandı: Hazır fayldan PDF-ə 22 saniyə, 7/7 masa, 11 HTTP. Backend 798/11119, Pint181, validate, iki audit, stack; Flutter 229 + 18 + 4. docs/verification/T21_ADMIN.md.
+- Sərhəd: Fiziki çap və restoranın yerində yoxlanması ayrıca qalır. T22 staging üçün server, domen və giriş icazəsi lazımdır.

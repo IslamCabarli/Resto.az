@@ -1,0 +1,99 @@
+{
+  "slug": "example-baku-kitchen",
+  "lat": 40.38,
+  "lng": 49.85,
+  "phone": "REPLACE_WITH_AUTHORIZED_BUSINESS_PHONE",
+  "translations": {
+    "az": {
+      "name": "Nümunə mətbəxi",
+      "address": "Bakı, nümunə ünvanı",
+      "description": "Sınaq menyusu"
+    },
+    "en": {
+      "name": "Sample Kitchen",
+      "address": "Sample address, Baku"
+    },
+    "ru": {
+      "name": "Пример кухни",
+      "address": "Пример адреса, Баку"
+    }
+  },
+  "cuisines": [],
+  "tables": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "categories": [
+    {
+      "kind": "starter",
+      "translations": {
+        "az": {
+          "name": "Qəlyanaltılar"
+        }
+      },
+      "items": [
+        {
+          "price_minor": 550,
+          "translations": {
+            "az": {
+              "name": "Salat"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "main",
+      "translations": {
+        "az": {
+          "name": "Əsas yeməklər"
+        }
+      },
+      "items": [
+        {
+          "price_minor": 1700,
+          "translations": {
+            "az": {
+              "name": "Plov"
+            },
+            "en": {
+              "name": "Pilaf"
+            }
+          }
+        },
+        {
+          "price_minor": 1950,
+          "is_available": false,
+          "translations": {
+            "az": {
+              "name": "Dolma"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "drink",
+      "translations": {
+        "az": {
+          "name": "İçkilər"
+        }
+      },
+      "items": [
+        {
+          "price_minor": 250,
+          "translations": {
+            "az": {
+              "name": "Ayran"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
