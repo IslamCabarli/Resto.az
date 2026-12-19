@@ -214,3 +214,8 @@
 - Nə edildi: Reverb, özəl restoran kanalı, əməkdaş icazəsi, tranzaksiyadan sonra şifrəli növbə, ödəniş və status hadisələri. PHP imicinə pcntl əlavə edildi.
 - Necə yoxlandı: İki PostgreSQL/Redis/Reverb sınağı, hərəsində 15 HTTP, iki restoran, icazəsiz abunə rədd edildi. Backend 784/10852, Pint172, validate, auditlər və stack, Flutter analyze/229. docs/verification/T17_REALTIME.md.
 - Sərhəd: Yoxlanmış develop merge ilə tamamlanır. Mövcud açıq bağlantının dərhal ləğvi, istehsal mühiti və T19 planşet gecikməsi təsdiqlənməyib.
+
+## 2026-12-19 — T18 app/shared-core
+- Nə edildi: API, OTP və sessiya, ortaq modellər, yaddaş, dil seçimi, mövzu və formatMoney packages/resto_core paketinə köçürüldü. Müştəri tətbiqi yerli paketi işlədir.
+- Necə yoxlandı: Hər iki Flutter analizindən və 229 + 4 testdən keçdi. Android-də əvvəlki test ödənişi yenidən yoxlandı. Backend 784/10852, Pint172, validate, iki audit və stack. apps/customer/verification/t18-shared-core.md.
+- Sərhəd: Yoxlanmış develop merge ilə tamamlanır. Xarici paket versiyaları dəyişməyib. Mətbəx tətbiqi və planşet sınağı T19-dadır.

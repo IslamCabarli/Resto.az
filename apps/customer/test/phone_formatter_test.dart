@@ -1,5 +1,5 @@
-import 'package:customer/features/auth/presentation/az_phone_formatter.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:resto_core/resto_core.dart';
 
 void main() {
   const formatter = AzPhoneFormatter();

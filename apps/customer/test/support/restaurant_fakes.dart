@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:customer/features/restaurants/data/restaurant_repository.dart';
-import 'package:customer/features/restaurants/domain/restaurant.dart';
 import 'package:customer/features/restaurants/domain/restaurant_filters.dart';
+import 'package:resto_core/resto_core.dart';
 
 RestaurantPage restaurantPage({
   int page = 1,

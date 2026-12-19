@@ -1,4 +1,4 @@
-import '../api/app_error.dart';
+import 'package:resto_core/resto_core.dart';
 import 'generated/app_localizations.dart';
 
 String errorMessage(AppLocalizations l10n, Object error) {

@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:resto_core/resto_core.dart';
 import 'package:url_launcher/url_launcher.dart';
-
-import '../domain/restaurant.dart';
 
 enum DirectionsApp { googleMaps, waze }
 

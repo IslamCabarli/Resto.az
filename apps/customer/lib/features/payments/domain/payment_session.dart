@@ -1,5 +1,4 @@
-import '../../../core/api/app_error.dart';
-import '../../restaurants/domain/restaurant.dart';
+import 'package:resto_core/resto_core.dart';
 
 // Only canonical UUIDs can ever become a segment in the authenticated URL.
 bool isPaymentUuid(String value) =>

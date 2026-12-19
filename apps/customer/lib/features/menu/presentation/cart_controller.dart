@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:resto_core/resto_core.dart';
 
 import '../domain/cart.dart';
-import '../domain/menu.dart';
 
 final cartProvider = NotifierProvider<CartController, Cart>(CartController.new);
 final tableProvider = NotifierProvider<TableController, MenuTable?>(

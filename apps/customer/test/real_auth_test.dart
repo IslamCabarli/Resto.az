@@ -1,17 +1,12 @@
 import 'dart:async';
 
-import 'package:customer/core/api/api_client.dart';
-import 'package:customer/core/api/app_error.dart';
-import 'package:customer/core/config/app_config.dart';
 import 'package:customer/core/l10n/error_message.dart';
 import 'package:customer/core/l10n/generated/app_localizations.dart';
-import 'package:customer/core/storage/app_storage.dart';
-import 'package:customer/features/auth/data/auth_repository.dart';
-import 'package:customer/features/auth/presentation/session_controller.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:resto_core/resto_core.dart';
 
 import 'auth_test.dart' show FakeAuth, makeContainer, user, userJson;
 import 'support/fakes.dart';

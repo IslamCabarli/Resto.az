@@ -1,19 +1,13 @@
 import 'package:customer/app.dart';
-import 'package:customer/core/api/app_error.dart';
 import 'package:customer/core/l10n/generated/app_localizations.dart';
-import 'package:customer/core/l10n/locale_controller.dart';
 import 'package:customer/core/router/app_router.dart';
-import 'package:customer/core/storage/app_storage.dart';
-import 'package:customer/core/utils/money.dart';
-import 'package:customer/features/auth/data/auth_repository.dart';
-import 'package:customer/features/auth/presentation/session_controller.dart';
 import 'package:customer/features/menu/data/menu_repository.dart';
-import 'package:customer/features/menu/domain/menu.dart';
 import 'package:customer/features/menu/presentation/cart_controller.dart';
 import 'package:customer/features/restaurants/data/restaurant_detail_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:resto_core/resto_core.dart';
 
 import 'auth_test.dart' show FakeAuth, user;
 import 'support/fakes.dart';

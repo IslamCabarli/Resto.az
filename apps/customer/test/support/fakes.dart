@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
-import 'package:customer/core/storage/app_storage.dart';
+import 'package:resto_core/resto_core.dart';
 
 class MemoryStorage implements AppStorage {
   final values = <String, String>{};

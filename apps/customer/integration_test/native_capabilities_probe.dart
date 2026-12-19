@@ -2,14 +2,13 @@
 // Phase 0 Maps installed; 1 Maps temporarily disabled; 2 Waze absent; 3 dialer;
 // 4 pregranted foreground location. Host must verify the resumed activity too.
 import 'package:customer/app.dart';
-import 'package:customer/core/storage/app_storage.dart';
 import 'package:customer/features/restaurants/data/location_service.dart';
 import 'package:customer/features/restaurants/data/restaurant_links.dart';
-import 'package:customer/features/restaurants/domain/restaurant.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:resto_core/resto_core.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class RecordingDeviceLauncher implements LinkLauncher {

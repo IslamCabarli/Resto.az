@@ -1,10 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:resto_core/resto_core.dart';
 
-import '../../../core/l10n/locale_controller.dart';
 import '../data/restaurant_detail_repository.dart';
-import '../domain/restaurant.dart';
-import '../domain/review.dart';
 
 final restaurantDetailProvider = FutureProvider.autoDispose
     .family<Restaurant, int>((ref, id) {

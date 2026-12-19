@@ -1,17 +1,14 @@
 // Use only on a disposable Android emulator against the LOCAL demo backend.
 // Run the same APK twice, returning to it after the first external map opens.
 import 'package:customer/app.dart';
-import 'package:customer/core/api/api_client.dart';
-import 'package:customer/core/l10n/locale_controller.dart';
-import 'package:customer/core/storage/app_storage.dart';
 import 'package:customer/features/restaurants/data/restaurant_links.dart';
-import 'package:customer/features/restaurants/domain/restaurant.dart';
 import 'package:customer/features/restaurants/presentation/restaurant_detail_providers.dart';
 import 'package:customer/features/restaurants/presentation/restaurant_list_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:resto_core/resto_core.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../test/support/fakes.dart' show MemoryStorage;

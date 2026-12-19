@@ -6,12 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay/pay.dart';
+import 'package:resto_core/resto_core.dart';
 
-import '../../../core/api/app_error.dart';
 import '../../../core/l10n/error_message.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/utils/money.dart';
-import '../../orders/domain/order.dart';
 import '../../orders/presentation/order_widgets.dart';
 import '../data/payment_repository.dart';
 import '../domain/payment_session.dart';

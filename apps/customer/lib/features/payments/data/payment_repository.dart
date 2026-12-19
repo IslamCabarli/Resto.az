@@ -1,13 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:resto_core/resto_core.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../../core/api/api_client.dart';
-import '../../../core/api/app_error.dart';
-import '../../../core/storage/app_storage.dart';
-import '../../orders/domain/order.dart';
-import '../../restaurants/domain/restaurant.dart';
 import '../domain/payment_session.dart';
 
 final paymentRepositoryProvider = Provider(

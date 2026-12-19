@@ -1,12 +1,10 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:resto_core/resto_core.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:customer/core/api/app_error.dart';
 import 'package:customer/features/restaurants/data/restaurant_detail_repository.dart';
 import 'package:customer/features/restaurants/data/restaurant_links.dart';
-import 'package:customer/features/restaurants/domain/restaurant.dart';
-import 'package:customer/features/restaurants/domain/review.dart';
 
 class FakeRestaurantDetail implements RestaurantDetailRepository {
   Restaurant restaurant = Restaurant(

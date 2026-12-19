@@ -1,12 +1,9 @@
-import 'package:customer/core/api/api_client.dart';
-import 'package:customer/core/api/app_error.dart';
-import 'package:customer/core/storage/app_storage.dart';
 import 'package:customer/features/menu/domain/cart.dart';
 import 'package:customer/features/orders/data/order_repository.dart';
-import 'package:customer/features/orders/domain/order.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:resto_core/resto_core.dart';
 
 import 'support/fakes.dart';
 import 'support/menu_fakes.dart';

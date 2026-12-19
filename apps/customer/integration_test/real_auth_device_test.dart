@@ -1,16 +1,12 @@
 import 'package:customer/app.dart';
-import 'package:customer/core/api/api_client.dart';
-import 'package:customer/core/api/app_error.dart';
-import 'package:customer/core/config/app_config.dart';
 import 'package:customer/core/l10n/generated/app_localizations.dart';
-import 'package:customer/core/storage/app_storage.dart';
-import 'package:customer/features/auth/presentation/session_controller.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:resto_core/resto_core.dart';
 
 const _fixturePhone = '+994501234567';
 const _localOnlyOtp = '123456';

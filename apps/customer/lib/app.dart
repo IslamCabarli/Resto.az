@@ -1,11 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:resto_core/resto_core.dart';
 
 import 'core/l10n/generated/app_localizations.dart';
-import 'core/l10n/locale_controller.dart';
 import 'core/router/app_router.dart';
-import 'core/theme/app_theme.dart';
-import 'features/auth/presentation/session_controller.dart';
 import 'features/menu/presentation/cart_controller.dart';
 
 class RestoApp extends ConsumerWidget {

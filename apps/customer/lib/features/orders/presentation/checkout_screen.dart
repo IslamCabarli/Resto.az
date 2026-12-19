@@ -2,16 +2,14 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:resto_core/resto_core.dart';
 
-import '../../../core/api/app_error.dart';
 import '../../../core/l10n/error_message.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../auth/presentation/session_controller.dart';
 import '../../menu/domain/cart.dart';
 import '../../menu/presentation/cart_controller.dart';
 import '../../menu/presentation/cart_widgets.dart';
 import '../data/order_repository.dart';
-import '../domain/order.dart';
 import 'order_widgets.dart';
 
 final checkoutCouponsProvider = FutureProvider.autoDispose
