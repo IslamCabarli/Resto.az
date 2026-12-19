@@ -243,6 +243,16 @@ it sends only the token to the configured discovery API's table resolver.
 Debug builds also offer manual entry of a raw test token. Never publish a real
 QR, token, request query or screenshot containing one. See [Android evidence](verification/t10-qr-scan.md).
 
+## T12 — Checkout and order status
+
+Scan the table before checkout. From the cart choose Checkout and sign in if
+prompted. Review the notes and estimated amounts; optionally select one active
+coupon. After confirmation the receipt shows the server's frozen prices and
+final total. A created order is **not paid**. The app checks its status every
+five seconds while active, skipping slow requests and stopping at a terminal
+status. An uncertain submission is never retried automatically: check with the
+restaurant before submitting again. See [Android evidence](verification/t12-checkout.md).
+
 ## Git
 
 One feature per app/<topic> branch from develop; PRs into develop only. Do not edit
