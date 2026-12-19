@@ -14,11 +14,23 @@ dc() {
         --env-file "$conf" -p resto-staging -f infra/docker-compose.prod.yml "$@"
 }
 # Check resolved values in memory only. Never print compose config or DSNs.
-dc config --format json | python3 infra/staging/preflight.py
+flags=()
+case "${1:-}" in
+  deploy|reload-tls) flags+=(--verify-tls) ;;
+esac
+dc config --format json | python3 infra/staging/preflight.py "${flags[@]}"
 source infra/staging/backup.sh
 case "${1:-}" in
   backup) backup /var/backups/resto ;;
   check) dc exec -T monitor php /opt/resto/monitor.php --once ;;
+  reload-tls)
+    dc exec -T gateway nginx -t
+    dc exec -T gateway nginx -s reload
+    # Check a new connection after the graceful reload, not a reused session.
+    sleep 2
+    dc exec -T monitor php /opt/resto/monitor.php --once
+    echo 'Internal HTTPS passed. Verify the renewed leaf and expiry externally.'
+    ;;
   deploy)
     [ "$(git rev-parse origin/develop)" = "$ref" ] || { echo 'Update to the approved origin/develop commit first.' >&2; exit 1; }
     dc build api-a
@@ -34,5 +46,5 @@ case "${1:-}" in
     dc exec -T monitor php /opt/resto/monitor.php --once
     echo "Staging HTTPS internal check passed at $ref. Verify the external URL."
     ;;
-  *) echo 'Usage: bash infra/staging/ops.sh deploy|backup|check' >&2; exit 2 ;;
+  *) echo 'Usage: bash infra/staging/ops.sh deploy|backup|check|reload-tls' >&2; exit 2 ;;
 esac

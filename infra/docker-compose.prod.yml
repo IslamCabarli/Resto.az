@@ -10,7 +10,7 @@ x-runtime: &runtime
     APP_NAME: Resto
     APP_ENV: staging
     APP_DEBUG: 'false'
-    APP_URL: https://${STAGING_HOST:?set staging hostname}
+    APP_URL: https://${STAGING_HOST:?set staging IPv4 or hostname}
     APP_KEY: ${APP_KEY:?set unique Laravel key}
     APP_LOCALE: az
     APP_FALLBACK_LOCALE: az
@@ -38,6 +38,7 @@ x-runtime: &runtime
     REVERB_HOST: ${STAGING_HOST}
     REVERB_SCHEME: https
     REVERB_PORT: '9443'
+    REVERB_STAGING_GATEWAY: 'true'
     REVERB_SERVER_HOST: 0.0.0.0
     REVERB_SERVER_PORT: '8080'
     QR_BASE_URL: ${QR_BASE_URL:-}
@@ -114,8 +115,7 @@ services:
     image: nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
     restart: unless-stopped
     networks:
-      private:
-        aliases: ["${STAGING_HOST}"]
+      private: {}
       edge: {}
     environment:
       STAGING_HOST: ${STAGING_HOST}
