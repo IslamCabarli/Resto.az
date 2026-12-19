@@ -14,7 +14,7 @@ use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 final class StaffOrders
 {
-    public function __construct(private readonly OrderTransitions $transitions) {}
+    public function __construct(private readonly OrderTransitions $transitions, private readonly Loyalty $loyalty) {}
 
     // Recheck and hold both the account assignment and the matching pivot
     // through the transaction. Never derive restaurant or role from input.
@@ -58,6 +58,9 @@ final class StaffOrders
             $this->transitions->assertAllowed($order->status, $target, kitchen: $membership->role === RestaurantStaffRole::Kitchen);
             $order->status = $target;
             $order->saveOrFail();
+            if ($target === OrderStatus::Cancelled) {
+                $this->loyalty->synchronize($order->id);
+            }
 
             return $order->load('items');
         }, attempts: 3);

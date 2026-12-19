@@ -331,6 +331,7 @@ class AuthSessionTest extends TestCase
             '2026_12_19_000001_index_location_and_maintain_restaurant_budgets.php',
             '2026_12_19_000002_create_restaurant_reviews_table.php',
             '2026_12_19_000003_create_customer_orders.php',
+            '2026_12_19_000004_create_loyalty_progress.php',
         ]);
         foreach (array_reverse($catalogMigrations) as $dependent) {
             $dependent->down();
