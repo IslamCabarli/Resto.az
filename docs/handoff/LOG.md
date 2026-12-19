@@ -139,3 +139,8 @@
 - Nə edildi: OrderItem.note nullable cavab sahəsi, sifariş sorğularına 429 və tarixçənin səhifə xətasına 422 əlavə olundu. Köhnə sahələr saxlanıldı.
 - Necə yoxlandı: Əlavələri çıxardıqda əvvəlki sxemlə eynidir. Redocly 2.90.0 keçdi (28 xəbərdarlıq), Prism 26 HTTP və 6 metadata yoxlaması keçdi. Backend və Flutter mənbəyi lokal yoxlanmış #26 ilə eynidir.
 - Sərhəd: Mock real sifariş, məxfilik və qiymət sübutu deyil. Eyni seriyanın be/orders PR-i faktiki backend testlərini və DB sübutunu gətirir.
+
+## 2026-12-19 — T08 be/orders
+- Nə edildi: #27 contract, auth tələb edən sifariş yaratma, şəxsi tarixçə və detal, sabit məhsul qiyməti/adı, kuponun bir dəfə istifadəsi, 409 status qaydaları, reviews.order_id FK və limitlər.
+- Necə yoxlandı: 649 test/9122 assertion, Pint138, strict validate, iki audit, dev-stack, Flutter analyze/106 keçdi; disposable PG 23 HTTP (iki gözləyən sessiya, bir kupon → 201/422), primary yalnız yeni migration və 4 HTTP. docs/verification/T08_ORDERS.md.
+- Sərhəd: Primary müştəri məlumatı dəyişməyib. T08 yalnız checked develop merge ilə tamamlanır. T09 menyu/səbət, T12 checkout, T14 loyallıq, T15 ödənişdir.

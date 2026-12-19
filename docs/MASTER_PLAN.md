@@ -63,7 +63,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 - [x] T05 be/restaurants-menu
 - [x] T06 be/search-budget
 - [x] T07 app/use-real-backend
-- [ ] T08 be/orders
+- [x] T08 be/orders
 
 ### PHASE C (22-28 Dec): menu, cart, QR, staff, checkout
 
@@ -210,6 +210,8 @@ hid (pagination, filters, empty states, locale text); add API_BASE_URL instructi
 2026-12-19 contract/t08-order-fields: return the existing per-line note as an optional nullable OrderItem.note for the customer and kitchen. Document 429 on order creation/reads and 422 on invalid history pagination. No renamed fields or changes to prices, status transitions or payment routes.
 
 Scope: orders + order_items; POST /orders (validates every item belongs to the table's restaurant and is available, quantity >= 1, computes subtotal, discount, coupon (if coupon_id valid and owned by the user), total on the server; freezes unit prices; transaction), GET /orders (own, paginated), GET /orders/{id} (own only). Status state machine class (section 3) with a unit test for every allowed and forbidden transition. Done: tests: foreign-restaurant item rejected, unavailable item rejected, discount math, other user's order 404/403, stable totals if menu changes later.
+
+2026-12-19 T08 acceptance: [orders evidence](verification/T08_ORDERS.md). Coupon storage and single-use redemption at order creation are required here; T14 reuses this table and adds earning and loyalty, not a second redemption. T08 adds the order FK to reviews. Tests 649/9122, Pint138, Flutter106, real PostgreSQL/HTTP (23 isolated including concurrent coupon use; four primary checks). Effective only on checked develop merge.
 
 ### T09 app/menu-cart
 
