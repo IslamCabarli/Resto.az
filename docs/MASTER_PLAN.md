@@ -76,7 +76,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 
 - [x] T13 be/reviews + app/reviews-profile
 - [x] T14 be/coupons-loyalty
-- [ ] T15 be/payments-sandbox
+- [x] T15 be/payments-sandbox
 - [ ] T16 app/payments
 
 ### PHASE E (5-11 Jan): kitchen, split, admin
@@ -268,6 +268,8 @@ Scope: loyalty_progress, coupons; rules in section 3; GET /me/coupons, GET /me/l
 Scope: PaymentProvider interface (create session, verify webhook, refund), FakeProvider (sandbox). POST /orders/{id}/pay with required Idempotency-Key : creates the payment + session, returns PaymentSession ( client_payload : {"provider":"fake","session_id":"..."} ); same key returns the same response. POST /webhooks/payment : HMAC-verified, queued, idempotent; on success order created->paid, payment succeeded, loyalty hook, kitchen event (T17), payout row (T20). Dev-only endpoint POST /dev/payments/{session_id}/complete (only when APP_ENV is local or staging) that triggers the same internal path as the webhook. Document it in docs/api/dev-endpoints.md. A real provider is a later class implementing the
 
 interface (section 8). Done: tests: duplicate /pay with same key = one payment; duplicate webhook = one paid transition; bad signature rejected; paying another user's order forbidden; paying a non- created order => 409.
+
+2026-12-19 T15 acceptance: [sandbox verification](verification/T15_PAYMENTS.md) and [development endpoints](api/dev-endpoints.md). Test provider only. Two HTTP servers and real Redis workers verified duplicate session, payment and refund handling. T15 records the pending payout and reversal required by the payment transaction; T20 still owns reporting and reconciliation checks. PaymentSettled is the after-commit hook for T17, not a live broadcast. Effective on verified develop merge.
 
 ### T16 app/payments
 
