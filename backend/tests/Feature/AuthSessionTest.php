@@ -275,7 +275,10 @@ class AuthSessionTest extends TestCase
         $this->get('/')->assertOk();
         $this->get('/up')->assertOk();
         $this->getJson('/api/v1/health')->assertOk()->assertExactJson(['status' => 'ok']);
-        $this->getJson('/api/v1/restaurants')->assertNotFound();
+        $this->getJson('/api/v1/restaurants')->assertOk()->assertExactJson([
+            'data' => [], 'meta' => ['page' => 1, 'per_page' => 20, 'total' => 0],
+        ]);
+        $this->getJson('/api/v1/no-such-route')->assertNotFound();
     }
 
     public function test_logout_revokes_only_the_current_bearer_and_keeps_other_device_and_other_user_tokens(): void
@@ -325,6 +328,7 @@ class AuthSessionTest extends TestCase
             '2026_12_12_000002_create_restaurant_menu_tables.php',
             '2026_12_12_000003_create_restaurant_tables_and_staff.php',
             '2026_12_12_000004_add_restaurant_foreign_key_to_users_table.php',
+            '2026_12_19_000001_index_location_and_maintain_restaurant_budgets.php',
         ]);
         foreach (array_reverse($catalogMigrations) as $dependent) {
             $dependent->down();

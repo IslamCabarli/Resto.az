@@ -47,7 +47,7 @@ class RestaurantCatalogTest extends TestCase
         $restaurant = $this->restaurantFixture(['cover_image_url' => 'https://example.test/cover.jpg']);
         $cuisines = collect(['grill', 'azerbaijani'])->map(fn (string $code) => Cuisine::factory()->create(['code' => $code]));
         $restaurant->cuisines()->attach($cuisines->pluck('id')->all());
-        $item = $this->itemFixture($this->categoryFixture($restaurant));
+        $item = $this->itemFixture($this->categoryFixture($restaurant), ['price_minor' => 4321]);
         $this->discountFixture($restaurant, $item);
 
         $response = $this->getJson('/api/v1/restaurants/'.$restaurant->id)->assertOk();
@@ -67,7 +67,7 @@ class RestaurantCatalogTest extends TestCase
         $headers = $header === null ? [] : ['Accept-Language' => $header];
 
         $detail = $this->getJson('/api/v1/restaurants/'.$restaurant->id, $headers)->assertOk();
-        $this->assertRestaurantPayload($detail->json('data'), $restaurant, $locale);
+        $this->assertRestaurantPayload($detail->json('data'), $restaurant, $locale, budget: 1001);
         $detail->assertHeader('Content-Language', $locale);
         $this->getJson('/api/v1/restaurants/'.$restaurant->id.'/menu', $headers)->assertOk()->assertExactJson([
             'data' => [[
@@ -101,7 +101,7 @@ class RestaurantCatalogTest extends TestCase
         }
 
         $detail = $this->getJson('/api/v1/restaurants/'.$restaurant->id, ['Accept-Language' => $locale])->assertOk();
-        $this->assertRestaurantPayload($detail->json('data'), $restaurant);
+        $this->assertRestaurantPayload($detail->json('data'), $restaurant, budget: 1001);
         $detail->assertHeader('Content-Language', $locale);
         $this->getJson('/api/v1/restaurants/'.$restaurant->id.'/menu', ['Accept-Language' => $locale])->assertOk()
             ->assertJsonPath('data.0.name', 'Category az')

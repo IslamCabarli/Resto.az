@@ -26,7 +26,7 @@ class RestaurantResource extends ApiResource
             'reviews_count' => (int) $this->reviews_count,
             'has_discounts' => (bool) $this->has_discounts,
             'cover_image_url' => $this->cover_image_url,
-            'distance_m' => null,
+            'distance_m' => isset($this->distance_m) ? (int) round((float) $this->distance_m) : null,
         ];
     }
 }

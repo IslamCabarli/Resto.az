@@ -56,12 +56,23 @@ final class RestaurantCatalog
 
     private function restaurantAt(string $id, CarbonInterface $at): Restaurant
     {
-        return Restaurant::query()->active()->with(['translations', 'cuisines'])
-            ->withExists([
-                'discounts as has_discounts' => fn (Builder $query) => $this->pricing->activeDiscounts($query, $at)
-                    ->whereHas('menuItem.category', fn (Builder $category) => $category
-                        ->whereColumn('menu_categories.restaurant_id', 'discounts.restaurant_id')),
-            ])->findOrFail($id);
+        return $this->publicQuery($at)->findOrFail($id);
+    }
+
+    public function publicQuery(CarbonInterface $at, ?bool $discount = null): Builder
+    {
+        $valid = fn (Builder $query) => $this->pricing->activeDiscounts($query, $at)
+            ->whereHas('menuItem.category', fn (Builder $category) => $category
+                ->whereColumn('menu_categories.restaurant_id', 'discounts.restaurant_id'));
+
+        $query = Restaurant::query()->active()->with(['translations', 'cuisines'])
+            ->withExists(['discounts as has_discounts' => $valid]);
+
+        return match ($discount) {
+            true => $query->whereHas('discounts', $valid),
+            false => $query->whereDoesntHave('discounts', $valid),
+            null => $query,
+        };
     }
 
     private function validId(string $id): string

@@ -55,7 +55,7 @@ class TableResolveTest extends TestCase
         $this->assertTrue($response->headers->hasCacheControlDirective('no-store'));
         $this->assertSame(['data'], array_keys($response->json()));
         $this->assertSame(['restaurant', 'table'], array_keys($response->json('data')));
-        $this->assertRestaurantPayload($response->json('data.restaurant'), $restaurant, hasDiscounts: true);
+        $this->assertRestaurantPayload($response->json('data.restaurant'), $restaurant, hasDiscounts: true, budget: 0);
         $this->assertSame(['id', 'number'], array_keys($response->json('data.table')));
         $this->assertSame(['id' => $table->id, 'number' => 7], $response->json('data.table'));
         $this->assertFalse(str_contains($response->getContent(), $table->qr_token));
