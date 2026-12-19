@@ -39,6 +39,12 @@ assert.equal(orderItem.properties.note.nullable, true);
 assert.ok(!orderItem.required?.includes('note'));
 console.log('PASS contract metadata: optional order item note and order errors');
 
+const broadcast = contract.paths['/broadcasting/auth'];
+assert.equal(broadcast.servers[0].url, '/');
+assert.deepEqual(broadcast.post.security, [{bearerAuth: []}]);
+assert.deepEqual(Object.keys(broadcast.post.responses), ['200', '401', '403', '422', '429', '503']);
+assert.deepEqual(broadcast.post.requestBody.content['application/json'].schema.required, ['socket_id', 'channel_name']);
+console.log('PASS contract metadata: root kitchen authorization, not a WebSocket subscription');
 const staffList = contract.paths['/staff/orders'].get;
 const staffUpdate = contract.paths['/staff/orders/{orderId}/status'].patch;
 for (const operation of [staffList, staffUpdate]) {
@@ -104,6 +110,8 @@ const cases = [
   ['POST', '/dev/payments/80be8600-f9ce-4394-97da-635c33363c40/complete', 202],
   ['GET', '/me/coupons', 200],
   ['GET', '/me/loyalty', 200],
+  ['POST', '/broadcasting/auth', 200, {socket_id: '123.456', channel_name: 'private-restaurant.1.orders'}],
+  ['POST', '/broadcasting/auth', 422, {socket_id: 'bad', channel_name: 'public'}],
   ['GET', '/staff/orders', 200],
   ['GET', '/staff/orders?status=paid', 200],
   ['GET', '/staff/orders?status=unknown', 422],
@@ -132,7 +140,8 @@ for (const [method, path, status, body] of cases) {
   // Shape only: Prism cannot check HMAC or simulate an actual paid transition.
   if (path === '/webhooks/payment') headers['X-Payment-Signature'] = '0'.repeat(64);
   else if (path !== '/health') headers.Authorization = 'Bearer mock-token';
-  const response = await fetch(`${base}${path}`, {
+  const url = path === '/broadcasting/auth' ? new URL(path, base) : base + path;
+  const response = await fetch(url, {
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -150,6 +159,9 @@ for (const [method, path, status, body] of cases) {
       assert.ok(json.errors !== null && typeof json.errors === 'object' && !Array.isArray(json.errors));
     } else if (status === 202) {
       assert.equal(json.data.accepted, true);
+    } else if (path === '/broadcasting/auth') {
+      assert.deepEqual(Object.keys(json), ['auth']);
+      assert.equal(typeof json.auth, 'string');
     } else if (path === '/health') {
       assert.deepEqual(json, { status: 'ok' });
     } else if (path === '/auth/otp/verify') {
@@ -164,4 +176,4 @@ for (const [method, path, status, body] of cases) {
   }
   console.log(`PASS ${method} ${path} -> ${status}`);
 }
-console.log(`Passed ${cases.length} HTTP mock checks and 8 contract metadata checks. Prism is stateless, not a backend.`);
+console.log(`Passed ${cases.length} HTTP mock checks and 9 contract metadata checks. Prism is stateless, not a backend.`);

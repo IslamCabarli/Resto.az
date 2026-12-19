@@ -9,9 +9,11 @@ const prism = Bun.spawn([process.execPath, 'x', '@stoplight/prism-cli@5.14.2',
 const server = Bun.serve({hostname: '127.0.0.1', port: 4010,
   async fetch(request) {
     const url = new URL(request.url);
-    if (!url.pathname.startsWith('/api/v1/')) return new Response(null, {status: 404});
+    const broadcast = url.pathname === '/broadcasting/auth';
+    if (!broadcast && !url.pathname.startsWith('/api/v1/')) return new Response(null, {status: 404});
+    if (url.pathname === '/api/v1/broadcasting/auth') return new Response(null, {status: 404});
     url.hostname = '127.0.0.1'; url.port = '4011';
-    url.pathname = url.pathname.slice('/api/v1'.length);
+    if (!broadcast) url.pathname = url.pathname.slice('/api/v1'.length);
     try { return await fetch(new Request(url, request)); }
     catch { return Response.json({code: 'mock_unavailable', message: 'Prism is starting'}, {status: 503}); }
   },

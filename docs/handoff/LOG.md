@@ -204,3 +204,8 @@
 - Nə edildi: Sifarişdən ödənişə keçid, mobil cüzdanın qeyri-aktiv düyməsi, debug simulyasiyası, etibarlı təkrar cəhd və server təsdiqinin izlənməsi.
 - Necə yoxlandı: Android API36, PostgreSQL, Redis — itmiş cavabdan sonra eyni açar, sürətli toxunuşlarda bir ödəniş, 2002 qəpik. Flutter analyze/229, backend 771/10658, Pint163, validate, iki audit və dev-stack. apps/customer/verification/t16-sandbox-payments.md.
 - Sərhəd: Yoxlanmış develop merge ilə tamamlanır. Real cüzdan, bank və iOS sınağı yoxdur. Növbəti T17 mətbəx kanalıdır.
+
+## 2026-12-19 — T17 contract/t17-broadcast-auth
+- Nə edildi: Mətbəxin özəl kanalı üçün kök POST /broadcasting/auth, bearer, socket_id, channel_name və birbaşa auth cavabı. Mövcud /api/v1 əməliyyatları dəyişməyib.
+- Necə yoxlandı: Əvvəlki müqavilə semantik olaraq saxlanıb. Redocly 2.90.0 keçdi (28 xəbərdarlıq), Prism və ayrıca lokal keçid ilə 36 HTTP + 9 metadata. Backend 771/10658, Pint163, validate, iki audit, stack, Flutter analyze/229.
+- Sərhəd: Mock yalnız formatı yoxlayır. T17 hələ açıqdır; Reverb, əməli icazə və hadisələr be/realtime-kitchen PR-ında yoxlanacaq.

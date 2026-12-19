@@ -277,6 +277,8 @@ Scope: payment screen: Google Pay (Android) / Apple Pay (iOS) button via the pay
 
 2026-12-19 T16 acceptance: [customer payment verification](../apps/customer/verification/t16-sandbox-payments.md). On Android a deliberate lost response, double taps and one explicit retry produced one paid sandbox order through Redis and a confirmed GET. Native pay buttons are inactive previews, not live wallet wiring. Effective on verified develop merge.
 
+2026-12-19 contract/t17-broadcast-auth: document the staff-only HTTP handshake POST /broadcasting/auth at the server root, with Sanctum bearer, socket_id and channel_name. The top-level auth response is required by the Pusher protocol. Existing /api/v1 endpoints are unchanged. WebSocket frames remain outside REST; T17 must exercise a real subscription and refusal.
+
 ### T17 be/realtime-kitchen
 
 Scope: Laravel Reverb; private channel restaurant.{id}.orders (authorization: only that restaurant's staff); events OrderCreated (when paid) and OrderStatusChanged; write docs/api/realtime.md (channel, auth endpoint /broadcasting/auth with Sanctum bearer, event payloads = Order resource). Done: a test script/client receives an event when an order becomes paid; unauthorized subscription is refused.
