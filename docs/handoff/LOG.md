@@ -209,3 +209,8 @@
 - Nə edildi: Mətbəxin özəl kanalı üçün kök POST /broadcasting/auth, bearer, socket_id, channel_name və birbaşa auth cavabı. Mövcud /api/v1 əməliyyatları dəyişməyib.
 - Necə yoxlandı: Əvvəlki müqavilə semantik olaraq saxlanıb. Redocly 2.90.0 keçdi (28 xəbərdarlıq), Prism və ayrıca lokal keçid ilə 36 HTTP + 9 metadata. Backend 771/10658, Pint163, validate, iki audit, stack, Flutter analyze/229.
 - Sərhəd: Mock yalnız formatı yoxlayır. T17 hələ açıqdır; Reverb, əməli icazə və hadisələr be/realtime-kitchen PR-ında yoxlanacaq.
+
+## 2026-12-19 — T17 be/realtime-kitchen
+- Nə edildi: Reverb, özəl restoran kanalı, əməkdaş icazəsi, tranzaksiyadan sonra şifrəli növbə, ödəniş və status hadisələri. PHP imicinə pcntl əlavə edildi.
+- Necə yoxlandı: İki PostgreSQL/Redis/Reverb sınağı, hərəsində 15 HTTP, iki restoran, icazəsiz abunə rədd edildi. Backend 784/10852, Pint172, validate, auditlər və stack, Flutter analyze/229. docs/verification/T17_REALTIME.md.
+- Sərhəd: Yoxlanmış develop merge ilə tamamlanır. Mövcud açıq bağlantının dərhal ləğvi, istehsal mühiti və T19 planşet gecikməsi təsdiqlənməyib.

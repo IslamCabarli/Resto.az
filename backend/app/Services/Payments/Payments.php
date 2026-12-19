@@ -5,6 +5,7 @@ namespace App\Services\Payments;
 use App\Enums\OrderStatus;
 use App\Events\PaymentSettled;
 use App\Jobs\ApplyPaymentNotice;
+use App\Jobs\PublishKitchenOrder;
 use App\Models\Order;
 use App\Models\User;
 use App\Services\Orders\Loyalty;
@@ -116,7 +117,10 @@ final class Payments
             $this->loyalty->synchronize($order->id);
             $this->ledger->record($order, $paymentId);
             if ($target === OrderStatus::Paid) {
-                event(new PaymentSettled($order->id, $paymentId));
+                event(new PaymentSettled(clone $order, $paymentId));
+            } else {
+                $snapshot = clone $order;
+                DB::afterCommit(static fn () => PublishKitchenOrder::enqueue($snapshot));
             }
         }, attempts: 3);
     }

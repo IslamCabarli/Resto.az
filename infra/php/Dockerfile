@@ -6,6 +6,9 @@ RUN apt-get update \
     && docker-php-ext-install -j"$(nproc)" pdo_pgsql pgsql \
     && rm -rf /var/lib/apt/lists/*
 
+# Laravel Reverb's CLI server requires POSIX signal handling.
+RUN docker-php-ext-install pcntl
+
 COPY --from=composer:2.11.3 /usr/bin/composer /usr/local/bin/composer
 
 RUN groupadd --gid 1000 resto \

@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Events\PaymentSettled;
+use App\Jobs\PublishKitchenOrder;
 use App\Models\Order;
 use App\Models\User;
 use App\Policies\OrderPolicy;
@@ -13,6 +15,7 @@ use App\Services\Sms\SmsSender;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Http\Middleware\TrimStrings;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -49,6 +52,11 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Order::class, OrderPolicy::class);
+        Gate::define('kitchen-orders', [OrderPolicy::class, 'subscribe']);
+        RateLimiter::for('kitchen-channel', fn (Request $request) => Limit::perMinute(60)->by($request->user()->id));
+        Event::listen(PaymentSettled::class, static function (PaymentSettled $event): void {
+            PublishKitchenOrder::enqueue($event->order);
+        });
         RateLimiter::for('staff-order-read', fn (Request $request) => Limit::perMinute(120)->by($request->user()->id));
         RateLimiter::for('staff-order-update', fn (Request $request) => Limit::perMinute(60)->by($request->user()->id));
         RateLimiter::for('payment-open', fn (Request $request) => Limit::perMinute(20)->by($request->user()->id));
