@@ -9,6 +9,7 @@ import '../../features/menu/presentation/cart_screen.dart';
 import '../../features/orders/presentation/checkout_screen.dart';
 import '../../features/orders/presentation/order_screen.dart';
 import '../../features/orders/presentation/history_screen.dart';
+import '../../features/payments/presentation/payment_screen.dart';
 import '../../features/qr/presentation/scan_screen.dart';
 import '../../features/shell/presentation/home_screen.dart';
 import '../../features/restaurants/presentation/restaurant_detail_screen.dart';
@@ -59,7 +60,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/payment',
         name: 'payment',
-        builder: (_, _) => PlaceholderScreen(title: (l) => l.payment),
+        builder: (_, state) => PaymentScreen(initial: state.extra),
       ),
       GoRoute(
         path: '/orders',

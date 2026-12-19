@@ -151,6 +151,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get orderStatus => 'Статус заказа';
 
   @override
+  String get walletUnavailable =>
+      'Оплата через мобильный кошелёк пока недоступна.';
+
+  @override
+  String get simulationInfo => 'Тестовый режим. Деньги не спишутся.';
+
+  @override
+  String get simulatePayment => 'Имитировать оплату';
+
+  @override
+  String get paymentSending => 'Отправка запроса…';
+
+  @override
+  String get paymentPending => 'Ждём подтверждения оплаты.';
+
+  @override
   String get loyaltyError => 'Не удалось загрузить прогресс до купона.';
 
   @override

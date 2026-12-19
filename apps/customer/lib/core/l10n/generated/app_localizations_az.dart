@@ -150,6 +150,21 @@ class AppLocalizationsAz extends AppLocalizations {
   String get orderStatus => 'Sifarişin vəziyyəti';
 
   @override
+  String get walletUnavailable => 'Hazırda mobil cüzdanla ödəniş mümkün deyil.';
+
+  @override
+  String get simulationInfo => 'Sınaq rejimi. Hesabınızdan pul çıxılmayacaq.';
+
+  @override
+  String get simulatePayment => 'Ödənişi sınaqdan keçir';
+
+  @override
+  String get paymentSending => 'Sorğu göndərilir…';
+
+  @override
+  String get paymentPending => 'Ödənişin təsdiqini gözləyirik.';
+
+  @override
   String get loyaltyError => 'Kupon sayğacını yükləmək mümkün olmadı.';
 
   @override
