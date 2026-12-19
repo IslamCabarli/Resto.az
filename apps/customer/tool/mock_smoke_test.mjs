@@ -39,6 +39,18 @@ assert.equal(orderItem.properties.note.nullable, true);
 assert.ok(!orderItem.required?.includes('note'));
 console.log('PASS contract metadata: optional order item note and order errors');
 
+const staffList = contract.paths['/staff/orders'].get;
+const staffUpdate = contract.paths['/staff/orders/{orderId}/status'].patch;
+for (const operation of [staffList, staffUpdate]) {
+  assert.equal(operation.responses['401'].$ref, '#/components/responses/Unauthorized');
+  assert.equal(operation.responses['422'].$ref, '#/components/responses/ValidationError');
+  assert.equal(operation.responses['429'].content['application/json'].schema.$ref, '#/components/schemas/Error');
+}
+assert.equal(staffUpdate.responses['404'].$ref, '#/components/responses/NotFound');
+assert.deepEqual(staffUpdate.requestBody.content['application/json'].schema.properties.status.enum,
+  ['accepted', 'preparing', 'ready', 'served', 'cancelled']);
+console.log('PASS contract metadata: staff order errors and allowed targets');
+
 function checkRestaurantCover(restaurant) {
   assert.ok(Object.hasOwn(restaurant, 'cover_image_url'));
   assert.ok(restaurant.cover_image_url === null || typeof restaurant.cover_image_url === 'string');
@@ -72,6 +84,9 @@ const cases = [
   ['GET', '/me/coupons', 200],
   ['GET', '/me/loyalty', 200],
   ['GET', '/staff/orders', 200],
+  ['GET', '/staff/orders?status=paid', 200],
+  ['GET', '/staff/orders?status=unknown', 422],
+  ['PATCH', '/staff/orders/101/status', 422, { status: 'unknown' }],
   ['PATCH', '/staff/orders/101/status', 200, { status: 'accepted' }],
   ['POST', '/auth/otp/request', 422, {}],
 ];
@@ -124,4 +139,4 @@ for (const [method, path, status, body] of cases) {
   }
   console.log(`PASS ${method} ${path} -> ${status}`);
 }
-console.log(`Passed ${cases.length} HTTP mock checks and 6 contract metadata checks. Prism is stateless, not a backend.`);
+console.log(`Passed ${cases.length} HTTP mock checks and 7 contract metadata checks. Prism is stateless, not a backend.`);

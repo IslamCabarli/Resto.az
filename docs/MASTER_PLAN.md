@@ -231,6 +231,8 @@ Scope: mobile_scanner, camera permission flow, parse https://<QR_HOST>/t/<token>
 
 ### T11 be/staff-orders
 
+2026-12-19 contract/t11-staff-errors: document 422/429 on both staff order operations plus 401/404 on status updates. No change to the five permitted PATCH targets. Unknown status data is malformed (422); known but prohibited state changes are conflicts (409). The backend PR in this series must prove role and restaurant boundaries. This contract does not complete T11.
+
 Scope: staff role checks; GET /staff/orders?status= (only the staff member's restaurant), PATCH /staff/orders/{id}/status (allowed transitions only; kitchen cannot set paid / refunded ). Done: tests: staff of restaurant A cannot read or change restaurant B's orders,
 
 forbidden transitions return 409, guests get 403.
