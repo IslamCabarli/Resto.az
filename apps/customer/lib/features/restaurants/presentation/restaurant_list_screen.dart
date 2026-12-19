@@ -58,12 +58,25 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
   }
 
   Future<void> _filters() async {
+    // Include real cuisine codes (including LOCAL demo codes), without
+    // losing the selected filter when a query returns an empty page.
+    final cuisines = ref
+        .read(restaurantListProvider)
+        .asData
+        ?.value
+        .page
+        .items
+        .expand((restaurant) => restaurant.cuisines)
+        .where((code) => code.trim().isNotEmpty)
+        .toSet();
     final result = await showModalBottomSheet<RestaurantFilterSelection>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) =>
-          RestaurantFiltersSheet(filters: ref.read(restaurantFiltersProvider)),
+      builder: (_) => RestaurantFiltersSheet(
+        filters: ref.read(restaurantFiltersProvider),
+        cuisineCodes: cuisines ?? const {},
+      ),
     );
     if (result != null && mounted) {
       // Neither a pending search nor a completed location lookup belongs to

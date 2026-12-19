@@ -129,3 +129,8 @@
 - Nə edildi: Mövcud public GET reviews aktiv restoran üzrə yalnız 5 açıq sahəni ən yeni tarix və ID sırası ilə qaytarır. Yeni cədvəl və indekslər, FormRequest və 404/422 testləri əlavə edildi.
 - Necə yoxlandı: 486 test/8472 assertion, Pint125, strict validate, dev-stack, Flutter analyze/103 keçdi. Packagist timeout-dan sonra hər iki uncached audit keçdi. Disposable PG rollback/reapply + 12 HTTP və primary LOCAL yalnız yeni migration + 10 HTTP keçdi; köhnə sətirlər qorundu.
 - Sərhəd: Primary rəylər boşdur; test rəyləri yalnız izolə olunmuş bazadadır. Order FK T08-də, yazma və served-order qaydaları T13-dədir. T07 mobil qəbul hələ ayrıdır.
+
+## 2026-12-19 — T07 app/use-real-backend
+- Nə edildi: Real API-ni standart işəsalma yolu kimi sənədləşdirdik, seçimlərə real mətbəx kodlarını və üç dildə demo adını əlavə etdik. #25 public review GET asılılığı birləşdi; debug mock yalnız explicit override ilədir.
+- Necə yoxlandı: API36 Android emulatorunda real 5 restoran, AZ/EN/RU, boş axtarış, kombinə filtr→2, səhifə 1/2, detail, boş rəylər, Maps və Waze→Chrome handoff keçdi. Flutter analyze/106, backend486/8472, Pint125, strict validate, iki audit və dev-stack keçdi.
+- Sərhəd: Chrome first-run göründü, native Waze və iOS təsdiqlənməyib. Normal main bərpa edildi. T07 yalnız checked develop merge ilə tamamlanır. Növbəti T08: orders və reviews.order_id FK.

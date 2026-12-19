@@ -6,6 +6,7 @@ import '../domain/restaurant_filters.dart';
 
 String cuisineLabel(AppLocalizations l, String code) => switch (code) {
   'azerbaijani' => l.cuisineAzerbaijani,
+  'demo-azerbaijani' => l.cuisineDemoAzerbaijani,
   'grill' => l.cuisineGrill,
   _ => code,
 };
@@ -46,8 +47,13 @@ class RestaurantFilterSelection {
 }
 
 class RestaurantFiltersSheet extends StatefulWidget {
-  const RestaurantFiltersSheet({super.key, required this.filters});
+  const RestaurantFiltersSheet({
+    super.key,
+    required this.filters,
+    this.cuisineCodes = const {},
+  });
   final RestaurantFilters filters;
+  final Set<String> cuisineCodes;
   @override
   State<RestaurantFiltersSheet> createState() => _RestaurantFiltersSheetState();
 }
@@ -187,7 +193,12 @@ class _RestaurantFiltersSheetState extends State<RestaurantFiltersSheet> {
                       selected: _cuisine == null,
                       onSelected: (_) => setState(() => _cuisine = null),
                     ),
-                    for (final code in ['azerbaijani', 'grill'])
+                    for (final code in <String>{
+                      'azerbaijani',
+                      'grill',
+                      ...widget.cuisineCodes,
+                      ?widget.filters.cuisine,
+                    })
                       ChoiceChip(
                         label: Text(cuisineLabel(l, code)),
                         selected: _cuisine == code,

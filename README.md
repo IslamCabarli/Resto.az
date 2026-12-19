@@ -12,7 +12,7 @@ Bakı restoranları üçün mobil QR-menyu, sifariş və ödəniş layihəsi. M�
 - `docs/api/openapi.yaml` — API kontraktı; dəyişiklik yalnız ayrıca `contract/<topic>` PR seriyası ilə.
 - `docs/design/` — vizual istinad maketləri; gələcək ekranın PNG-si onun implementasiyası deyil.
 - `docs/handoff/LOG.md` — hər PR üçün üçsətirlik iş jurnalı.
-- `apps/customer/` — mövcud Flutter müştəri tətbiqi; real auth T03, restoran backend keçidi T07-dədir.
+- `apps/customer/` — mövcud Flutter müştəri tətbiqi; T03 real auth, T07 real restoranlar. Lokal işə salmaq üçün [app təlimatı](apps/customer/README.md).
 - `apps/restaurant/` — mətbəx tablet tətbiqi üçün yer (T19).
 - `packages/` — paylaşılmış Flutter kodu (T18).
 
@@ -29,6 +29,10 @@ Bakı restoranları üçün mobil QR-menyu, sifariş və ödəniş layihəsi. M�
 [PR #18](https://github.com/IslamCabarli/Resto.az/pull/18) üçün faktiki [RED run](https://github.com/IslamCabarli/Resto.az/actions/runs/48960312259) və müvəqqəti test silinəndən sonrakı [GREEN run](https://github.com/IslamCabarli/Resto.az/actions/runs/48960630904) var. Hər iki hosted job yaşıl keçib: backend **225 test / 3587 assertion**, Pint 70, strict Composer validate və istisnasız iki audit; Flutter analyze və **103 test**. PostgreSQL/PostGIS migration + DB-health smoke ayrıca real servisdədir; 225 testin SQLite izolyasiya qoruyucuları dəyişməyib.
 
 Workflow `develop` PR-ları və `develop` push-larında işləyir, token yalnız `contents: read`-dir; action SHA-ları, Composer 2.11.3 və Flutter 3.50.1 arxiv checksum-u pinlənib. Host `.env`/açar/DB və telefon dəyişmir, production secret/deploy/native CI testi yoxdur. Yekun docs head-i də yaşıl yoxlanıb #18 yalnız `develop`-a merge ediləndə T04 formal tamamlanır. Ətraflı sübut və sərhədlər: [T04 verification](docs/verification/T04_CI.md).
+
+## T07 — Real restoran məlumatları
+
+Standart Android emulator ünvanı `http://10.0.2.2:8000/api/v1`-dir. Real siyahı, detallar və rəylər üçün `DISCOVERY_API_BASE_URL` verməyin; yalnız istəyə bağlı debug mock üçündür. [Android yoxlaması və məhdudiyyətlər](apps/customer/verification/t07-real-discovery.md).
 
 ## T06 — Restoran axtarışı və büdcə
 

@@ -8,15 +8,23 @@ Android/iOS only. Flutter 3.50.1 stable, Dart 3.14.0. Application ID: az.resto.c
 
 **Physical Samsung SM-S9480 / Android 16 API 36: PASS.** Real LOCAL API login, secure-storage restoration after process death, server logout/old-token 401, signed-out restart and invalid-session cleanup passed on the SAME installed APK. Normal `lib/main.dart` was restored afterward. Local analyze is clean and **103 tests** pass, including the native-fixture focus regression. Unit/static review and actual phone results are distinct; full evidence and limits are in [verification/t03-real-auth.md](verification/t03-real-auth.md).
 
-## Run
+## Run — T07 real discovery
 
-From this directory (apps/customer):
+Start the LOCAL Docker backend as documented in the [root README](../../README.md). Apply pending migrations on the intended local development database. Use the fictional demo seeder on a clean LOCAL setup, not as a reset. Verify health on host port 8000. From this directory (apps/customer), use your current emulator ID from `flutter devices`:
 
 ```sh
-flutter pub get
+flutter pub get --enforce-lockfile
 flutter gen-l10n
-flutter analyze
-flutter test
+flutter analyze --no-pub
+flutter test --no-pub
+flutter run -d emulator-5562 --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
+```
+
+Omit DISCOVERY_API_BASE_URL for real list, detail and review reads. A normal debug run already defaults to the URL above. Use a fresh build to change compile-time defines. See [Android and API evidence](verification/t07-real-discovery.md).
+
+### Optional: debug mock discovery only
+
+```sh
 bun tool/start_mock.mjs
 ```
 
@@ -41,10 +49,8 @@ in the T03 command above.
 `API_BASE_URL` now defaults to the real local backend,
 `http://10.0.2.2:8000/api/v1`. Without `DISCOVERY_API_BASE_URL`, discovery uses that
 same main URL, with no automatic fallback after a network/server error. The
-optional discovery override is an explicit **DEVELOPMENT-ONLY, debug-only** bridge
-until T07 moves restaurants to the real backend; it is rejected in profile and
-release builds, even if it is an HTTPS URL. Do not switch the restaurant backend
-for T03. Release builds still reject any non-HTTPS main API URL.
+optional discovery override is explicit and **debug-only**. Profile and release
+reject it even with HTTPS. Release also rejects non-HTTPS main API URLs.
 
 Discovery list/detail/reviews use a separate public Dio/API provider. It never
 reads secure token storage and strips Authorization/cookie headers even if a
@@ -54,10 +60,10 @@ shared with the public client. OTP, /me and logout always use the main API.
 
 Android emulator 10.0.2.2 means the host computer. A physical phone can use a
 suitable HTTPS development server, or DEBUG-only local USB transport: target the
-confirmed device with `adb -s "$ANDROID_SERIAL" reverse tcp:8000 tcp:8000` and
-`reverse tcp:4010 tcp:4010`, then explicitly build with main
-`http://127.0.0.1:8000/api/v1` and discovery `http://127.0.0.1:4010/api/v1`.
-Keep USB and both local services available; host listeners remain loopback-only.
+confirmed device with `adb -s "$ANDROID_SERIAL" reverse tcp:8000 tcp:8000`,
+then build with `--dart-define=API_BASE_URL=http://127.0.0.1:8000/api/v1`.
+Do not set the discovery override for a real run. Only mock mode needs the
+additional 4010 reverse and explicit mock URL. Keep host listeners loopback-only.
 Both settings require strict absolute HTTP(S) URLs without user info, query or
 fragment. Cleartext is debug-manifest-only; release still requires HTTPS.
 
@@ -186,7 +192,7 @@ flutter drive --driver=test_driver/integration_test.dart --target=integration_te
 See `verification/week2-list-results.md` and `verification/restaurants-*.png` for
 actual emulator evidence and limitations. Prism does NOT really search/filter or
 paginate: its repeated page-1 response is detected and shown as a retry error.
-Multi-page behavior is covered by test fakes until the backend is available.
+T07 also checks separate pages against real HTTP with per_page=2.
 
 ### Restaurant detail (separate Week 2 PR)
 
