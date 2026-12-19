@@ -205,6 +205,66 @@ final class PaymentTest extends TestCase
         $this->assertDatabaseHas('payouts', ['gross_minor' => 3333, 'commission_minor' => 166, 'restaurant_minor' => 3167, 'coupon_minor' => 500, 'status' => 'reversed']);
     }
 
+    public function test_summary_offsets_refunds_on_their_posting_day_and_keeps_the_original(): void
+    {
+        $body = $this->notice();
+        $this->send($body)->assertStatus(202);
+        DB::table('payouts')->update(['status' => 'settled']);
+        $this->send(['status' => 'refunded'] + $body)->assertStatus(202);
+        $this->send(['status' => 'refunded'] + $body)->assertStatus(202);
+        $this->send($this->notice($this->place(3000, 0)))->assertStatus(202);
+        DB::table('payouts')->where('status', 'settled')->update(['created_at' => '2026-12-18 20:00:00']);
+        DB::table('payouts')->where('status', 'reversed')->update(['created_at' => '2026-12-19 19:59:59.999999']);
+        $args = ['restaurant' => (string) $this->order->restaurant_id];
+        $before = DB::table('payouts')->orderBy('id')->get();
+        $zero = 'net entries=0 gross_minor=0 commission_minor=0 restaurant_minor=0 coupon_minor=0 customer_minor=0 platform_minor=0';
+        $this->artisan('payouts:summary', $args + ['--from' => '2026-12-19', '--to' => '2026-12-19'])
+            ->expectsOutput('restaurant_id='.$args['restaurant'].' period=2026-12-19..2026-12-19 timezone=Asia/Baku currency=AZN unit=qepik')
+            ->expectsOutput('originals entries=1 gross_minor=3333 commission_minor=166 restaurant_minor=3167 coupon_minor=500 customer_minor=2833 platform_minor=-334')
+            ->expectsOutput('reversals entries=1 gross_minor=3333 commission_minor=166 restaurant_minor=3167 coupon_minor=500 customer_minor=2833 platform_minor=-334')
+            ->expectsOutput($zero)->assertSuccessful();
+        $this->artisan('payouts:summary', $args)->expectsOutput($zero)->assertSuccessful();
+        $this->assertEquals($before, DB::table('payouts')->orderBy('id')->get());
+
+        DB::table('payouts')->where('status', 'reversed')->update(['created_at' => '2026-12-19 20:00:00']);
+        $this->artisan('payouts:summary', $args + ['--from' => '2026-12-19', '--to' => '2026-12-19'])
+            ->expectsOutput('net entries=1 gross_minor=3333 commission_minor=166 restaurant_minor=3167 coupon_minor=500 customer_minor=2833 platform_minor=-334')->assertSuccessful();
+        $this->artisan('payouts:summary', $args + ['--from' => '2026-12-20', '--to' => '2026-12-20'])
+            ->expectsOutput('net entries=-1 gross_minor=-3333 commission_minor=-166 restaurant_minor=-3167 coupon_minor=-500 customer_minor=-2833 platform_minor=334')->assertSuccessful();
+        $this->artisan('payouts:summary', $args + ['--from' => '2026-12-19', '--to' => '2026-12-20'])
+            ->expectsOutput($zero)->assertSuccessful();
+        $this->artisan('payouts:summary', $args + ['--from' => '2024-02-29', '--to' => '2024-02-29'])
+            ->expectsOutput($zero)->assertSuccessful();
+    }
+
+    public function test_summary_sums_stored_fees_not_five_percent_of_the_period(): void
+    {
+        $args = ['restaurant' => (string) $this->order->restaurant_id];
+        $this->artisan('payouts:summary', $args)->expectsOutputToContain('net entries=0 gross_minor=0')->assertSuccessful();
+        $this->send($this->notice())->assertStatus(202);
+        $table = DB::table('tables')->where('restaurant_id', $this->order->restaurant_id)->first();
+        $item = $this->order->items()->firstOrFail()->menu_item_id;
+        DB::table('menu_items')->where('id', $item)->update(['price_minor' => 7]);
+        $other = app(CreateOrder::class)->execute($this->buyer, ['table_id' => $table->id, 'items' => [['menu_item_id' => $item, 'quantity' => 1]]], 'az');
+        $this->send($this->notice($other))->assertStatus(202);
+        $this->artisan('payouts:summary', $args)
+            ->expectsOutput('net entries=2 gross_minor=3340 commission_minor=166 restaurant_minor=3174 coupon_minor=500 customer_minor=2840 platform_minor=-334')->assertSuccessful();
+        DB::table('payouts')->where('gross_minor', 7)->update(['commission_minor' => 1, 'restaurant_minor' => 6]);
+        $this->artisan('payouts:summary', $args)->doesntExpectOutputToContain('gross_minor=')->assertFailed();
+    }
+
+    public function test_summary_rejects_ambiguous_restaurants_or_dates_instead_of_reporting_all_time(): void
+    {
+        foreach (['0', '01', '1e3', ' 1', '9223372036854775808'] as $id) {
+            $this->artisan('payouts:summary', ['restaurant' => $id])->assertExitCode(2);
+        }
+        $this->artisan('payouts:summary', ['restaurant' => '9223372036854775807'])->expectsOutput('Restaurant not found.')->assertFailed();
+        foreach ([['--from' => '2026-01-01'], ['--to' => '2026-01-01'], ['--from' => '2026-02-29', '--to' => '2026-04-01'], ['--from' => '2026-01-02', '--to' => '2026-01-01'], ['--from' => '2026-1-01', '--to' => '2026-01-01']] as $range) {
+            $this->artisan('payouts:summary', ['restaurant' => (string) $this->order->restaurant_id] + $range)
+                ->doesntExpectOutputToContain('gross_minor=')->assertExitCode(2);
+        }
+    }
+
     public static function amounts(): array
     {
         return [[1, 0, 0], [3000, 0, 150], [3333, 500, 166], [500, 500, 25]];
@@ -220,6 +280,9 @@ final class PaymentTest extends TestCase
         $this->assertSame($gross, $row->gross_minor);
         $this->assertSame($commission, $row->commission_minor);
         $this->assertSame($gross - $commission, $row->restaurant_minor);
+        $this->assertSame($gross, $row->commission_minor + $row->restaurant_minor);
+        $this->artisan('payouts:summary', ['restaurant' => (string) $row->restaurant_id])
+            ->expectsOutput('net entries=1 gross_minor='.$gross.' commission_minor='.$commission.' restaurant_minor='.($gross - $commission).' coupon_minor='.$coupon.' customer_minor='.($gross - $coupon).' platform_minor='.($commission - $coupon))->assertSuccessful();
     }
 
     public function test_decline_allows_fresh_attempt_and_late_success_cannot_revive_it(): void
