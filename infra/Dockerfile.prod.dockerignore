@@ -1,0 +1,18 @@
+# Only committed runtime inputs; never send .env, build state or local storage.
+**
+!backend/artisan
+!backend/app/**
+!backend/bootstrap/app.php
+!backend/bootstrap/providers.php
+!backend/composer.json
+!backend/composer.lock
+!backend/config/**
+!backend/database/migrations/**
+!backend/lang/**
+!backend/public/index.php
+!backend/resources/views/**
+!backend/routes/**
+!infra/staging/fpm.conf
+!infra/staging/monitor.php
+**/.env*
+**/*.log
