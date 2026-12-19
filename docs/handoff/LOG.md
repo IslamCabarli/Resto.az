@@ -239,3 +239,8 @@
 - Nə edildi: İki PHP-FPM, nginx TLS, PostGIS, Redis, Reverb, worker, monitorinq, ehtiyat nüsxə və server təlimatı. infra/README.md.
 - Necə yoxlandı: Ayrı lokal mühitdə 6 HTTPS cavabı, hər iki replika, WSS, ortaq keş, baza bərpası və RDB. Backend 798/11119, Pint181, validate, iki audit, stack; Flutter 229 + 18 + 4.
 - Sərhəd: T22 açıqdır. Server, DNS, sertifikat, Sentry, icazəli yerləşdirmə və xarici health yoxlaması gözlənilir. Real məlumat və canlı ödəniş istifadə edilməyib.
+
+## 2026-12-19 — T22 infra/staging-ipv4
+- Nə edildi: Domen almadan sabit IPv4 ilə HTTPS və WSS, daxili Reverb bağlantısı, sertifikat yoxlaması və nginx reload-tls əmri. infra/README.md.
+- Necə yoxlandı: Lokal IP və DNS mühitlərində 12 HTTPS cavabı, hər iki replika, WSS, Reverb, yanlış IP-nin rəddi və yeni sertifikat. Backend 800/11136, Pint182, validate, iki audit, stack; Flutter 229 + 18 + 4.
+- Sərhəd: T22 açıqdır. VPS, real TLS və avtomatik yenilənmə, Sentry, icazəli yerləşdirmə və xarici health yoxlaması gözlənilir.

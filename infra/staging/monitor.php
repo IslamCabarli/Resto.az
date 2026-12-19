@@ -13,7 +13,10 @@ function request(string $url, array $options = []): string|false
 
 function healthy(string $host): bool
 {
-    $body = request('https://'.$host.':8443/api/v1/health');
+    // Compose networking handles the connection; TLS still validates the real host/IP.
+    $body = request('https://'.$host.':8443/api/v1/health', [
+        CURLOPT_CONNECT_TO => ["{$host}:8443:gateway:8443"],
+    ]);
 
     return $body !== false && json_decode($body, true) === ['status' => 'ok'];
 }

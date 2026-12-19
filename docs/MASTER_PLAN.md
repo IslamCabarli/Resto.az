@@ -313,7 +313,9 @@ Scope: easiest way to add a restaurant with menu: try Filament admin (check it s
 
 Scope: production Dockerfile (PHP 8.4, Octane/FrankenPHP or php-fpm+nginx), docker-compose.prod.yml (or managed services): 2 API containers behind a load balancer (nginx/Caddy or cloud LB), managed or containerized PostgreSQL + Redis with backups, Reverb process, queue worker ( php artisan queue:work ), HTTPS, secrets only on the server, deploy script or GitHub Actions deploy, Sentry, GET /health monitored. Server and domain purchase are manual (section 8); write the exact manual steps in infra/README.md. Done: staging URL answers /api/v1/health; deploy from develop is one command.
 
-2026-12-19 T22 preparation only: [staging runbook and verification](../infra/README.md). Isolated HTTPS, two FPM backends, shared Redis, WSS and PostgreSQL restore tested locally. **T22 remains unchecked** pending an authorized Linux server, DNS, TLS, server-only settings, deployment and external health check.
+2026-12-19 T22 preparation only: [staging runbook and verification](../infra/README.md). Isolated HTTPS, two FPM backends, shared Redis, WSS and PostgreSQL restore tested locally. **T22 remains unchecked** pending an authorized Linux server, trusted TLS, server-only settings, deployment and external health check.
+
+2026-12-19 T22 follow-up: no website or purchased domain required for the mobile pilot. Use an owner-controlled stable IPv4 with an IP SAN and automated renewal; an owned DNS name remains optional. Both identities, private publishing, mismatch rejection and certificate replacement passed in disposable local stacks only. See [operator steps](../infra/README.md#domain-free-staging-for-the-mobile-apps).
 
 ### T23 be/hardening + load test
 
