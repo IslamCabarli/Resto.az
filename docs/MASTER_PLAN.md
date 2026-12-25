@@ -98,7 +98,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 **2026-12-25 · RESTO_PRELAUNCH_TASKS.md amendment:** Murad replaced T25 with P01–P14 in order, in this conversation, one task PR each into develop. Separate additive contracts first. T22/T24 external gates are not waived. No main merge, tag, publication, purchase or real payments are implied.
 
 - [x] P01 Environment configuration · [build and production checks](release/README.md)
-- [ ] P02 Payment provider boundary
+- [x] P02 Payment provider boundary
 - [ ] P03 Mobile wallet flag
 - [ ] P04 SMS provider boundary
 - [ ] P05 Account deletion and privacy
