@@ -12,6 +12,7 @@ use App\Services\Payments\FakeProvider;
 use App\Services\Payments\PaymentProvider;
 use App\Services\Sms\LogSmsSender;
 use App\Services\Sms\SmsSender;
+use App\Support\ProductionConfig;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Http\Middleware\TrimStrings;
 use Illuminate\Http\Request;
@@ -50,6 +51,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Composer discovers package metadata before operators inject runtime secrets.
+        if ($this->app->environment('production')
+            && ! ($this->app->runningInConsole() && ($_SERVER['argv'][1] ?? null) === 'package:discover')) {
+            ProductionConfig::check();
+        }
+
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Order::class, OrderPolicy::class);
         Gate::define('kitchen-orders', [OrderPolicy::class, 'subscribe']);

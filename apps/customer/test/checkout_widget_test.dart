@@ -41,6 +41,7 @@ Future<ProviderContainer> mount(
   if (!guest) storage.values[StorageKeys.token] = 'test-only';
   final c = ProviderContainer(
     overrides: [
+      testApi,
       storageProvider.overrideWithValue(storage),
       authRepositoryProvider.overrideWithValue(FakeAuth()),
       initialLocaleProvider.overrideWithValue(locale),

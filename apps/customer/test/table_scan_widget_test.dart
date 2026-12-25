@@ -50,6 +50,7 @@ Future<ProviderContainer> _mount(
   });
   final c = ProviderContainer(
     overrides: [
+      testApi,
       storageProvider.overrideWithValue(MemoryStorage()),
       initialLocaleProvider.overrideWithValue('en'),
       restaurantRepositoryProvider.overrideWithValue(FakeRestaurants()),
@@ -57,6 +58,7 @@ Future<ProviderContainer> _mount(
         FakeRestaurantDetail(),
       ),
       menuProvider(1).overrideWith((_) async => demoMenu(1)),
+      qrHostProvider.overrideWithValue('resto.az'),
       scanCameraProvider.overrideWithValue(camera.build),
     ],
   );

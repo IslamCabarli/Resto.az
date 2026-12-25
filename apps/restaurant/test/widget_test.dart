@@ -129,6 +129,7 @@ Future<ProviderContainer> launch(
   });
   final c = ProviderContainer(
     overrides: [
+      configProvider.overrideWithValue(AppConfig('https://api.test/api/v1')),
       storageProvider.overrideWithValue(Storage()),
       initialLocaleProvider.overrideWithValue(language),
       if (feed != null) feedProvider.overrideWithValue(feed),

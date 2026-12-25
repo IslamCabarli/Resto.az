@@ -34,10 +34,7 @@ class AppConfig {
   factory AppConfig.fromEnvironment() {
     const discovery = String.fromEnvironment('DISCOVERY_API_BASE_URL');
     return AppConfig(
-      const String.fromEnvironment(
-        'API_BASE_URL',
-        defaultValue: 'http://10.0.2.2:8000/api/v1',
-      ),
+      const String.fromEnvironment('API_BASE_URL'),
       discoveryBaseUrl: discovery.isEmpty ? null : discovery,
     );
   }

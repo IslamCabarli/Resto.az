@@ -41,6 +41,7 @@ x-runtime: &runtime
     REVERB_STAGING_GATEWAY: 'true'
     REVERB_SERVER_HOST: 0.0.0.0
     REVERB_SERVER_PORT: '8080'
+    QR_HOST: ${QR_HOST:-}
     QR_BASE_URL: ${QR_BASE_URL:-}
   depends_on:
     db: {condition: service_healthy}

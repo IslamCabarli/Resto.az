@@ -102,7 +102,7 @@ void main() {
       final storage = MemoryStorage()
         ..values[StorageKeys.token] = 'not-for-public-search';
       final c = ProviderContainer(
-        overrides: [storageProvider.overrideWithValue(storage)],
+        overrides: [testApi, storageProvider.overrideWithValue(storage)],
       );
       addTearDown(c.dispose);
       c.read(publicDioProvider).httpClientAdapter = adapter;

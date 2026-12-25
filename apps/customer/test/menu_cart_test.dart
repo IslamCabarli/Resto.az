@@ -12,7 +12,7 @@ void main() {
   test('public localized menu never requests stored credentials, reloads on locale change', () async {
     final storage = MemoryStorage();
     final c = ProviderContainer(
-      overrides: [storageProvider.overrideWithValue(storage)],
+      overrides: [testApi, storageProvider.overrideWithValue(storage)],
     );
     addTearDown(c.dispose);
     final adapter = FakeAdapter((_) => (200, {'data': []}));

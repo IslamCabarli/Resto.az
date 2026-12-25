@@ -5,6 +5,11 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:resto_core/resto_core.dart';
 
+// Explicit origin for unit/widget containers; device tests use their build settings.
+final testApi = configProvider.overrideWithValue(
+  AppConfig('https://api.test/api/v1'),
+);
+
 class MemoryStorage implements AppStorage {
   final values = <String, String>{};
   bool failWrites = false;

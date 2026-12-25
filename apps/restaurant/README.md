@@ -14,7 +14,7 @@ flutter test --no-pub --reporter expanded
 flutter run --dart-define=API_BASE_URL=https://api.example.com/api/v1 --dart-define=REVERB_URL=wss://socket.example.com --dart-define=REVERB_APP_KEY=PUBLIC_APP_KEY
 ~~~
 
-Substitute the actual API origin and Reverb host/public key. Never embed signing secrets, session tokens or payment credentials. Use HTTPS and WSS. Android emulator LOCAL debug defaults to http://10.0.2.2:8000/api/v1. For a LOCAL debug socket you may use ws://10.0.2.2:8080 and, when host translation requires it, REVERB_ORIGIN matching the allowed origin. Without socket settings the app uses REST only. See the [Reverb setup](../../docs/api/realtime.md) for queue and server prerequisites. SMS delivery outside LOCAL is not connected.
+Substitute the actual API origin and Reverb host/public key. Never embed signing secrets, session tokens or payment credentials. Use HTTPS and WSS. Android emulator LOCAL debug requires an explicit API_BASE_URL, e.g. http://10.0.2.2:8000/api/v1. See [P01 builds](../../docs/release/README.md). For a LOCAL debug socket you may use ws://10.0.2.2:8080 and, when host translation requires it, REVERB_ORIGIN matching the allowed origin. Without socket settings the app uses REST only. See the [Reverb setup](../../docs/api/realtime.md) for queue and server prerequisites. SMS delivery outside LOCAL is not connected.
 
 ## Operation
 

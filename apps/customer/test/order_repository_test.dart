@@ -18,7 +18,7 @@ void main() {
   OrderRepository make(FakeAdapter adapter) {
     final storage = MemoryStorage()..values[StorageKeys.token] = 'test-only';
     final c = ProviderContainer(
-      overrides: [storageProvider.overrideWithValue(storage)],
+      overrides: [testApi, storageProvider.overrideWithValue(storage)],
     );
     addTearDown(c.dispose);
     c.read(dioProvider).httpClientAdapter = adapter;

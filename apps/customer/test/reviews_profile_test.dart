@@ -39,7 +39,7 @@ Map<String, dynamic> history({int page = 1, int total = 1}) => {
 ProviderContainer container(FakeAdapter adapter) {
   final storage = MemoryStorage()..values[StorageKeys.token] = 'private-test';
   final c = ProviderContainer(
-    overrides: [storageProvider.overrideWithValue(storage)],
+    overrides: [testApi, storageProvider.overrideWithValue(storage)],
   );
   addTearDown(c.dispose);
   c.read(dioProvider).httpClientAdapter = adapter;

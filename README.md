@@ -40,7 +40,7 @@ Sanctum ilə `POST /api/v1/orders` sifarişi yaradır; `GET /api/v1/orders` və 
 
 ## T07 — Real restoran məlumatları
 
-Standart Android emulator ünvanı `http://10.0.2.2:8000/api/v1`-dir. Real siyahı, detallar və rəylər üçün `DISCOVERY_API_BASE_URL` verməyin; yalnız istəyə bağlı debug mock üçündür. [Android yoxlaması və məhdudiyyətlər](apps/customer/verification/t07-real-discovery.md).
+Android emulator üçün `--dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1` açıq verilməlidir. [P01 mühit ayarları](docs/release/README.md). Real siyahı, detallar və rəylər üçün `DISCOVERY_API_BASE_URL` verməyin; yalnız istəyə bağlı debug mock üçündür. [Android yoxlaması və məhdudiyyətlər](apps/customer/verification/t07-real-discovery.md).
 
 ## T06 — Restoran axtarışı və büdcə
 
