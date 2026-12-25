@@ -289,3 +289,8 @@
 - Nə edildi: Yalnız cari müştəri üçün bearer DELETE /me, boş 204, xəta halları və mock yoxlamaları əlavə edildi.
 - Necə yoxlandı: Əvvəlki müqavilə strukturca dəyişməyib; Prism 37 HTTP + 10 metadata, Redocly etibarlı (28 xəbərdarlıq). Backend 846/11500, Pint 189, validate, iki audit, stack və Flutter 231+18+4.
 - Sərhəd: Müqavilə mərhələsidir; həqiqi hesab silinməyib. Tokenlərin ləğvi, saxlanma və təkrar qeydiyyat P05 tətbiq PR-ında sınaqdan keçirilməlidir.
+
+## 2026-12-25 — P05 feature/account-deletion
+- Nə edildi: Müştəri profilindən üçdilli təsdiqlə hesab silmə, şəxsi sahələrin təmizlənməsi, bütün tokenlərin ləğvi, maliyyə uçotunun saxlanması və /privacy, /terms layihələri.
+- Necə yoxlandı: Backend 851 test/11593 assertion, Pint 191, validate, iki audit, stack və Flutter 242+18+4. Ayrı PG/Redis-də 25 HTTP sorğusu: iki token 401, eyni nömrə ilə yeni hesab və boş tarixçə, logout 401, ödəniş və komissiya saxlanıldı. AZ/EN/RU 320px/200% testləri keçdi.
+- Sərhəd: Yalnız müştəri hesabı. Ödəniş və xidmət yekunlaşmadan silinmir. Vəkil təsdiqi, əlaqə, saxlanma, ehtiyat nüsxələr və xarici müraciət kanalı gözləyir; hüquqi mətnlər ictimai yayımlanmayıb.
