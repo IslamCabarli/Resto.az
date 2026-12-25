@@ -254,3 +254,8 @@
 - Nə edildi: Resto adı, ikon, açılış ekranı, xarici Android imzalama konfiqurasiyası, üç dildə mağaza və məxfilik layihələri, 9 ekran şəkli. docs/release/README.md.
 - Necə yoxlandı: API 36 emulyatorunda debug APK, açılış ekranı, AZ/EN/RU siyahı, menyu və səbət; açarsız release bloklandı. Flutter 229 + 18 + 4; backend 801/11273, Pint182, validate, iki audit, stack.
 - Sərhəd: T22 və T24 açıqdır. VPS, təsdiqli imzalama və iki ehtiyat nüsxə, HTTPS APK/AAB, cihaz və hüquqi baxış gözlənilir. iOS statik yoxlanılıb, heç nə yayımlanmayıb.
+
+## 2026-12-25 — P01 prerequisite · chore/prelaunch-audit
+- Nə edildi: Yalnız Composer lock: league/commonmark 2.10.10 → 2.11.1 və predis/predis 3.8.1 → 3.8.2. Üç xəbərdarlığa görə P01-dən əvvəl ayrıca düzəliş.
+- Necə yoxlandı: Backend 801/11273, Pint 182, strict validate, iki keşsiz audit təmiz; PostgreSQL/PostGIS və Redis cache/queue, Flutter analyze və 229+18+4 test keçdi.
+- Sərhəd: Audit istisnası əlavə edilmədi. API, tətbiq, sxem və şəxsi mühit faylları dəyişmədi; P09-un tam təhlükəsizlik baxışı deyil.
