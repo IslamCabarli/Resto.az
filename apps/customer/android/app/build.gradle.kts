@@ -26,13 +26,20 @@ fun Properties.signingValue(name: String): String = getProperty(name)?.takeIf { 
 
 // pay_android contributes wallet.api.enabled=true. Override it in the app
 // manifest so native registration is opt-in just like the Flutter preview.
-val walletDefines = providers.gradleProperty("dart-defines").orNull.orEmpty()
+val publicDefines = providers.gradleProperty("dart-defines").orNull.orEmpty()
     .split(',').mapNotNull { encoded ->
         runCatching { String(Base64.getDecoder().decode(encoded), Charsets.UTF_8) }.getOrNull()
-    }.filter { it.startsWith("WALLET_PAY_ENABLED=") || it.startsWith("GOOGLE_PAY_MERCHANT_ID=") }
-val walletEnabled = walletDefines.singleOrNull { it.startsWith("WALLET_PAY_ENABLED=") } == "WALLET_PAY_ENABLED=true" &&
-    walletDefines.singleOrNull { it.startsWith("GOOGLE_PAY_MERCHANT_ID=") }
+    }.filter { it.substringBefore('=') in setOf("WALLET_PAY_ENABLED", "GOOGLE_PAY_MERCHANT_ID", "QR_HOST") }
+val walletEnabled = publicDefines.singleOrNull { it.startsWith("WALLET_PAY_ENABLED=") } == "WALLET_PAY_ENABLED=true" &&
+    publicDefines.singleOrNull { it.startsWith("GOOGLE_PAY_MERCHANT_ID=") }
         ?.substringAfter('=')?.matches(Regex("[a-zA-Z0-9_.-]+")) == true
+
+// Never register a wildcard or a default origin. Empty QR_HOST disables VIEW.
+val qrHost = publicDefines.singleOrNull { it.startsWith("QR_HOST=") }
+    ?.substringAfter('=')?.lowercase().orEmpty()
+require(qrHost.isEmpty() || (qrHost.length <= 253 && qrHost.split('.').all {
+    it.matches(Regex("[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"))
+})) { "QR_HOST must be a bare hostname or IPv4 address." }
 
 android {
     namespace = "az.resto.customer"
@@ -47,6 +54,9 @@ android {
     defaultConfig {
         applicationId = "az.resto.customer"
         manifestPlaceholders["restoWalletEnabled"] = walletEnabled.toString()
+        manifestPlaceholders["restoQrHost"] = qrHost
+        manifestPlaceholders["restoQrVerify"] = qrHost.isNotEmpty().toString()
+        manifestPlaceholders["restoQrAction"] = if (qrHost.isNotEmpty()) "android.intent.action.VIEW" else "az.resto.customer.DISABLED"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
