@@ -9,6 +9,7 @@ x-runtime: &runtime
   environment:
     APP_NAME: Resto
     APP_ENV: staging
+    APP_CONFIG_CACHE: /dev/shm/resto-config.php
     APP_DEBUG: 'false'
     APP_URL: https://${STAGING_HOST:?set staging IPv4 or hostname}
     APP_KEY: ${APP_KEY:?set unique Laravel key}
@@ -73,6 +74,11 @@ services:
     <<: *runtime
     command: [php, artisan, queue:work, redis, --sleep=1, --tries=3, --timeout=60, --max-time=3600, --quiet]
     stop_grace_period: 70s
+    healthcheck:
+      test: [CMD, php, -r, "exit(is_readable('/dev/shm/resto-config.php') && str_contains(file_get_contents('/proc/1/cmdline'), 'queue:work') ? 0 : 1);"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
   reverb:
     <<: *runtime
     command: [php, artisan, reverb:start, --quiet]
@@ -126,6 +132,7 @@ services:
       edge: {}
     environment:
       STAGING_HOST: ${STAGING_HOST}
+      RESTO_HOST_MODE: ${RESTO_HOST_MODE:-auto}
       NGINX_ENVSUBST_FILTER: ^STAGING_HOST$$
     ports: ["${RESTO_BIND:-127.0.0.1}:${RESTO_PORT:-8443}:8443"]
     volumes:

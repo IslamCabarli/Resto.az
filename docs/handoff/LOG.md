@@ -299,3 +299,8 @@
 - Nə edildi: QR_HOST üzrə üçdilli /t/ keçidi, mağaza ünvanları, Android və iOS assosiasiya sənədləri, eyni skan mexanizmi ilə açılan keçidlər və kartların yenidən çap təlimatı.
 - Necə yoxlandı: Backend 856 test/11691 assertion, Pint 193, validate, iki audit, stack; Flutter 244+18+4, Nginx sintaksisi, iOS plist. API 36 emulyatorunda ayrı PG/Redis ilə HTTPS VIEW ilk açılışda masa 5, açıq tətbiqdə masa 6; yad host rədd edildi. PDF ixracı yoxlanıldı.
 - Sərhəd: Keçid emulyatorda paketə yönəldilib. İctimai domen, cihazın avtomatik domen təsdiqi, mağaza və sertifikat dəyərləri, iOS build və fiziki çap gözləyir.
+
+## 2026-12-25 — P07 infra/deploy-rehearsal
+- Nə edildi: Deploy üçün ortaq skript, tətbiq keşləri, worker/Reverb yenilənməsi, uyğun əvvəlki image-ə qayıdış, IPv4/domen seçimi, gündəlik nüsxə, 14 günlük saxlama, təcrid olunmuş bərpa və GO_LIVE təlimatı.
+- Necə yoxlandı: Təmiz lokal Docker: 8 xidmət, 16 miqrasiya, HTTPS, sınaq restoranı və 7 masalı PDF, worker/Reverb yeniləndi. PostgreSQL bərpasında 7 masa və iki sınaq sətri (3500 qəpik) yoxlandı, zədələnmiş nüsxə rədd edildi. Backend 856/11691, Pint 193, validate, iki audit, stack; Flutter 244+18+4.
+- Sərhəd: İctimai VPS, sertifikat verilməsi, server cron-u, uzaq ehtiyat nüsxəsi və əvvəlki versiyaya real keçid yoxlanmayıb. Redis arxivi yoxlanılıb, növbə təkrar icra edilməyib.

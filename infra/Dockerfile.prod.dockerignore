@@ -14,5 +14,6 @@
 !backend/routes/**
 !infra/staging/fpm.conf
 !infra/staging/monitor.php
+!infra/staging/runtime.sh
 **/.env*
 **/*.log
