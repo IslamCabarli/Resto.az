@@ -379,6 +379,26 @@ class AppLocalizationsAz extends AppLocalizations {
   String get retry => 'Yenidən cəhd et';
 
   @override
+  String get deleteAccount => 'Hesabı sil';
+
+  @override
+  String get deleteAccountTitle => 'Hesab silinsin?';
+
+  @override
+  String get deleteAccountInfo =>
+      'Bu əməliyyatı geri qaytarmaq olmur. Telefon nömrəniz, adınız, rəy mətnləri və sifariş qeydləriniz silinəcək. Bütün cihazlarda sessiyalar bağlanacaq. Bal və maliyyə qeydləri saxlanılacaq. Yenidən girişdə əvvəlki tarixçə və kuponlar əlçatan olmayacaq.';
+
+  @override
+  String get keepAccount => 'Hesabı saxla';
+
+  @override
+  String get accountDeleted => 'Hesab silindi.';
+
+  @override
+  String get deleteAccountPending =>
+      'Ödənişin və ya xidmətin tamamlanmasını gözləyin.';
+
+  @override
   String get logout => 'Çıxış';
 
   @override

@@ -29,6 +29,7 @@ final class Payments
         $key = strtolower($key);
 
         return DB::transaction(function () use ($actor, $id, $method, $key) {
+            $actor->lockProfile();
             $order = Order::query()->where('user_id', $actor->id)->lockForUpdate()->findOrFail($id);
             Gate::forUser($actor)->authorize('view', $order);
             $payments = DB::table('payments')->where('order_id', $order->id);

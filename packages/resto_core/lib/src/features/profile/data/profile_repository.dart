@@ -33,6 +33,10 @@ class ProfileRepository {
     return user;
   }
 
+  Future<void> deleteAccount() async {
+    await api.request('me', method: 'DELETE', expectedStatus: 204);
+  }
+
   Future<Loyalty> loyalty(CancelToken cancel) async {
     final body = jsonObject(
       await api.request('me/loyalty', cancelToken: cancel),

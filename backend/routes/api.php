@@ -31,6 +31,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/me/loyalty', [MeController::class, 'loyalty']);
     Route::get('/me/coupons', [MeController::class, 'coupons']);
     Route::patch('/me', [MeController::class, 'update']);
+    Route::delete('/me', [MeController::class, 'destroy'])->middleware('throttle:account-delete');
 
     Route::get('/staff/orders', [StaffOrderController::class, 'index'])->middleware('throttle:staff-order-read');
     Route::patch('/staff/orders/{orderId}/status', [StaffOrderController::class, 'update'])->middleware('throttle:staff-order-update');

@@ -101,7 +101,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 - [x] P02 Payment provider boundary
 - [x] P03 Mobile wallet flag
 - [x] P04 SMS provider boundary
-- [ ] P05 Account deletion and privacy
+- [x] P05 Account deletion and privacy
 - [ ] P06 QR application links
 - [ ] P07 Deployment, backups and recovery
 - [ ] P08 Environment-aware smoke checks

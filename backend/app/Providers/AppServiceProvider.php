@@ -89,6 +89,7 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('staff-order-update', fn (Request $request) => Limit::perMinute(60)->by($request->user()->id));
         RateLimiter::for('payment-open', fn (Request $request) => Limit::perMinute(20)->by($request->user()->id));
         RateLimiter::for('payment-notice', fn (Request $request) => Limit::perMinute(120)->by($request->ip()));
+        RateLimiter::for('account-delete', fn (Request $request) => Limit::perMinute(3)->by($request->user()->id));
         RateLimiter::for('order-create', fn (Request $request) => Limit::perMinute(20)->by($request->user()->id));
         RateLimiter::for('order-read', fn (Request $request) => Limit::perMinute(120)->by($request->user()->id));
         Sanctum::getAccessTokenFromRequestUsing(static function (Request $request): ?string {

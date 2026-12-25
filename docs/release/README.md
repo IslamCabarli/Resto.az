@@ -5,6 +5,12 @@
 - [App icon](icon-512.png) · original forest, cream and apricot fork monogram. Native rasters plus the 512 px store master can be regenerated from the repository root with `uv run --no-project --with pillow python docs/release/render_icon.py` (developer tooling only).
 - [Listing drafts and nine screenshot links](listing.md) · [Privacy notice drafts and review gates](privacy.md). Review each language with the owner. The screenshots use local fictional data and do not show QR contents, credentials, phone numbers or real orders. Confirm store-specific requirements and capture new screenshots on approved final builds. No iOS screenshot is claimed.
 
+## P05 · Legal and account deletion gates
+
+Root paths /privacy and /terms (not /api/v1) are static, trilingual **internal drafts**. Review backend/resources/views/legal.blade.php alongside [the notice](privacy.md). No site or public URL is live. Before inviting users, counsel must approve both documents and fill all outstanding identity, contact, retention, backup, processor, dispute and regional requirements. Provide a verified external deletion-request channel and publish the reviewed URLs at the approved HTTPS host before store submission.
+
+Customer self-service: Profile → Delete account → confirm. This revokes all bearer tokens, clears identity, reset and challenge data, review text and order notes in the active database. It preserves ratings, order lines, amounts, payment and reward ledgers under an internal ID. This is pseudonymous retention, **not** erasure of all historic data. A new login with the same number starts fresh. Deletion is not a refund. Resolve in-service orders and pending payments first; escalate stuck payments and staff/admin offboarding to an authorized operator, never edit ledger status by hand. Reconcile deletions before restoring backups; archive, queue and third-party retention require separate validation.
+
 ## P03 · Wallet previews (customer only)
 
 The default is **off**. The existing debug sandbox flow is independent. Only backend order status can show payment success, never an acknowledgement or a button tap. No wallet sheet, token handling, live SDK configuration or charging is enabled. See [provider requirements](../payments/PROVIDER_CHECKLIST.md).

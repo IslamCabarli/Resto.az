@@ -89,6 +89,34 @@ class SessionController extends AsyncNotifier<AuthUser?> {
     if (ref.mounted) state = result;
   });
 
+  Future<void> deleteAccount(int owner) => _serialize(() async {
+    final user = state.asData?.value;
+    if (user == null ||
+        user.id != owner ||
+        user.role != 'guest' ||
+        user.restaurantId != null) {
+      throw const AppError('cancelled');
+    }
+    final storage = ref.read(storageProvider);
+    AppError? expired;
+    try {
+      await ref.read(profileRepositoryProvider).deleteAccount();
+    } on AppError catch (error) {
+      // An expired token is not confirmation of erasure. Never auto-retry.
+      if (error.status != 401) rethrow;
+      expired = error;
+    }
+    try {
+      await storage.delete(StorageKeys.token);
+    } catch (_) {
+      throw const AppError('storage');
+    } finally {
+      // Even if secure storage fails, never leave a revoked profile on screen.
+      if (ref.mounted) state = const AsyncData(null);
+    }
+    if (expired != null) throw expired;
+  });
+
   Future<void> logout() {
     final pending = _logoutFuture;
     if (pending != null) return pending;

@@ -381,6 +381,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Try again';
 
   @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountInfo =>
+      'This cannot be undone. Your phone number, name, review text and order notes will be removed. All sessions will be revoked. Ratings and financial records are retained. A new account will not have your history or coupons.';
+
+  @override
+  String get keepAccount => 'Keep account';
+
+  @override
+  String get accountDeleted => 'Account deleted.';
+
+  @override
+  String get deleteAccountPending =>
+      'Wait for pending payments or service to finish.';
+
+  @override
   String get logout => 'Sign out';
 
   @override
