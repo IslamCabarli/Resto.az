@@ -8,10 +8,19 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\RestaurantController;
 use App\Http\Controllers\StaffOrderController;
 use App\Http\Controllers\TableResolveController;
+use App\Http\Middleware\SandboxPayments;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', HealthController::class);
-Route::post('/webhooks/payment', [PaymentController::class, 'webhook'])->middleware('throttle:payment-notice');
+Route::middleware(SandboxPayments::class)->group(function (): void {
+    Route::post('/webhooks/payment', [PaymentController::class, 'webhook'])->middleware('throttle:payment-notice');
+    Route::middleware('auth:sanctum')->group(function (): void {
+        Route::post('/orders/{orderId}/pay', [PaymentController::class, 'pay'])->middleware('throttle:payment-open');
+        if (app()->environment('local', 'staging')) {
+            Route::post('/dev/payments/{session_id}/complete', [PaymentController::class, 'complete'])->middleware('throttle:payment-open');
+        }
+    });
+});
 
 Route::post('/auth/otp/request', [AuthController::class, 'requestOtp']);
 Route::post('/auth/otp/verify', [AuthController::class, 'verifyOtp']);
@@ -28,10 +37,6 @@ Route::middleware('auth:sanctum')->group(function (): void {
 
     Route::post('/restaurants/{restaurantId}/reviews', [RestaurantController::class, 'storeReview']);
     Route::post('/orders', [OrderController::class, 'store'])->middleware('throttle:order-create');
-    Route::post('/orders/{orderId}/pay', [PaymentController::class, 'pay'])->middleware('throttle:payment-open');
-    if (app()->environment('local', 'staging')) {
-        Route::post('/dev/payments/{session_id}/complete', [PaymentController::class, 'complete'])->middleware('throttle:payment-open');
-    }
     Route::middleware('throttle:order-read')->group(function (): void {
         Route::get('/orders', [OrderController::class, 'index']);
         Route::get('/orders/{orderId}', [OrderController::class, 'show']);

@@ -2,23 +2,46 @@
 
 namespace App\Services\Payments;
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
 
 final class FakeProvider implements PaymentProvider
 {
+    private function requireSandbox(): void
+    {
+        abort_unless(app()->environment('local', 'staging', 'testing') && config('payments.provider') === 'fake', 404);
+    }
+
+    public function status(#[\SensitiveParameter] string $sessionId): ?PaymentNotice
+    {
+        $this->requireSandbox();
+        if (! Str::isUuid($sessionId)) {
+            return null;
+        }
+        $payment = DB::table('payments')->where('provider', 'fake')->where('provider_ref', strtolower($sessionId))
+            ->first(['provider_ref', 'amount_minor', 'status']);
+
+        return $payment ? new PaymentNotice($payment->provider_ref, (int) $payment->amount_minor, $payment->status) : null;
+    }
+
     public function name(): string
     {
+        $this->requireSandbox();
+
         return 'fake';
     }
 
     public function createSession(int $orderId, int $amountMinor, string $method, string $key): string
     {
+        $this->requireSandbox();
+
         return (string) Str::uuid();
     }
 
     public function verifyWebhook(#[\SensitiveParameter] string $raw, #[\SensitiveParameter] string $signature): PaymentNotice
     {
+        $this->requireSandbox();
         $secret = config('payments.webhook_secret');
         if (! is_string($secret) || strlen($secret) < 32) {
             throw new ServiceUnavailableHttpException;
@@ -35,6 +58,8 @@ final class FakeProvider implements PaymentProvider
 
     public function refund(string $sessionId, int $amountMinor): PaymentNotice
     {
+        $this->requireSandbox();
+
         return new PaymentNotice($sessionId, $amountMinor, 'refunded');
     }
 }

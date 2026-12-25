@@ -28,7 +28,7 @@ x-runtime: &runtime
     CACHE_STORE: redis
     QUEUE_CONNECTION: redis
     QUEUE_FAILED_DRIVER: database-uuids
-    PAYMENT_PROVIDER: fake
+    PAYMENT_DRIVER: fake
     PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?set sandbox signing secret}
     SMS_DRIVER: unavailable
     BROADCAST_CONNECTION: reverb

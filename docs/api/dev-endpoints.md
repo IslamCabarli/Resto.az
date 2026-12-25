@@ -1,6 +1,6 @@
 # Payment sandbox — never a production payment method
 
-All paths are relative to /api/v1. See [OpenAPI](openapi.yaml) for the wire format. Use a dedicated LOCAL or staging environment with its own database, Redis, queue and cache. PAYMENT_PROVIDER=fake. Production has no simulation route, and resolving the sandbox provider there fails closed. There is no live wallet, bank, charge or settlement transfer. Do not send real payment or wallet credentials. Keep session identifiers, secrets, request bodies and signature headers out of logs and screenshots.
+All paths are relative to /api/v1. See [OpenAPI](openapi.yaml) for the wire format. Use a dedicated LOCAL or staging environment with its own database, Redis, queue and cache. PAYMENT_DRIVER=fake. See the [provider checklist and retry procedure](../payments/PROVIDER_CHECKLIST.md). Production has no simulation route, and resolving the sandbox provider there fails closed. There is no live wallet, bank, charge or settlement transfer. Do not send real payment or wallet credentials. Keep session identifiers, secrets, request bodies and signature headers out of logs and screenshots.
 
 ## Customer flow
 

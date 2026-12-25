@@ -61,7 +61,7 @@ final class ProductionConfigTest extends TestCase
             'BROADCAST_CONNECTION' => 'reverb', 'REVERB_HOST' => 'socket.example', 'REVERB_PORT' => '443',
             'REVERB_SCHEME' => 'https', 'REVERB_SERVER_HOST' => '0.0.0.0', 'REVERB_SERVER_PORT' => '8080',
             'REVERB_APP_ID' => 'fixture', 'REVERB_APP_KEY' => 'public-example', 'REVERB_APP_SECRET' => $secret,
-            'REVERB_STAGING_GATEWAY' => 'false', 'SMS_DRIVER' => 'none', 'PAYMENT_PROVIDER' => 'none',
+            'REVERB_STAGING_GATEWAY' => 'false', 'SMS_DRIVER' => 'none', 'PAYMENT_DRIVER' => 'none',
         ];
         $server = $_SERVER;
         $env = $_ENV;

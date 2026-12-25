@@ -2,13 +2,14 @@
 
 namespace App\Services\Payments;
 
-interface PaymentProvider
+interface PaymentProvider extends WebhookVerifier
 {
     public function name(): string;
 
     public function createSession(int $orderId, int $amountMinor, string $method, string $key): string;
 
-    public function verifyWebhook(#[\SensitiveParameter] string $raw, #[\SensitiveParameter] string $signature): PaymentNotice;
+    // Unknown references return null; a status lookup never applies a settlement.
+    public function status(#[\SensitiveParameter] string $sessionId): ?PaymentNotice;
 
     public function refund(string $sessionId, int $amountMinor): PaymentNotice;
 }
