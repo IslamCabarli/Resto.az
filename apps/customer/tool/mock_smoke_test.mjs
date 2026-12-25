@@ -67,6 +67,7 @@ assert.equal(contract.components.schemas.SandboxPaymentEvent.additionalPropertie
 const dev = contract.paths['/dev/payments/{session_id}/complete'].post;
 assert.equal(dev['x-internal'], true);
 for (const operation of [pay, webhook, dev]) {
+  assert.equal(operation.responses['404'].$ref, '#/components/responses/NotFound');
   for (const code of [401, 422, 429, 503]) assert.ok(operation.responses[code]);
 }
 console.log('PASS contract metadata: sandbox payment headers, events, errors and development scope');
