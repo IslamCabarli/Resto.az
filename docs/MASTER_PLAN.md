@@ -99,7 +99,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 
 - [x] P01 Environment configuration · [build and production checks](release/README.md)
 - [x] P02 Payment provider boundary
-- [ ] P03 Mobile wallet flag
+- [x] P03 Mobile wallet flag
 - [ ] P04 SMS provider boundary
 - [ ] P05 Account deletion and privacy
 - [ ] P06 QR application links
