@@ -269,3 +269,8 @@
 - Nə edildi: Yalnız ödəniş webhook-u üçün mövcud NotFound (404) cavabı əlavə edildi. Üç ödəniş əməliyyatının 404 metadatası yoxlanır.
 - Necə yoxlandı: Əlavə silindikdə əvvəlki sxemlə eynidir. Prism 36 HTTP + 9 metadata, Redocly 28 xəbərdarlıq, backend 827/11328, Pint 185, validate və auditlər, stack, Flutter 230+18+4.
 - Sərhəd: Bu PR davranışı dəyişmir. Production-da fake sürücünün 404 qaytarması P02 backend testləri ilə ayrıca yoxlanılacaq.
+
+## 2026-12-25 — P02 be/payment-boundary
+- Nə edildi: PAYMENT_DRIVER=fake|none, WebhookVerifier, status sorğusu, production üçün 404 sərhədi, məxfi məlumat daşımayan xəta və provayder təlimatı.
+- Necə yoxlandı: 831 test/11389 assertion, Pint 187, validate və iki audit, stack, Flutter 230+18+4. Production kernel 404×3; ayrıca PostgreSQL/Redis: 29 HTTP, üç paralel sınaq, 5 iş, bir uğursuz işin dəqiq UUID ilə uğurlu təkrarı.
+- Sərhəd: Yalnız sandbox. İlk 401 middleware sırası ilə düzəldildi. Canlı müqavilə, adapter, müstəqil təhlükəsizlik və maliyyə baxışı gözlənilir. Real ödəniş və geri köçürmə olmayıb.

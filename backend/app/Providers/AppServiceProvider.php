@@ -31,7 +31,8 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(PaymentProvider::class, function (): PaymentProvider {
-            if (! app()->environment('local', 'staging', 'testing') || config('payments.provider') !== 'fake') {
+            abort_unless(app()->environment('local', 'staging', 'testing'), 404);
+            if (config('payments.provider') !== 'fake') {
                 throw new ServiceUnavailableHttpException;
             }
 

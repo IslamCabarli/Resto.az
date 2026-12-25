@@ -53,7 +53,16 @@ final class Payments
 
     public function webhook(#[\SensitiveParameter] string $raw, #[\SensitiveParameter] string $signature): void
     {
-        $this->enqueue($this->provider->verifyWebhook($raw, $signature));
+        $this->enqueue($this->verifiedNotice($this->provider, $raw, $signature));
+    }
+
+    private function verifiedNotice(WebhookVerifier $verifier, #[\SensitiveParameter] string $raw, #[\SensitiveParameter] string $signature): PaymentNotice
+    {
+        $notice = $verifier->verifyWebhook($raw, $signature);
+        abort_unless(trim($notice->sessionId) !== '' && $notice->amountMinor >= 0
+            && in_array($notice->status, ['succeeded', 'failed', 'refunded'], true), 422);
+
+        return $notice;
     }
 
     public function simulate(User $actor, string $session): void

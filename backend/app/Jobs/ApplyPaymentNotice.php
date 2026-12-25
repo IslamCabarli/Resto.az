@@ -20,6 +20,11 @@ final class ApplyPaymentNotice implements ShouldBeEncrypted, ShouldQueue
 
     public function handle(Payments $payments): void
     {
-        $payments->apply($this->paymentId, $this->status);
+        try {
+            $payments->apply($this->paymentId, $this->status);
+        } catch (\Throwable) {
+            // Failed-job diagnostics must not contain SQL bindings or private payloads.
+            throw new \RuntimeException('Payment notice application failed.');
+        }
     }
 }

@@ -17,6 +17,7 @@ use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Tests\Support\RestaurantFixtures;
 use Tests\TestCase;
 
@@ -328,6 +329,107 @@ final class PaymentTest extends TestCase
         config(['payments.provider' => 'not-configured']);
         $this->open()->assertStatus(503);
         $this->assertDatabaseCount('payments', 0);
+    }
+
+    public function test_production_hides_all_sandbox_http_operations_and_rejects_queued_work(): void
+    {
+        $body = $this->notice();
+        $provider = app(PaymentProvider::class);
+        $paymentId = DB::table('payments')->sole()->id;
+        Queue::fake();
+        // Exercise the existing test route table as if cached before a deployment.
+        $this->app->instance('env', 'production');
+        try {
+            foreach (['fake', 'none'] as $driver) {
+                config(['payments.provider' => $driver]);
+                $this->postJson($this->url, [])->assertNotFound()->assertJsonPath('code', 'not_found');
+                $this->send($body)->assertNotFound();
+                $this->postJson('/api/v1/dev/payments/'.$body['session_id'].'/complete')->assertNotFound();
+            }
+            config(['payments.provider' => 'fake']);
+            Sanctum::actingAs($this->buyer);
+            $this->open()->assertNotFound();
+            foreach ([
+                fn () => app(PaymentProvider::class),
+                fn () => $provider->createSession(1, 100, 'google_pay', $this->key),
+                fn () => $provider->status($body['session_id']),
+                fn () => $provider->refund($body['session_id'], 2833),
+                fn () => $provider->verifyWebhook('', ''),
+                fn () => app()->call([new ApplyPaymentNotice($paymentId, 'succeeded'), 'handle']),
+            ] as $blocked) {
+                try {
+                    $blocked();
+                    $this->fail('Production accepted a sandbox operation.');
+                } catch (HttpExceptionInterface $e) {
+                    $this->assertSame(404, $e->getStatusCode());
+                }
+            }
+            Queue::assertNothingPushed();
+            $this->assertDatabaseCount('payments', 1);
+            $this->assertDatabaseHas('payments', ['status' => 'pending']);
+            $this->assertDatabaseCount('payouts', 0);
+            $this->assertDatabaseCount('loyalty_order_credits', 0);
+        } finally {
+            $this->app->instance('env', 'testing');
+        }
+    }
+
+    public function test_none_explicitly_disables_sandbox_and_wins_over_legacy_configuration(): void
+    {
+        $server = $_SERVER;
+        $env = $_ENV;
+        try {
+            $_SERVER['PAYMENT_DRIVER'] = $_ENV['PAYMENT_DRIVER'] = 'none';
+            $_SERVER['PAYMENT_PROVIDER'] = $_ENV['PAYMENT_PROVIDER'] = 'fake';
+            config(['payments' => require config_path('payments.php')]);
+        } finally {
+            $_SERVER = $server;
+            $_ENV = $env;
+        }
+        $this->assertSame('none', config('payments.provider'));
+        Sanctum::actingAs($this->buyer);
+        $this->open()->assertStatus(503);
+        $this->assertDatabaseCount('payments', 0);
+    }
+
+    public function test_sandbox_status_is_read_only_and_follows_committed_payment_state(): void
+    {
+        $provider = app(PaymentProvider::class);
+        $this->assertNull($provider->status('not-a-session'));
+        $this->assertNull($provider->status((string) Str::uuid()));
+        $body = $this->notice();
+        $this->assertSame('pending', $provider->status($body['session_id'])->status);
+        $this->send($body)->assertStatus(202);
+        $paid = $provider->status($body['session_id']);
+        $this->assertSame('succeeded', $paid->status);
+        $this->assertSame(2833, $paid->amountMinor);
+        $this->send(['status' => 'refunded'] + $body)->assertStatus(202);
+        $this->assertSame('refunded', $provider->status($body['session_id'])->status);
+        $this->assertDatabaseCount('payouts', 2);
+    }
+
+    public function test_failed_job_can_be_retried_without_duplicate_postings_or_secret_diagnostics(): void
+    {
+        $this->notice();
+        $job = new ApplyPaymentNotice(DB::table('payments')->sole()->id, 'succeeded');
+        $this->assertInstanceOf(ShouldBeEncrypted::class, $job);
+        $this->assertSame(3, $job->tries);
+        $this->assertSame([2, 10], $job->backoff);
+        $this->assertSame('database-uuids', config('queue.failed.driver'));
+        DB::statement("CREATE TRIGGER reject_test BEFORE INSERT ON payouts BEGIN SELECT RAISE(ABORT, 'fixture'); END");
+        try {
+            $job->handle(app(Payments::class));
+            $this->fail('Expected a retryable failure.');
+        } catch (\RuntimeException $e) {
+            $this->assertSame('Payment notice application failed.', $e->getMessage());
+            $this->assertNull($e->getPrevious());
+        }
+        $this->assertDatabaseCount('payouts', 0);
+        DB::statement('DROP TRIGGER reject_test');
+        $job->handle(app(Payments::class));
+        $job->handle(app(Payments::class));
+        $this->assertDatabaseCount('payouts', 1);
+        $this->assertDatabaseCount('loyalty_order_credits', 1);
     }
 
     public function test_session_throttle_has_retry_after(): void

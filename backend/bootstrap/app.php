@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\KitchenChannelController;
+use App\Http\Middleware\SandboxPayments;
 use App\Http\Middleware\SetApiLocale;
 use App\Support\ApiErrors;
 use App\Support\ApiLocale;
+use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -24,6 +26,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(SetApiLocale::class);
+        // Production must not expose sandbox routes through 401/429 responses.
+        $middleware->prependToPriorityList(AuthenticatesRequests::class, SandboxPayments::class);
         $middleware->redirectGuestsTo(
             fn (Request $request) => ApiLocale::isApi($request) ? null : route('login'),
         );
