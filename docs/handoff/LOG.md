@@ -284,3 +284,8 @@
 - Nə edildi: SmsProvider, none və yalnız local/staging-də məxfi məlumat yazmayan log sürücüsü, adapter seçimi, AZ/EN/RU şablonları və provayder təlimatı.
 - Necə yoxlandı: 846 test/11500 assertion, Pint 189, validate, iki audit, stack və Flutter 231+18+4. İzolə PostgreSQL/Redis-də 19 HTTP-kernel sorğusu: production log/none 503, limit, müddət, təkrar istifadə və staging sabit kod rəddi.
 - Sərhəd: Real SMS və sender ID gözləyir. Production sınağında uğurlu göndəriş əvəzinə müvəqqəti yaddaş adapteri istifadə edildi. Staging Compose none rejimindədir.
+
+## 2026-12-25 — P05 contract/account-deletion
+- Nə edildi: Yalnız cari müştəri üçün bearer DELETE /me, boş 204, xəta halları və mock yoxlamaları əlavə edildi.
+- Necə yoxlandı: Əvvəlki müqavilə strukturca dəyişməyib; Prism 37 HTTP + 10 metadata, Redocly etibarlı (28 xəbərdarlıq). Backend 846/11500, Pint 189, validate, iki audit, stack və Flutter 231+18+4.
+- Sərhəd: Müqavilə mərhələsidir; həqiqi hesab silinməyib. Tokenlərin ləğvi, saxlanma və təkrar qeydiyyat P05 tətbiq PR-ında sınaqdan keçirilməlidir.

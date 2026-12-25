@@ -72,6 +72,16 @@ for (const operation of [pay, webhook, dev]) {
 }
 console.log('PASS contract metadata: sandbox payment headers, events, errors and development scope');
 
+const deletion = contract.paths['/me'].delete;
+assert.deepEqual(deletion.security, [{ bearerAuth: [] }]);
+assert.equal(deletion.requestBody, undefined);
+assert.equal(deletion.responses['204'].content, undefined);
+assert.equal(deletion.responses['401'].$ref, '#/components/responses/Unauthorized');
+for (const code of [403, 409, 429, 503]) {
+  assert.equal(deletion.responses[code].content['application/json'].schema.$ref, '#/components/schemas/Error');
+}
+console.log('PASS contract metadata: authenticated customer deletion, no request or response body');
+
 function checkRestaurantCover(restaurant) {
   assert.ok(Object.hasOwn(restaurant, 'cover_image_url'));
   assert.ok(restaurant.cover_image_url === null || typeof restaurant.cover_image_url === 'string');
@@ -86,6 +96,7 @@ const cases = [
   ['POST', '/auth/otp/request', 204, { phone: '+994501234567' }],
   ['POST', '/auth/otp/verify', 200, { phone: '+994501234567', code: '123456' }],
   ['GET', '/me', 200],
+  ['DELETE', '/me', 204],
   ['PATCH', '/me', 200, { name: 'Murad', locale: 'az' }],
   ['GET', '/restaurants?min_budget_minor=2000&max_budget_minor=5000', 200],
   ['GET', '/restaurants?q=nar&cuisine=demo&has_discount=true&lat=40.4&lng=49.8&radius_m=3000&sort=distance&page=2&per_page=50', 200],
@@ -177,4 +188,4 @@ for (const [method, path, status, body] of cases) {
   }
   console.log(`PASS ${method} ${path} -> ${status}`);
 }
-console.log(`Passed ${cases.length} HTTP mock checks and 9 contract metadata checks. Prism is stateless, not a backend.`);
+console.log(`Passed ${cases.length} HTTP mock checks and 10 contract metadata checks. Prism is stateless, not a backend.`);

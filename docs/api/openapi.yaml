@@ -163,6 +163,45 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '422':
           $ref: '#/components/responses/ValidationError'
+    delete:
+      tags: [Profile]
+      operationId: deleteMyAccount
+      summary: Öz müştəri hesabını sil
+      description: |
+        Yalnız cari müştəri. Telefon və ad anonimləşdirilir, bütün giriş tokenləri ləğv edilir.
+        Sifariş və ödəniş qeydləri mühasibat üçün saxlanılır. Eyni telefonla sonrakı
+        qeydiyyat yeni hesab yaradır. Sifarişi ləğv etmir və geri ödəniş etmir.
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Hesab silindi; cavabın gövdəsi yoxdur
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Restoran əməkdaşı və administrator hesabları üçün ayrıca idarəetmə tələb olunur
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Xidmət göstərilən sifariş tamamlanmalıdır
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Çox sayda sorğu; Retry-After başlığına baxın
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Xidmət müvəqqəti əlçatan deyil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 
   /restaurants:
     get:
