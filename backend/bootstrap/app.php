@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\KitchenChannelController;
+use App\Http\Controllers\TableLinkController;
 use App\Http\Middleware\SandboxPayments;
 use App\Http\Middleware\SetApiLocale;
 use App\Support\ApiErrors;
@@ -21,6 +22,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
         apiPrefix: 'api/v1',
         then: static function (): void {
+            Route::middleware('throttle:120,1,table-links')->controller(TableLinkController::class)->group(function (): void {
+                Route::get('/t/{token}', 'fallback');
+                Route::get('/.well-known/assetlinks.json', 'android');
+                Route::get('/.well-known/apple-app-site-association', 'apple');
+            });
             foreach (['privacy', 'terms'] as $page) {
                 Route::view('/'.$page, 'legal', ['page' => $page])->middleware('throttle:60,1,legal');
             }

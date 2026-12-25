@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Services\Restaurants\TableQrPdf;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -115,6 +116,29 @@ final class RestaurantAdminTest extends TestCase
         foreach (['restaurants', 'restaurant_translations', 'menu_categories', 'menu_items', 'tables'] as $table) {
             $this->assertDatabaseCount($table, 0);
         }
+    }
+
+    public function test_configured_qr_host_drives_the_actual_export_and_changing_it_changes_the_cards(): void
+    {
+        $server = $_SERVER;
+        $env = $_ENV;
+        try {
+            $_SERVER['QR_HOST'] = $_ENV['QR_HOST'] = 'links.example';
+            $_SERVER['QR_BASE_URL'] = $_ENV['QR_BASE_URL'] = '';
+            config(['tables' => require config_path('tables.php')]);
+        } finally {
+            $_SERVER = $server;
+            $_ENV = $env;
+        }
+        $id = $this->create();
+        $this->artisan('tables:qr-pdf', ['restaurant' => (string) $id])->assertSuccessful();
+        $files = glob(storage_path('app/restaurant-print/*.pdf'));
+        $this->assertCount(1, $files);
+        $bytes = file_get_contents($files[0]);
+        $tables = DB::table('tables')->where('restaurant_id', $id)->orderBy('number')->get(['number', 'qr_token'])->all();
+        $renderer = app(TableQrPdf::class);
+        $this->assertTrue($bytes === $renderer->render($id, $tables, 'https://links.example'));
+        $this->assertFalse($bytes === $renderer->render($id, $tables, 'https://other.example'));
     }
 
     public function test_private_pdf_is_paginated_scoped_and_reprint_does_not_mutate_tables(): void

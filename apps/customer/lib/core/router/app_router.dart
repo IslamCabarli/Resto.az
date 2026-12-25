@@ -45,7 +45,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/scan',
         name: 'scan',
-        builder: (_, _) => const ScanScreen(),
+        builder: (_, state) => ScanScreen(
+          link: state.extra is TableLink ? state.extra as TableLink : null,
+        ),
       ),
       GoRoute(
         path: '/cart',

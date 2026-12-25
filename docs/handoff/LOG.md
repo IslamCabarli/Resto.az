@@ -294,3 +294,8 @@
 - Nə edildi: Müştəri profilindən üçdilli təsdiqlə hesab silmə, şəxsi sahələrin təmizlənməsi, bütün tokenlərin ləğvi, maliyyə uçotunun saxlanması və /privacy, /terms layihələri.
 - Necə yoxlandı: Backend 851 test/11593 assertion, Pint 191, validate, iki audit, stack və Flutter 242+18+4. Ayrı PG/Redis-də 25 HTTP sorğusu: iki token 401, eyni nömrə ilə yeni hesab və boş tarixçə, logout 401, ödəniş və komissiya saxlanıldı. AZ/EN/RU 320px/200% testləri keçdi.
 - Sərhəd: Yalnız müştəri hesabı. Ödəniş və xidmət yekunlaşmadan silinmir. Vəkil təsdiqi, əlaqə, saxlanma, ehtiyat nüsxələr və xarici müraciət kanalı gözləyir; hüquqi mətnlər ictimai yayımlanmayıb.
+
+## 2026-12-25 — P06 feature/table-links
+- Nə edildi: QR_HOST üzrə üçdilli /t/ keçidi, mağaza ünvanları, Android və iOS assosiasiya sənədləri, eyni skan mexanizmi ilə açılan keçidlər və kartların yenidən çap təlimatı.
+- Necə yoxlandı: Backend 856 test/11691 assertion, Pint 193, validate, iki audit, stack; Flutter 244+18+4, Nginx sintaksisi, iOS plist. API 36 emulyatorunda ayrı PG/Redis ilə HTTPS VIEW ilk açılışda masa 5, açıq tətbiqdə masa 6; yad host rədd edildi. PDF ixracı yoxlanıldı.
+- Sərhəd: Keçid emulyatorda paketə yönəldilib. İctimai domen, cihazın avtomatik domen təsdiqi, mağaza və sertifikat dəyərləri, iOS build və fiziki çap gözləyir.

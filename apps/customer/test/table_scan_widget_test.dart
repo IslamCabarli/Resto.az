@@ -5,6 +5,7 @@ import 'package:customer/core/router/app_router.dart';
 import 'package:customer/features/menu/data/menu_repository.dart';
 import 'package:customer/features/menu/presentation/cart_controller.dart';
 import 'package:customer/features/qr/presentation/scan_screen.dart';
+import 'package:customer/features/qr/presentation/table_links.dart';
 import 'package:customer/features/restaurants/data/restaurant_detail_repository.dart';
 import 'package:customer/features/restaurants/data/restaurant_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -40,8 +41,9 @@ class _Camera {
 Future<ProviderContainer> _mount(
   WidgetTester t,
   _Camera camera,
-  FakeAdapter adapter,
-) async {
+  FakeAdapter adapter, {
+  Stream<String>? links,
+}) async {
   t.view.physicalSize = const Size(320, 660);
   t.view.devicePixelRatio = 1;
   addTearDown(() {
@@ -59,6 +61,7 @@ Future<ProviderContainer> _mount(
       ),
       menuProvider(1).overrideWith((_) async => demoMenu(1)),
       qrHostProvider.overrideWithValue('resto.az'),
+      if (links != null) tableLinkSourceProvider.overrideWithValue(links),
       scanCameraProvider.overrideWithValue(camera.build),
     ],
   );
@@ -68,12 +71,80 @@ Future<ProviderContainer> _mount(
     UncontrolledProviderScope(container: c, child: const RestoApp()),
   );
   await t.pumpAndSettle();
+  if (links != null) return c;
   await t.tap(find.byKey(const ValueKey('scan-table')));
   await t.pumpAndSettle();
   return c;
 }
 
 void main() {
+  testWidgets(
+    'link stream accepts only canonical hosts and handles cold and warm links once',
+    (t) async {
+      final stream = StreamController<String>()..add(_url);
+      addTearDown(stream.close);
+      final api = FakeAdapter((_) => _success);
+      final c = await _mount(t, _Camera(), api, links: stream.stream);
+      final router = c.read(routerProvider);
+      expect(api.requests, hasLength(1));
+      expect(api.requests.single.path, 'tables/resolve');
+      expect(api.requests.single.headers.containsKey('Authorization'), isFalse);
+      expect(router.state.uri.toString(), '/restaurants/1/menu');
+      expect(find.text('Table 5'), findsOneWidget);
+      router.pop();
+      await t.pumpAndSettle();
+      for (final invalid in [
+        'https://elsewhere.example/t/abc12345',
+        '$_url#x',
+        '$_url?x',
+        'https://resto.az/t/%61bc12345',
+        'https://resto.az/t/foo/../abc12345',
+      ]) {
+        stream.add(invalid);
+      }
+      stream.addError(StateError('unavailable'));
+      await t.pumpAndSettle();
+      expect(api.requests, hasLength(1));
+      expect(router.state.uri.path, '/');
+      stream
+        ..add(_url)
+        ..add(_url);
+      await t.pumpAndSettle();
+      expect(api.requests, hasLength(2));
+      expect(router.state.uri.toString(), '/restaurants/1/menu');
+    },
+  );
+
+  testWidgets(
+    'incoming link does not bypass cart confirmation or leak in a failure',
+    (t) async {
+      final stream = StreamController<String>();
+      addTearDown(stream.close);
+      var ok = true;
+      final api = FakeAdapter((_) => ok ? _success : (404, {'message': _url}));
+      final c = await _mount(t, _Camera(), api, links: stream.stream);
+      const old = (restaurantId: 1, id: 55, number: 6);
+      c.read(tableProvider.notifier).select(old);
+      c.read(cartProvider.notifier).add(demoMenu(1).first.items.first, old);
+      stream.add(_url);
+      for (var i = 0; i < 7; i++) {
+        await t.pump(const Duration(milliseconds: 150));
+      }
+      expect(find.byType(AlertDialog), findsOneWidget);
+      await t.tap(find.text('Keep cart'));
+      await t.pumpAndSettle();
+      expect(c.read(tableProvider), old);
+      expect(c.read(cartProvider).count, 1);
+      ok = false;
+      stream.add(_url);
+      await t.pumpAndSettle();
+      expect(c.read(routerProvider).state.uri.toString(), '/scan');
+      expect(find.byKey(const ValueKey('scan-error')), findsOneWidget);
+      expect(find.textContaining('abc12345'), findsNothing);
+      expect(c.read(tableProvider), old);
+    },
+  );
+
   testWidgets(
     'invalid QR and late frames ignored, retry binds browsing cart exactly once',
     (t) async {

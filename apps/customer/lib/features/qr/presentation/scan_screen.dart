@@ -36,10 +36,23 @@ final scanCameraProvider = Provider<CameraBuilder>(
       ),
 );
 
-enum _Step { camera, manual, checking, error }
+// A one-use in-memory handoff. Never put the token in router paths or storage.
+final class TableLink {
+  TableLink(this._token);
+  String? _token;
+
+  String? take() {
+    final token = _token;
+    _token = null;
+    return token;
+  }
+}
+
+enum _Step { camera, manual, opening, checking, error }
 
 class ScanScreen extends ConsumerStatefulWidget {
-  const ScanScreen({super.key});
+  const ScanScreen({super.key, this.link});
+  final TableLink? link;
   @override
   ConsumerState<ScanScreen> createState() => _ScanScreenState();
 }
@@ -49,6 +62,17 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   int attempt = 0;
   AppError? issue;
   CancelToken? pending;
+
+  @override
+  void initState() {
+    super.initState();
+    final link = widget.link;
+    if (link == null) return;
+    step = _Step.opening;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) resolve(link.take());
+    });
+  }
 
   @override
   void dispose() {
@@ -149,7 +173,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     final l = AppLocalizations.of(context);
     final generation = attempt;
     final body = switch (step) {
-      _Step.checking => Center(
+      _Step.opening || _Step.checking => Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

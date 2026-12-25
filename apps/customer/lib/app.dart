@@ -5,11 +5,13 @@ import 'package:resto_core/resto_core.dart';
 import 'core/l10n/generated/app_localizations.dart';
 import 'core/router/app_router.dart';
 import 'features/menu/presentation/cart_controller.dart';
+import 'features/qr/presentation/table_links.dart';
 
 class RestoApp extends ConsumerWidget {
   const RestoApp({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(tableLinkListenerProvider);
     // Restore /me only when a token exists; public browsing is never blocked.
     ref.listen(sessionProvider, (previous, next) {
       final oldUser = previous?.asData?.value;
