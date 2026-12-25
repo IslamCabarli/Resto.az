@@ -171,7 +171,7 @@ T02 yoxlamaları: 95 backend test/2172 assertion, Pint 45 fayl; ayrıca real Pos
 
 `be/auth-otp` namizədində public `POST /api/v1/auth/otp/request` (204), `POST /api/v1/auth/otp/verify` (top-level `token`, `user`), bearer `GET|HEAD /api/v1/me`, `PATCH /api/v1/me` (`data`) və `POST /api/v1/auth/logout` (204) var. Logout yalnız cari tokeni silir; `/me` yalnız öz istifadəçisinin `name`/`locale` sahələrini dəyişir. Cookie/session auth və Sanctum SPA/CSRF route-u aktiv deyil.
 
-OTP: hash-only, 5 dəqiqə, maksimum 5 verify cəhdi; request hər telefon **və** IP üçün 3/600 saniyədir. `123456` yalnız `APP_ENV=local`-dır; `SMS_DRIVER=log` yalnız redacted lokal hadisə yazır — telefon/kod/token yox. Nonlocal mühitdə real SMS qurulmayıb, default log sender 503 ilə fail-closed davranır. Bu production SMS hazırlığı deyil.
+OTP: hash-only, 5 dəqiqə, maksimum 5 verify cəhdi; request hər telefon **və** IP üçün 3/600 saniyədir. `123456` yalnız `APP_ENV=local`-dır; `SMS_DRIVER=log` yalnız local/staging-də şəxsi məlumatsız hadisə yazır; kodu göstərmir, SMS göndərmir. Local xaricində standart `none`-dır (503). Staging-də sabit kod işləmir. [Real SMS üçün tələblər](docs/sms/PROVIDER_CHECKLIST.md).
 
 Mövcud `.env`/açarı saxlayaraq yeni migration-ları tətbiq et. Yalnız lokal demo admin üçün seeder idempotentdir və mövcud istifadəçini adminə yüksəltmir:
 

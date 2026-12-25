@@ -496,11 +496,51 @@ class AuthOtpTest extends TestCase
         return ['testing' => ['testing'], 'staging' => ['staging'], 'production' => ['production']];
     }
 
-    #[DataProvider('nonlocalEnvironments')]
-    public function test_default_log_sender_fails_safe_outside_local_even_with_debug_true(string $environment): void
+    public function test_staging_log_records_a_challenge_but_never_permits_the_local_shortcut(): void
+    {
+        $this->app['env'] = 'staging';
+        config(['app.debug' => false, 'otp.sms_driver' => 'log']);
+        $this->app->forgetInstance(SmsSender::class);
+        Log::spy();
+        $this->requestOtp()->assertNoContent();
+        Log::shouldHaveReceived('info')->once()->with('Sandbox OTP challenge issued.');
+        $this->assertFalse(Hash::check('123456', OtpCode::query()->sole()->code_hash));
+        $this->assertInvalidOtp($this->verifyOtp('123456'));
+        $this->assertDatabaseCount('personal_access_tokens', 0);
+    }
+
+    public function test_production_limits_cover_requests_attempts_and_expiry_with_an_injected_sender(): void
+    {
+        $this->app['env'] = 'production';
+        config(['app.debug' => false]);
+        $this->freezeSecond();
+        $this->requestOtp()->assertNoContent();
+        $code = $this->sms->latestCode();
+        for ($i = 0; $i < 5; $i++) {
+            $this->assertInvalidOtp($this->verifyOtp('123456'));
+        }
+        $this->assertInvalidOtp($this->verifyOtp($code));
+        $this->assertSame(5, OtpCode::query()->sole()->attempts);
+        $this->requestOtp()->assertNoContent();
+        $this->travel(300)->seconds();
+        $this->assertInvalidOtp($this->verifyOtp($this->sms->latestCode()));
+        $this->requestOtp()->assertNoContent();
+        $this->requestOtp()->assertTooManyRequests()->assertHeader('Retry-After');
+        $this->assertDatabaseCount('personal_access_tokens', 0);
+        $this->travel(301)->seconds();
+        $this->requestOtp()->assertNoContent();
+    }
+
+    public static function unavailableDrivers(): array
+    {
+        return [['testing', 'log'], ['production', 'log'], ['local', 'none'], ['staging', 'none'], ['production', 'none']];
+    }
+
+    #[DataProvider('unavailableDrivers')]
+    public function test_unavailable_sms_fails_safe_even_with_debug_true(string $environment, string $driver): void
     {
         $this->app['env'] = $environment;
-        config(['app.debug' => true, 'otp.sms_driver' => 'log']);
+        config(['app.debug' => true, 'otp.sms_driver' => $driver]);
         $this->app->forgetInstance(SmsSender::class);
         $response = $this->requestOtp()->assertStatus(503)->assertJsonPath('code', 'service_unavailable');
         $this->assertSame(['code', 'message', 'errors'], array_keys($response->json()));

@@ -1,6 +1,6 @@
 # Resto staging — operator runbook
 
-**Not a live deployment.** T22 stays open until an authorized server deployment and an external HTTPS health response are verified. This is an isolated staging stack, not the development compose file. One host with two PHP-FPM replicas is not multi-host high availability. Fake payments only, no real SMS. The existing nonlocal OTP sender remains unavailable, never the fixed LOCAL code. Do not import real people or use live payment data.
+**Not a live deployment.** T22 stays open until an authorized server deployment and an external HTTPS health response are verified. This is an isolated staging stack, not the development compose file. One host with two PHP-FPM replicas is not multi-host high availability. Fake payments only, no real SMS. The staging stack pins [SMS_DRIVER=none](../docs/sms/PROVIDER_CHECKLIST.md); login requires an approved sender, never the fixed LOCAL code. Do not import real people or use live payment data.
 
 ## Before provisioning (owner decisions)
 

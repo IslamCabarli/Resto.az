@@ -49,7 +49,7 @@ def valid(services, check_tls=False):
     tls = next(Path(v['source']) for v in gateway['volumes'] if v['target'] == '/etc/resto-tls')
     return (
         app['APP_ENV'] == 'staging' and app['APP_DEBUG'] == 'false'
-        and app['PAYMENT_DRIVER'] == 'fake' and app['SMS_DRIVER'] == 'unavailable'
+        and app['PAYMENT_DRIVER'] == 'fake' and app['SMS_DRIVER'] == 'none'
         and app['APP_KEY'].startswith('base64:') and len(base64.b64decode(app['APP_KEY'][7:], validate=True)) == 32
         and len(set(passwords)) == len(passwords)
         and all(re.fullmatch('[0-9a-f]{64}', value) for value in passwords)

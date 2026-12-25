@@ -279,3 +279,8 @@
 - Nə edildi: Ödəniş görünüşü PaymentMethodSheet-ə ayrıldı. WALLET_PAY_ENABLED standart olaraq bağlıdır; Android manifesti və iOS entitlement şablonu üçün açıq merchant ID ayarları sənədləşdirildi.
 - Necə yoxlandı: Backend 831 test/11389 assertion, Pint 187, validate, iki audit və stack; Flutter analyze, 231+18+4 test. Bayraq açıq 19 ödəniş testi; Gradle birləşmiş manifestində 4 rejim, iOS plist statik yoxlandı.
 - Sərhəd: Cüzdan görünüşü əməliyyat aparmır, yalnız server ödənişi təsdiqləyir. Real hesablar və imzalama gözləyir. Windows-da iOS build və cihaz sınağı aparılmadı.
+
+## 2026-12-25 — P04 be/sms-providers
+- Nə edildi: SmsProvider, none və yalnız local/staging-də məxfi məlumat yazmayan log sürücüsü, adapter seçimi, AZ/EN/RU şablonları və provayder təlimatı.
+- Necə yoxlandı: 846 test/11500 assertion, Pint 189, validate, iki audit, stack və Flutter 231+18+4. İzolə PostgreSQL/Redis-də 19 HTTP-kernel sorğusu: production log/none 503, limit, müddət, təkrar istifadə və staging sabit kod rəddi.
+- Sərhəd: Real SMS və sender ID gözləyir. Production sınağında uğurlu göndəriş əvəzinə müvəqqəti yaddaş adapteri istifadə edildi. Staging Compose none rejimindədir.
