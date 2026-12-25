@@ -20,7 +20,7 @@ flutter test --no-pub
 flutter run -d emulator-5562 --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
 ```
 
-Omit DISCOVERY_API_BASE_URL for real list, detail and review reads. A normal debug run already defaults to the URL above. Use a fresh build to change compile-time defines. See [Android and API evidence](verification/t07-real-discovery.md).
+Omit DISCOVERY_API_BASE_URL for real list, detail and review reads. Pass the API URL explicitly, even in debug. Use a fresh build to change compile-time defines. See [Android and API evidence](verification/t07-real-discovery.md).
 
 ### Optional: debug mock discovery only
 
@@ -46,7 +46,7 @@ validation, live restaurant behavior or payment logic. The real auth backend mus
 be started separately by the backend owner; Prism is used only for public discovery
 in the T03 command above.
 
-`API_BASE_URL` now defaults to the real local backend,
+`API_BASE_URL` is required. Example for the Android emulator:
 `http://10.0.2.2:8000/api/v1`. Without `DISCOVERY_API_BASE_URL`, discovery uses that
 same main URL, with no automatic fallback after a network/server error. The
 optional discovery override is explicit and **debug-only**. Profile and release
@@ -237,7 +237,7 @@ camera access and aim at a Resto table code. On denial you can retry or browse
 without the camera. A successful scan opens the restaurant menu with the table
 number. A conflicting cart requires confirmation before it is cleared.
 
-Use `--dart-define=QR_HOST=resto.az` to set the expected host (default shown).
+Use `--dart-define=QR_HOST=qr.example` with your approved host. No default; see [P01 builds](../../docs/release/README.md).
 The QR is an HTTPS link with path `/t/<token>`. The app does not open that URL;
 it sends only the token to the configured discovery API's table resolver.
 Debug builds also offer manual entry of a raw test token. Never publish a real

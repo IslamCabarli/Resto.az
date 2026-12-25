@@ -13,7 +13,7 @@ void main() {
   test(
     'preserves case in the only token segment and supports a configured host',
     () {
-      expect(TableQr.parse('$url$code'), code);
+      expect(TableQr.parse('$url$code', expectedHost: 'resto.az'), code);
       expect(
         TableQr.parse(
           'https://Pilot.Example/t/$code',
@@ -22,9 +22,15 @@ void main() {
         code,
       );
       expect(TableQr.parse('$url$code', expectedHost: 'pilot.example'), isNull);
-      expect(TableQr.parse(url + 'a' * 255), hasLength(255));
+      expect(
+        TableQr.parse(url + 'a' * 255, expectedHost: 'resto.az'),
+        hasLength(255),
+      );
     },
   );
+  test('no configured QR origin means no scans', () {
+    expect(TableQr.parse('$url$code', expectedHost: ''), isNull);
+  });
   for (final (index, value) in [
     null,
     '',
@@ -50,7 +56,7 @@ void main() {
     '$url$code\\x',
   ].indexed) {
     test('reject noncanonical QR case $index', () {
-      expect(TableQr.parse(value), isNull);
+      expect(TableQr.parse(value, expectedHost: 'resto.az'), isNull);
     });
   }
   test(
@@ -59,6 +65,7 @@ void main() {
       final storage = MemoryStorage();
       final c = ProviderContainer(
         overrides: [
+          testApi,
           storageProvider.overrideWithValue(storage),
           initialLocaleProvider.overrideWithValue('ru'),
         ],
@@ -101,7 +108,7 @@ void main() {
     },
   );
   test('malformed resolution is never a table binding', () async {
-    final c = ProviderContainer();
+    final c = ProviderContainer(overrides: [testApi]);
     addTearDown(c.dispose);
     for (final table in [
       null,

@@ -1,10 +1,7 @@
 /// Only the configured host and one canonical, URL-safe token segment.
 /// Match the original text before URI normalization (no escapes or dot paths).
 abstract final class TableQr {
-  static const host = String.fromEnvironment(
-    'QR_HOST',
-    defaultValue: 'resto.az',
-  );
+  static const host = String.fromEnvironment('QR_HOST');
   static final _label = RegExp(
     r'^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$',
   );

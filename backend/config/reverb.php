@@ -5,9 +5,9 @@ $connection = config('broadcasting.connections.reverb');
 return [
     'default' => 'reverb',
     'servers' => ['reverb' => [
-        'host' => env('REVERB_SERVER_HOST', '127.0.0.1'),
-        'port' => (int) env('REVERB_SERVER_PORT', 8080),
-        'hostname' => env('REVERB_HOST', '127.0.0.1'),
+        'host' => env('REVERB_SERVER_HOST'),
+        'port' => (int) filter_var(env('REVERB_SERVER_PORT'), FILTER_VALIDATE_INT),
+        'hostname' => env('REVERB_HOST'),
         'options' => ['tls' => []],
         'max_request_size' => 262144,
         'scaling' => ['enabled' => false],

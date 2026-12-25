@@ -68,10 +68,13 @@ void main() {
   test(
     'independent containers isolate locale and public vs private clients',
     () {
-      final a = ProviderContainer(
-        overrides: [initialLocaleProvider.overrideWithValue('ru')],
+      final api = configProvider.overrideWithValue(
+        AppConfig('https://api.test/api/v1'),
       );
-      final b = ProviderContainer();
+      final a = ProviderContainer(
+        overrides: [api, initialLocaleProvider.overrideWithValue('ru')],
+      );
+      final b = ProviderContainer(overrides: [api]);
       addTearDown(a.dispose);
       addTearDown(b.dispose);
       expect(a.read(localeProvider).languageCode, 'ru');

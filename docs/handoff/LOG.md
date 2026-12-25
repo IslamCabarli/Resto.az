@@ -259,3 +259,8 @@
 - Nə edildi: Yalnız Composer lock: league/commonmark 2.10.10 → 2.11.1 və predis/predis 3.8.1 → 3.8.2. Üç xəbərdarlığa görə P01-dən əvvəl ayrıca düzəliş.
 - Necə yoxlandı: Backend 801/11273, Pint 182, strict validate, iki keşsiz audit təmiz; PostgreSQL/PostGIS və Redis cache/queue, Flutter analyze və 229+18+4 test keçdi.
 - Sərhəd: Audit istisnası əlavə edilmədi. API, tətbiq, sxem və şəxsi mühit faylları dəyişmədi; P09-un tam təhlükəsizlik baxışı deyil.
+
+## 2026-12-25 — P01 prelaunch/config
+- Nə edildi: Backend və Flutter ünvanları env/define-dan; production boot və config:check, yalnız açıq CORS siyahısı, mobil bearer rejimi, şərhli şablon və build təlimatı.
+- Necə yoxlandı: Backend 827/11328, Pint 185, validate və hər iki audit, stack, Flutter analyze və 230+18+4 test; production sınaq ayarları keçdi, boş QR_HOST startı blokladı, health 200 və dörd CORS yoxlaması.
+- Sərhəd: Tətbiq mənbələrində sabit lokal host yoxdur; Docker-in təhlükəsiz loopback bind/probe və daxili DNS ünvanları, CI və mock alətləri ayrıca infrastruktur elementləridir. Real server və imzalı build yoxlanılmadı.

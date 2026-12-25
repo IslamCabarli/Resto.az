@@ -34,7 +34,7 @@ final class PrintTableCodes extends Command
             $bytes = $pdf->render((int) $id, $tables, (string) config('tables.qr_base_url'));
             $path = $this->save($id, $bytes);
         } catch (Throwable) {
-            $this->error('Export failed. Verify QR_BASE_URL, table data and private storage.');
+            $this->error('Export failed. Verify QR_HOST / QR_BASE_URL, table data and private storage.');
 
             return self::FAILURE;
         }

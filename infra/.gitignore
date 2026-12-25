@@ -1,6 +1,7 @@
 *.env
 *.env.*
 !staging/server.env.template
+!.env.production.example
 *.pem
 *.key
 *.rdb

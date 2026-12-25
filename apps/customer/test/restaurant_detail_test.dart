@@ -39,7 +39,7 @@ void main() {
       final storage = MemoryStorage()
         ..values[StorageKeys.token] = 'private-token';
       final c = ProviderContainer(
-        overrides: [storageProvider.overrideWithValue(storage)],
+        overrides: [testApi, storageProvider.overrideWithValue(storage)],
       );
       addTearDown(c.dispose);
       c.read(publicDioProvider).httpClientAdapter = adapter;
@@ -61,7 +61,7 @@ void main() {
   );
   test('Latest five from the returned review page are sorted; invalid ratings rejected', () async {
     final c = ProviderContainer(
-      overrides: [storageProvider.overrideWithValue(MemoryStorage())],
+      overrides: [testApi, storageProvider.overrideWithValue(MemoryStorage())],
     );
     addTearDown(c.dispose);
     c.read(publicDioProvider).httpClientAdapter = FakeAdapter(

@@ -5,6 +5,34 @@
 - [App icon](icon-512.png) · original forest, cream and apricot fork monogram. Native rasters plus the 512 px store master can be regenerated from the repository root with `uv run --no-project --with pillow python docs/release/render_icon.py` (developer tooling only).
 - [Listing drafts and nine screenshot links](listing.md) · [Privacy notice drafts and review gates](privacy.md). Review each language with the owner. The screenshots use local fictional data and do not show QR contents, credentials, phone numbers or real orders. Confirm store-specific requirements and capture new screenshots on approved final builds. No iOS screenshot is claimed.
 
+## P01 · Environment-specific builds
+
+Use the commands below from the repository root (Bash). A Flutter build embeds public settings; changing the server environment alone does **not** change an installed app. Never use a secret, token, signing property or webhook credential in a define. There is no implicit API/QR host. Missing API configuration is an error; missing QR_HOST rejects scans. The customer consumes API_BASE_URL and QR_HOST, the kitchen consumes API_BASE_URL, REVERB_URL, REVERB_APP_KEY and optionally REVERB_ORIGIN. Without socket settings, kitchen uses authenticated REST reconciliation. Keep DISCOVERY_API_BASE_URL unset outside explicit debug mock tests.
+
+~~~bash
+# Use a separate shell per environment. Set only public values.
+build_pair() {
+  (cd apps/customer && flutter build apk "$1" --no-pub \
+    --dart-define="API_BASE_URL=${API:?}/api/v1" --dart-define="QR_HOST=${QR_HOST:?}") &&
+  (cd apps/restaurant && flutter build apk "$1" --no-pub \
+    --dart-define="API_BASE_URL=${API:?}/api/v1" --dart-define="REVERB_URL=${SOCKET:?}" \
+    --dart-define="REVERB_APP_KEY=${PUBLIC_KEY:?}" --dart-define="REVERB_ORIGIN=${ORIGIN:?}")
+}
+
+# LOCAL Android emulator. Set LOCAL_QR_HOST, PUBLIC_KEY and LOCAL_ORIGIN first.
+API=http://10.0.2.2:8000 QR_HOST=${LOCAL_QR_HOST:?} SOCKET=ws://10.0.2.2:8080 ORIGIN=${LOCAL_ORIGIN:?} build_pair --debug
+# Staging: approved dedicated IP or DNS with trusted TLS. Use the staging public key.
+API=https://${STAGING_HOST:?} QR_HOST=${STAGING_HOST:?} SOCKET=wss://${STAGING_HOST:?} ORIGIN=https://${STAGING_HOST:?} build_pair --debug
+# Production: only after the signing, service, legal and distribution gates below.
+API=https://${API_HOST:?} QR_HOST=${PRODUCTION_QR_HOST:?} SOCKET=wss://${WS_HOST:?} ORIGIN=https://${WS_HOST:?} build_pair --release
+~~~
+
+Set PUBLIC_KEY to that environment's public Reverb app key before each command. For LOCAL use the origin matching the server allowlist. When testing via USB, reverse only the approved ports and substitute the device loopback address. An unsigned kitchen build is not distributable; verify separate Android signing identities first. No production build was signed here.
+
+**Server:** use backend/.env.example for LOCAL only. For staging follow infra/README.md and its dedicated private template (not production). For production copy the key inventory in infra/.env.production.example to a private server-only file; fill required keys and omit unused optional settings rather than overriding defaults with empty strings. Supply only deployment values for the active stack; optional unused framework transports such as AWS/SQS are not required. Keep network listeners private. Set QR_HOST on the server to match the customer and regenerate cards after changing it. Do not enable SPA guards or wildcard browser origins. A native app needs no CORS grant.
+
+Use fresh per-environment config caches. Before accepting traffic or starting workers run **php artisan config:check** with APP_ENV=production. The same checks run at production app boot, including the resolved PostgreSQL/Redis, HTTPS, QR and Reverb settings. The check never tests credentials, connectivity or provider availability. Invalid cached values require removing that deployment's config cache before rebuilding it. Never move a config cache between environments or commit it. Follow the VPS, signing and device gates independently.
+
 ## Local checks · 2026-12-19
 
 Source e7fce52a6f43c0d00270a7dcf67a28126270e62d. Android API 36 x86_64, ordinary lib/main.dart, no mock override. The debug APK SHA-256 was 32a68dfbf8607b77193e975f8535d70e967b05ce0d47c256f92d046b76190e27. Android packaging metadata confirms Resto, az.resto.customer, version 1.0.0+1. Installed on a dedicated read-only/no-snapshot emulator, verified cold splash and normal startup, AZ/EN/RU guest discovery, menu and cart with the local backend, including an English and Russian relaunch. Each localized cart showed 27.01 minus 2.50 = 24.51 AZN (estimate only). Nine distinct 1080×2160 captures inspected. No account login, payment, order submission, webcam or physical phone. Temporary display size reset and emulator stopped. Earlier API 36 instance left alone. Android debug badge hidden for capture; that does not change the build mode.

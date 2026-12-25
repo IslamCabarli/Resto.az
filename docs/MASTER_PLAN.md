@@ -93,7 +93,25 @@ Task checklist (tick when merged into develop with all done-criteria met):
 - [x] T23 be/hardening + load test
 - [ ] T24 app/release-prep
 
-- [ ] T25 qa-e2e
+- [ ] T25 qa-e2e (superseded, not accepted)
+
+**2026-12-25 · RESTO_PRELAUNCH_TASKS.md amendment:** Murad replaced T25 with P01–P14 in order, in this conversation, one task PR each into develop. Separate additive contracts first. T22/T24 external gates are not waived. No main merge, tag, publication, purchase or real payments are implied.
+
+- [x] P01 Environment configuration · [build and production checks](release/README.md)
+- [ ] P02 Payment provider boundary
+- [ ] P03 Mobile wallet flag
+- [ ] P04 SMS provider boundary
+- [ ] P05 Account deletion and privacy
+- [ ] P06 QR application links
+- [ ] P07 Deployment, backups and recovery
+- [ ] P08 Environment-aware smoke checks
+- [ ] P09 Security checklist
+- [ ] P10 Monitoring
+- [ ] P11 Restaurant operations and pilot fixtures
+- [ ] P12 Android release preparation and iOS static review
+- [ ] P13 Optional push boundary
+- [ ] P14 Full regression, rehearsal and handoff
+
 - [ ] FREEZE 18 Jan: no new features, only fixes
 
 If time runs short, cut in this order (first cut first): T21 admin tools (use CSV/seeders), T13 reviews, distance sorting/location, T20 payout ledger, T17 realtime (kitchen app polls every 5 s instead). NEVER cut: auth, restaurants and menu, QR to table, orders, kitchen app, sandbox payment, coupon logic, CI, security rules.

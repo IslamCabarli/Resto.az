@@ -93,7 +93,10 @@ void main() {
     'Auth repository honors exact paths, body and distinct response envelopes',
     () async {
       final container = ProviderContainer(
-        overrides: [storageProvider.overrideWithValue(MemoryStorage())],
+        overrides: [
+          testApi,
+          storageProvider.overrideWithValue(MemoryStorage()),
+        ],
       );
       addTearDown(container.dispose);
       final adapter = FakeAdapter(
@@ -121,7 +124,7 @@ void main() {
   );
   test('Malformed login response never persists a token', () async {
     final container = ProviderContainer(
-      overrides: [storageProvider.overrideWithValue(MemoryStorage())],
+      overrides: [testApi, storageProvider.overrideWithValue(MemoryStorage())],
     );
     addTearDown(container.dispose);
     container.read(dioProvider).httpClientAdapter = FakeAdapter(

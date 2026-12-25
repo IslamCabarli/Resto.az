@@ -56,7 +56,7 @@ void main() {
       final storage = MemoryStorage()
         ..values[StorageKeys.token] = 'test-only-token';
       final container = ProviderContainer(
-        overrides: [storageProvider.overrideWithValue(storage)],
+        overrides: [testApi, storageProvider.overrideWithValue(storage)],
       );
       addTearDown(container.dispose);
       final adapter = FakeAdapter((_) => (200, {'data': {}}));
@@ -86,7 +86,7 @@ void main() {
   );
   test('Contract validation errors become AppError', () async {
     final container = ProviderContainer(
-      overrides: [storageProvider.overrideWithValue(MemoryStorage())],
+      overrides: [testApi, storageProvider.overrideWithValue(MemoryStorage())],
     );
     addTearDown(container.dispose);
     container.read(dioProvider).httpClientAdapter = FakeAdapter(

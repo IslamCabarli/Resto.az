@@ -13,6 +13,8 @@ import '../../menu/presentation/cart_widgets.dart';
 import '../data/table_repository.dart';
 import '../domain/table_qr.dart';
 
+final qrHostProvider = Provider<String>((ref) => TableQr.host);
+
 typedef CameraBuilder = Widget Function(
   ValueChanged<String?> detect,
   Widget Function(bool denied) failure,
@@ -174,7 +176,12 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
                   if (mounted &&
                       step == _Step.camera &&
                       generation == attempt) {
-                    resolve(TableQr.parse(raw));
+                    resolve(
+                      TableQr.parse(
+                        raw,
+                        expectedHost: ref.read(qrHostProvider),
+                      ),
+                    );
                   }
                 },
                 (denied) => recovery(denied ? l.scanDenied : l.scanCameraError),

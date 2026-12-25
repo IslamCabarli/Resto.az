@@ -1,12 +1,12 @@
 <?php
 
 // Never fall back to a log broadcaster: order notes are private.
-$scheme = env('REVERB_SCHEME', 'https');
-$host = env('REVERB_HOST', '127.0.0.1');
+$scheme = env('REVERB_SCHEME');
+$host = env('REVERB_HOST');
 $key = env('REVERB_APP_KEY');
 $secret = env('REVERB_APP_SECRET');
 $id = env('REVERB_APP_ID');
-$port = (int) env('REVERB_PORT', 443);
+$port = (int) filter_var(env('REVERB_PORT'), FILTER_VALIDATE_INT);
 $client = ['connect_timeout' => 2, 'timeout' => 4, 'allow_redirects' => false];
 // Compose aliases cannot route an IP literal. Connect privately while preserving
 // the signed request URL, Host header and TLS certificate identity.
@@ -20,6 +20,7 @@ $enabled = env('BROADCAST_CONNECTION') === 'reverb'
     && is_string($secret) && strlen(trim($secret)) >= 32
     && is_string($key) && preg_match('/\A[A-Za-z0-9_-]+\z/', $key)
     && is_string($id) && preg_match('/\A[A-Za-z0-9_-]+\z/', $id)
+    && $port >= 1 && $port <= 65535
     && is_string($host) && filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)
     && ($scheme === 'https' || ($scheme === 'http' && in_array(env('APP_ENV'), ['local', 'testing'], true)));
 
