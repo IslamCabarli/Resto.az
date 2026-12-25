@@ -21,6 +21,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
         apiPrefix: 'api/v1',
         then: static function (): void {
+            foreach (['privacy', 'terms'] as $page) {
+                Route::view('/'.$page, 'legal', ['page' => $page])->middleware('throttle:60,1,legal');
+            }
             Route::post('/broadcasting/auth', KitchenChannelController::class)->middleware(['api', 'auth:sanctum', 'throttle:kitchen-channel']);
         },
     )

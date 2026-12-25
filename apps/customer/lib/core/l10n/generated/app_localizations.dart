@@ -778,6 +778,42 @@ abstract class AppLocalizations {
   /// **'Yenidən cəhd et'**
   String get retry;
 
+  /// No description provided for @deleteAccount.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabı sil'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesab silinsin?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountInfo.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu əməliyyatı geri qaytarmaq olmur. Telefon nömrəniz, adınız, rəy mətnləri və sifariş qeydləriniz silinəcək. Bütün cihazlarda sessiyalar bağlanacaq. Bal və maliyyə qeydləri saxlanılacaq. Yenidən girişdə əvvəlki tarixçə və kuponlar əlçatan olmayacaq.'**
+  String get deleteAccountInfo;
+
+  /// No description provided for @keepAccount.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesabı saxla'**
+  String get keepAccount;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In az, this message translates to:
+  /// **'Hesab silindi.'**
+  String get accountDeleted;
+
+  /// No description provided for @deleteAccountPending.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödənişin və ya xidmətin tamamlanmasını gözləyin.'**
+  String get deleteAccountPending;
+
   /// No description provided for @logout.
   ///
   /// In az, this message translates to:

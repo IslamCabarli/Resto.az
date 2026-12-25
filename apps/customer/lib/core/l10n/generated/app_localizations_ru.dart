@@ -382,6 +382,26 @@ class AppLocalizationsRu extends AppLocalizations {
   String get retry => 'Повторить';
 
   @override
+  String get deleteAccount => 'Удалить аккаунт';
+
+  @override
+  String get deleteAccountTitle => 'Удалить аккаунт?';
+
+  @override
+  String get deleteAccountInfo =>
+      'Отменить это действие нельзя. Номер телефона, имя, тексты отзывов и примечания к заказам будут удалены. Все сеансы завершатся. Оценки и финансовые записи сохранятся. В новом аккаунте не будет прежней истории и купонов.';
+
+  @override
+  String get keepAccount => 'Оставить аккаунт';
+
+  @override
+  String get accountDeleted => 'Аккаунт удалён.';
+
+  @override
+  String get deleteAccountPending =>
+      'Дождитесь завершения платежа или обслуживания.';
+
+  @override
   String get logout => 'Выйти';
 
   @override

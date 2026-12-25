@@ -16,6 +16,54 @@ class ProfileScreen extends ConsumerStatefulWidget {
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   bool _busy = false;
+
+  Future<void> _confirmDeletion(int owner) async {
+    if (_busy) return;
+    final l = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        scrollable: true,
+        title: Text(l.deleteAccountTitle),
+        content: Text(l.deleteAccountInfo),
+        actions: [
+          TextButton(
+            key: const Key('keep-account'),
+            onPressed: () => Navigator.pop(dialog, false),
+            child: Text(l.keepAccount),
+          ),
+          FilledButton(
+            key: const Key('confirm-delete-account'),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialog).colorScheme.error,
+              foregroundColor: Theme.of(dialog).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(l.deleteAccount),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted || _busy) return;
+    setState(() => _busy = true);
+    try {
+      await ref.read(sessionProvider.notifier).deleteAccount(owner);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.accountDeleted)));
+      context.goNamed('restaurants');
+    } catch (error) {
+      if (!mounted) return;
+      final message = error is AppError && error.status == 409
+          ? l.deleteAccountPending
+          : errorMessage(l, error);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -124,6 +172,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             if (owner != null) ...[
               const SizedBox(height: 16),
               LoyaltyCard(owner, key: ValueKey('loyalty-$owner')),
+              if (session.asData?.value?.role == 'guest' &&
+                  session.asData?.value?.restaurantId == null)
+                TextButton(
+                  key: const Key('delete-account'),
+                  onPressed: _busy ? null : () => _confirmDeletion(owner),
+                  style: TextButton.styleFrom(
+                    foregroundColor: Theme.of(context).colorScheme.error,
+                  ),
+                  child: Text(l.deleteAccount),
+                ),
             ],
           ],
         ),

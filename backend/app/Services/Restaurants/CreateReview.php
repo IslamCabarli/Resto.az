@@ -15,6 +15,7 @@ final class CreateReview
     public function execute(User $user, string $restaurantId, array $input): stdClass
     {
         return DB::transaction(function () use ($user, $restaurantId, $input): stdClass {
+            $user = $user->lockProfile();
             // Compare the decimal path to the owned order before using any path value in SQL.
             $order = Order::query()->where('user_id', $user->id)->lockForUpdate()->find($input['order_id']);
             if (! $order || ! ctype_digit($restaurantId) || ltrim($restaurantId, '0') !== (string) $order->restaurant_id

@@ -105,6 +105,7 @@ class ApiClient {
     CancelToken? cancelToken,
     bool authenticated = true,
     String? idempotencyKey,
+    int? expectedStatus,
   }) async {
     // Relative paths preserve /api/v1 in Dio's baseUrl.
     if (path.startsWith('/') || path.contains('://')) {
@@ -118,10 +119,14 @@ class ApiClient {
         cancelToken: cancelToken,
         options: Options(
           method: method,
+          followRedirects: method == 'DELETE' ? false : null,
           headers: {'Idempotency-Key': ?idempotencyKey},
           extra: {'authenticated': authenticated},
         ),
       );
+      if (expectedStatus != null && response.statusCode != expectedStatus) {
+        throw const AppError('invalid_response');
+      }
       return response.data;
     } on DioException catch (error) {
       if (error.error is AppError) throw error.error!;

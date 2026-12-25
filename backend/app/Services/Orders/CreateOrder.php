@@ -21,6 +21,7 @@ final class CreateOrder
     public function execute(User $user, array $input, string $locale): Order
     {
         return DB::transaction(function () use ($user, $input, $locale): Order {
+            $user->lockProfile();
             $table = DiningTable::query()->select(['id', 'restaurant_id', 'number'])
                 ->whereKey($input['table_id'])->sharedLock()->first();
             $restaurant = $table ? Restaurant::query()->active()->whereKey($table->restaurant_id)->sharedLock()->first() : null;

@@ -12,6 +12,8 @@
 
 **Cihaz və seçimləriniz.** Tətbiq cihazın qorunan yaddaşında giriş məlumatını, dili və təkrar ödəniş cəhdini tanımaq üçün texniki açarı saxlaya bilər. Səbət tətbiqin yaddaşındadır. Xəritə, zəng və xarici şəkil xidmətləri ayrıca məlumat emal edə bilər. Hesabdan çıxmaq serverdəki tarixçəni silmir. Məlumatlarınıza baxmaq, düzəliş və silinmə tələbi üçün müraciət ünvanı: **[təsdiqlənəcək]**. Saxlama müddətləri: **[təsdiqlənəcək]**.
 
+**Hesabı silmək.** Profil → Hesabı sil seçin və təsdiqləyin. Əvvəlcə ödənişin və xidmətin tamamlanmasını gözləyin. Bütün sessiyalar bağlanır; telefon, ad, rəy mətni və sifariş qeydləriniz əsas sistemdən silinir. Bal, mühasibat üçün daxili nömrə ilə əlaqəli sifariş, ödəniş və bonus qeydləri saxlanılır. Eyni nömrə ilə yenidən giriş yeni hesab yaradır. Ehtiyat nüsxələrin saxlanma müddəti hələ təsdiqlənməyib.
+
 ## English
 
 **Discovery.** Browsing does not require an account. Resto sends search terms, filters and language preferences to its server. The server processes your IP address to handle requests and apply rate limits. If you select Near me and grant permission, the app includes a one-time location reading in nearby searches. Resto does not track your location in the background.
@@ -22,6 +24,8 @@
 
 **Device and choices.** The app can store access information, language and a technical identifier for retried payment attempts in secure device storage. The cart is held in memory. Map, dialer and external image services may separately process data. Signing out does not erase server history. Contact for access, correction and deletion requests: **[to be confirmed]**. Retention periods: **[to be confirmed]**.
 
+**Deleting your account.** Choose Profile → Delete account and confirm. Wait for pending payments and service to finish first. All sessions are revoked. Your phone number, name, review text and order notes are removed from the active system. Ratings, orders, payments and reward records remain linked to an internal ID for accounting. Signing in again with the same number creates a new account. Backup retention is pending approval.
+
 ## Русский
 
 **Поиск.** Просматривать рестораны можно без аккаунта. Resto передаёт серверу поисковые запросы, фильтры и выбранный язык. Сервер обрабатывает IP-адрес для выполнения запросов и ограничения их частоты. Если выбрать «Рядом» и дать разрешение, приложение однократно определит координаты и добавит их к запросам поиска поблизости. Resto не отслеживает геопозицию в фоновом режиме.
@@ -31,3 +35,5 @@
 **Аккаунт и отзывы.** При входе обрабатываются номер телефона, данные проверки одноразового кода и сеанса. В профиле могут храниться имя и язык. При публикации отзыва ваше отображаемое имя, оценка, комментарий и дата становятся общедоступными. Система хранит историю заказов, начисления, купоны, суммы, способы, статусы и идентификаторы тестовых платежей. В пилотной версии деньги не переводятся, данные карт не запрашиваются. Отправка реальных СМС не подключена.
 
 **Устройство и выбор.** Приложение может хранить в защищённом хранилище устройства данные входа, язык и технический идентификатор повторной попытки оплаты. Корзина находится в оперативной памяти. Карты, приложения для звонков и внешние сервисы изображений могут обрабатывать данные отдельно. Выход из аккаунта не удаляет историю на сервере. Контакт для запросов на доступ, исправление и удаление: **[будет подтверждён]**. Сроки хранения: **[будут подтверждены]**.
+
+**Удаление аккаунта.** Выберите «Профиль» → «Удалить аккаунт» и подтвердите. Сначала дождитесь завершения платежа и обслуживания. Все сеансы отзываются. Номер телефона, имя, тексты отзывов и примечания к заказам удаляются из основной системы. Оценки, заказы, платежи и бонусы остаются связаны с внутренним идентификатором для учёта. При повторном входе с тем же номером создаётся новый аккаунт. Срок хранения резервных копий ещё не утверждён.

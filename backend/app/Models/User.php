@@ -20,6 +20,16 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
 
+    // Call inside a transaction before writing customer data. A bearer may have
+    // been authenticated just before another request anonymized this account.
+    public function lockProfile(bool $exclusive = false): self
+    {
+        $profile = self::query()->lock($exclusive)->find($this->getKey());
+        abort_unless($profile && $profile->phone !== null && $profile->phone === $this->phone, 401);
+
+        return $profile;
+    }
+
     public function restaurant(): BelongsTo
     {
         return $this->belongsTo(Restaurant::class);
