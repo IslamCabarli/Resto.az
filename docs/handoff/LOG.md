@@ -264,3 +264,8 @@
 - Nə edildi: Backend və Flutter ünvanları env/define-dan; production boot və config:check, yalnız açıq CORS siyahısı, mobil bearer rejimi, şərhli şablon və build təlimatı.
 - Necə yoxlandı: Backend 827/11328, Pint 185, validate və hər iki audit, stack, Flutter analyze və 230+18+4 test; production sınaq ayarları keçdi, boş QR_HOST startı blokladı, health 200 və dörd CORS yoxlaması.
 - Sərhəd: Tətbiq mənbələrində sabit lokal host yoxdur; Docker-in təhlükəsiz loopback bind/probe və daxili DNS ünvanları, CI və mock alətləri ayrıca infrastruktur elementləridir. Real server və imzalı build yoxlanılmadı.
+
+## 2026-12-25 — P02 contract/p02-payments
+- Nə edildi: Yalnız ödəniş webhook-u üçün mövcud NotFound (404) cavabı əlavə edildi. Üç ödəniş əməliyyatının 404 metadatası yoxlanır.
+- Necə yoxlandı: Əlavə silindikdə əvvəlki sxemlə eynidir. Prism 36 HTTP + 9 metadata, Redocly 28 xəbərdarlıq, backend 827/11328, Pint 185, validate və auditlər, stack, Flutter 230+18+4.
+- Sərhəd: Bu PR davranışı dəyişmir. Production-da fake sürücünün 404 qaytarması P02 backend testləri ilə ayrıca yoxlanılacaq.
