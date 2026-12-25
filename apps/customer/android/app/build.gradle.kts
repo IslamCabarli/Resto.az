@@ -1,3 +1,4 @@
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -23,6 +24,16 @@ val uploadSettings = providers.environmentVariable("RESTO_UPLOAD_PROPERTIES").or
 fun Properties.signingValue(name: String): String = getProperty(name)?.takeIf { it.isNotBlank() }
     ?: throw GradleException("Incomplete upload signing configuration.")
 
+// pay_android contributes wallet.api.enabled=true. Override it in the app
+// manifest so native registration is opt-in just like the Flutter preview.
+val walletDefines = providers.gradleProperty("dart-defines").orNull.orEmpty()
+    .split(',').mapNotNull { encoded ->
+        runCatching { String(Base64.getDecoder().decode(encoded), Charsets.UTF_8) }.getOrNull()
+    }.filter { it.startsWith("WALLET_PAY_ENABLED=") || it.startsWith("GOOGLE_PAY_MERCHANT_ID=") }
+val walletEnabled = walletDefines.singleOrNull { it.startsWith("WALLET_PAY_ENABLED=") } == "WALLET_PAY_ENABLED=true" &&
+    walletDefines.singleOrNull { it.startsWith("GOOGLE_PAY_MERCHANT_ID=") }
+        ?.substringAfter('=')?.matches(Regex("[a-zA-Z0-9_.-]+")) == true
+
 android {
     namespace = "az.resto.customer"
     compileSdk = flutter.compileSdkVersion
@@ -35,6 +46,7 @@ android {
 
     defaultConfig {
         applicationId = "az.resto.customer"
+        manifestPlaceholders["restoWalletEnabled"] = walletEnabled.toString()
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
