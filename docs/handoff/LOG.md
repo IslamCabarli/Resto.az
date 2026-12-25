@@ -274,3 +274,8 @@
 - Nə edildi: PAYMENT_DRIVER=fake|none, WebhookVerifier, status sorğusu, production üçün 404 sərhədi, məxfi məlumat daşımayan xəta və provayder təlimatı.
 - Necə yoxlandı: 831 test/11389 assertion, Pint 187, validate və iki audit, stack, Flutter 230+18+4. Production kernel 404×3; ayrıca PostgreSQL/Redis: 29 HTTP, üç paralel sınaq, 5 iş, bir uğursuz işin dəqiq UUID ilə uğurlu təkrarı.
 - Sərhəd: Yalnız sandbox. İlk 401 middleware sırası ilə düzəldildi. Canlı müqavilə, adapter, müstəqil təhlükəsizlik və maliyyə baxışı gözlənilir. Real ödəniş və geri köçürmə olmayıb.
+
+## 2026-12-25 — P03 app/wallet-boundary
+- Nə edildi: Ödəniş görünüşü PaymentMethodSheet-ə ayrıldı. WALLET_PAY_ENABLED standart olaraq bağlıdır; Android manifesti və iOS entitlement şablonu üçün açıq merchant ID ayarları sənədləşdirildi.
+- Necə yoxlandı: Backend 831 test/11389 assertion, Pint 187, validate, iki audit və stack; Flutter analyze, 231+18+4 test. Bayraq açıq 19 ödəniş testi; Gradle birləşmiş manifestində 4 rejim, iOS plist statik yoxlandı.
+- Sərhəd: Cüzdan görünüşü əməliyyat aparmır, yalnız server ödənişi təsdiqləyir. Real hesablar və imzalama gözləyir. Windows-da iOS build və cihaz sınağı aparılmadı.

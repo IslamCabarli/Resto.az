@@ -5,6 +5,17 @@
 - [App icon](icon-512.png) · original forest, cream and apricot fork monogram. Native rasters plus the 512 px store master can be regenerated from the repository root with `uv run --no-project --with pillow python docs/release/render_icon.py` (developer tooling only).
 - [Listing drafts and nine screenshot links](listing.md) · [Privacy notice drafts and review gates](privacy.md). Review each language with the owner. The screenshots use local fictional data and do not show QR contents, credentials, phone numbers or real orders. Confirm store-specific requirements and capture new screenshots on approved final builds. No iOS screenshot is claimed.
 
+## P03 · Wallet previews (customer only)
+
+The default is **off**. The existing debug sandbox flow is independent. Only backend order status can show payment success, never an acknowledgement or a button tap. No wallet sheet, token handling, live SDK configuration or charging is enabled. See [provider requirements](../payments/PROVIDER_CHECKLIST.md).
+
+For an artwork preview only, append these flags to the customer build commands below. Use **one** flag per name, and the approved public merchant identifier for the platform. Do not pass private keys or API credentials.
+
+- Android: `--dart-define=WALLET_PAY_ENABLED=true --dart-define=GOOGLE_PAY_MERCHANT_ID="$GOOGLE_PAY_MERCHANT_ID"`. The app overrides the pay_android library's default manifest metadata (com.google.android.gms.wallet.api.enabled) using the same build definitions. Omitted, disabled or missing ID means no native registration. Check the merged manifest again after Flutter/Gradle/pay changes. The artwork uses TEST mode only; the ID is a configuration slot, not provider approval.
+- iOS: `--dart-define=WALLET_PAY_ENABLED=true --dart-define=APPLE_PAY_MERCHANT_ID="$APPLE_PAY_MERCHANT_ID"`. Requires the merchant. prefix. The template `apps/customer/ios/Runner/Wallet.entitlements.example` is deliberately not connected to the target. On an authorized Mac, create the merchant ID with the Apple team, enable Apple Pay on the correct app ID, merge the template into the approved Runner entitlements and set CODE_SIGN_ENTITLEMENTS. Set RESTO_APPLE_MERCHANT_ID in the approved Xcode build configuration to the **same** public ID (Dart defines do not automatically populate Xcode settings). Regenerate provisioning profiles, review the signed entitlements, and test on eligible hardware. Keep certificates and private keys external. No iOS build or Apple account verification on Windows.
+
+Omit the flags to revert and rebuild. Even when set, previews are inert. Use the provider's actual documentation and security review before implementing a real integration.
+
 ## P01 · Environment-specific builds
 
 Use the commands below from the repository root (Bash). A Flutter build embeds public settings; changing the server environment alone does **not** change an installed app. Never use a secret, token, signing property or webhook credential in a define. There is no implicit API/QR host. Missing API configuration is an error; missing QR_HOST rejects scans. The customer consumes API_BASE_URL and QR_HOST, the kitchen consumes API_BASE_URL, REVERB_URL, REVERB_APP_KEY and optionally REVERB_ORIGIN. Without socket settings, kitchen uses authenticated REST reconciliation. Keep DISCOVERY_API_BASE_URL unset outside explicit debug mock tests.

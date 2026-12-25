@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:customer/features/payments/data/payment_repository.dart';
 import 'package:customer/features/payments/domain/payment_session.dart';
+import 'package:customer/features/payments/domain/wallet_config.dart';
+import 'package:customer/features/payments/presentation/payment_method_sheet.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,6 +32,40 @@ PaymentRepository repo(FakeAdapter fake, MemoryStorage storage) {
 }
 
 void main() {
+  test(
+    'wallet preview is opt-in and requires a platform-specific public ID',
+    () {
+      const off = WalletConfig(
+        googleId: 'fixture',
+        appleId: 'merchant.fixture',
+      );
+      const google = WalletConfig(enabled: true, googleId: 'fixture');
+      const apple = WalletConfig(enabled: true, appleId: 'merchant.fixture');
+      for (final wallet in Wallet.values) {
+        expect(off.canPreview(wallet), isFalse);
+        expect(const WalletConfig(enabled: true).canPreview(wallet), isFalse);
+        expect(google.canPreview(wallet), wallet == Wallet.google);
+        expect(apple.canPreview(wallet), wallet == Wallet.apple);
+      }
+      for (final invalid in ['', ' ', ' bad', 'bad/id', 'bad@id']) {
+        final config = WalletConfig(
+          enabled: true,
+          googleId: invalid,
+          appleId: 'merchant.$invalid',
+        );
+        expect(config.canPreview(Wallet.google), isFalse);
+        expect(config.canPreview(Wallet.apple), isFalse);
+      }
+      expect(
+        const WalletConfig(
+          enabled: true,
+          appleId: 'fixture',
+        ).canPreview(Wallet.apple),
+        isFalse,
+      );
+    },
+  );
+
   for (final (name, field) in <(String, Map<String, dynamic>)>[
     ('wrong method', {'method': 'apple_pay'}),
     ('foreign amount', {'amount_minor': 1101}),
@@ -188,6 +224,15 @@ void main() {
       });
       final c = await mount(t, fake, route: '/orders/101');
       await tap(t, key('pay-order'));
+      final sheet = t.widget<PaymentMethodSheet>(
+        find.byType(PaymentMethodSheet),
+      );
+      const settings = WalletConfig.fromEnvironment();
+      expect(sheet.walletPreview != null, settings.canPreview(Wallet.google));
+      expect(
+        find.text('Mobile wallet payments are not available yet.'),
+        findsOneWidget,
+      );
       await t.tap(key('simulate'));
       await t.tap(key('simulate'));
       await t.pump();

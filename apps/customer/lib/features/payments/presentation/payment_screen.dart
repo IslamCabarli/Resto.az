@@ -8,11 +8,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pay/pay.dart';
 import 'package:resto_core/resto_core.dart';
 
-import '../../../core/l10n/error_message.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../orders/presentation/order_widgets.dart';
 import '../data/payment_repository.dart';
 import '../domain/payment_session.dart';
+import '../domain/wallet_config.dart';
+import 'payment_method_sheet.dart';
 
 class PaymentScreen extends StatelessWidget {
   const PaymentScreen({super.key, required this.initial});
@@ -103,59 +104,18 @@ class _PaymentState extends ConsumerState<_Payment> {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final order = widget.order;
-    final error = failure;
-    final blocked =
-        error is AppError && const [401, 403, 404].contains(error.status);
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        if (!blocked) ...[
-          Text(
-            l.orderNumber(order.id),
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 12),
-          Text(
-            formatMoney(order.totalMinor, locale: l.localeName),
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
-          const SizedBox(height: 24),
-          const _WalletPreview(),
-          const SizedBox(height: 12),
-          Text(l.walletUnavailable),
-        ],
-        if (kDebugMode) ...[
-          const Divider(height: 40),
-          Text(l.simulationInfo),
-          if (error != null)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Text(
-                blocked ? l.orderUnavailable : errorMessage(l, error),
-                key: const ValueKey('payment-error'),
-              ),
-            ),
-          if (!blocked)
-            FilledButton(
-              key: const ValueKey('simulate'),
-              onPressed: pending == null ? simulate : null,
-              child: Text(
-                pending != null
-                    ? l.paymentSending
-                    : error != null
-                    ? l.retry
-                    : l.simulatePayment,
-              ),
-            ),
-        ],
-        TextButton(
-          onPressed: () =>
-              context.canPop() ? context.pop() : context.goNamed('history'),
-          child: Text(l.orderStatus),
-        ),
-      ],
+    const settings = WalletConfig.fromEnvironment();
+    final wallet = Platform.isIOS ? Wallet.apple : Wallet.google;
+    return PaymentMethodSheet(
+      order: widget.order,
+      sending: pending != null,
+      error: failure,
+      onSimulate: simulate,
+      onStatus: () =>
+          context.canPop() ? context.pop() : context.goNamed('history'),
+      walletPreview: settings.canPreview(wallet)
+          ? const _WalletPreview()
+          : null,
     );
   }
 }
