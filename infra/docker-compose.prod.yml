@@ -30,7 +30,7 @@ x-runtime: &runtime
     QUEUE_FAILED_DRIVER: database-uuids
     PAYMENT_DRIVER: fake
     PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?set sandbox signing secret}
-    SMS_DRIVER: unavailable
+    SMS_DRIVER: none
     BROADCAST_CONNECTION: reverb
     REVERB_APP_ID: resto-staging
     REVERB_APP_KEY: ${REVERB_APP_KEY:?set public app key}

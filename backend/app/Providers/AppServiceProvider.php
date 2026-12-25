@@ -11,6 +11,8 @@ use App\Policies\UserPolicy;
 use App\Services\Payments\FakeProvider;
 use App\Services\Payments\PaymentProvider;
 use App\Services\Sms\LogSmsSender;
+use App\Services\Sms\NoneSmsProvider;
+use App\Services\Sms\SmsProvider;
 use App\Services\Sms\SmsSender;
 use App\Support\ProductionConfig;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -38,12 +40,30 @@ class AppServiceProvider extends ServiceProvider
 
             return new FakeProvider;
         });
-        $this->app->bind(SmsSender::class, function (): SmsSender {
-            if (config('otp.sms_driver') !== 'log') {
+        $this->app->bind(SmsSender::class, SmsProvider::class);
+        $this->app->bind(SmsProvider::class, function (): SmsProvider {
+            $driver = config('otp.sms_driver');
+            if ($driver === 'none') {
+                return new NoneSmsProvider;
+            }
+            if ($driver === 'log') {
+                if (! app()->environment('local', 'staging')) {
+                    throw new ServiceUnavailableHttpException;
+                }
+
+                return new LogSmsSender;
+            }
+
+            // Only installed adapters in this namespace, never a class name from configuration.
+            if (! app()->environment('staging', 'production') || ! is_string($driver) || ! preg_match('/\A[a-z][a-z0-9]{0,31}\z/', $driver)) {
+                throw new ServiceUnavailableHttpException;
+            }
+            $adapter = 'App\\Services\\Sms\\Drivers\\'.ucfirst($driver).'Provider';
+            if (! is_subclass_of($adapter, SmsProvider::class)) {
                 throw new ServiceUnavailableHttpException;
             }
 
-            return new LogSmsSender;
+            return $this->app->make($adapter);
         });
     }
 

@@ -37,8 +37,8 @@ final class OtpService
                     'attempts' => 0,
                 ]);
 
-                // A missing/nonlocal provider throws: no fake delivery or usable new challenge.
-                // In T03 this is only a local redacted event (or an injected test fake).
+                // Failures must roll back this challenge and preserve the preceding one.
+                // The sandbox log driver emits a redacted event, never the actual code.
                 $this->sender->send($phone, $code);
             });
         });
