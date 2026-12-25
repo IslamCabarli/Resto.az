@@ -44,6 +44,8 @@ def valid(services, check_tls=False):
     monitor = services['monitor']['environment']
     gateway = services['gateway']
     host = monitor['STAGING_HOST']
+    mode = gateway['environment']['RESTO_HOST_MODE']
+    expected = 'ipv4' if re.fullmatch(r'[0-9.]+', host) else 'domain'
     passwords = [app[key] for key in ('DB_PASSWORD', 'REDIS_PASSWORD', 'REVERB_APP_SECRET', 'PAYMENT_WEBHOOK_SECRET')]
     passwords.append(services['db']['environment']['POSTGRES_PASSWORD'])
     tls = next(Path(v['source']) for v in gateway['volumes'] if v['target'] == '/etc/resto-tls')
@@ -54,6 +56,7 @@ def valid(services, check_tls=False):
         and len(set(passwords)) == len(passwords)
         and all(re.fullmatch('[0-9a-f]{64}', value) for value in passwords)
         and re.fullmatch('[a-zA-Z0-9_-]{12,80}', app['REVERB_APP_KEY'])
+        and mode in ('auto', expected)
         and valid_host(host) and host == app['REVERB_HOST'] == gateway['environment']['STAGING_HOST']
         and app['REVERB_PORT'] == '9443' and app['REVERB_STAGING_GATEWAY'] == 'true'
         and re.fullmatch(r'https://[A-Za-z0-9]+@[a-zA-Z0-9.-]+/[0-9]+', monitor['SENTRY_DSN'])

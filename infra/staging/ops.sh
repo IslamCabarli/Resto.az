@@ -16,13 +16,35 @@ dc() {
 # Check resolved values in memory only. Never print compose config or DSNs.
 flags=()
 case "${1:-}" in
-  deploy|reload-tls) flags+=(--verify-tls) ;;
+  deploy|rollback|reload-tls) flags+=(--verify-tls) ;;
 esac
 dc config --format json | python3 infra/staging/preflight.py "${flags[@]}"
 source infra/staging/backup.sh
+source infra/staging/rollout.sh
 case "${1:-}" in
   backup) backup /var/backups/resto ;;
+  daily)
+    backup /var/backups/resto
+    python3 infra/staging/retention.py /var/backups/resto
+    ;;
+  expire-verified)
+    [[ $(stat -c '%u:%a' /var/backups/resto) == "$(id -u):700" ]] || exit 1
+    python3 infra/staging/retention.py /var/backups/resto --expire-verified
+    ;;
   check) dc exec -T monitor php /opt/resto/monitor.php --once ;;
+  rollback)
+    old=${2:-}
+    [[ $# == 3 && $old =~ ^[a-f0-9]{40}$ && $old != "$ref" && $3 == --compatible ]] || exit 2
+    # Only a previously deployed, reviewed ancestor with identical migration and
+    # deployment inputs. No git reset, image fetch, schema rollback or queue replay.
+    git merge-base --is-ancestor "$old" "$ref"
+    git diff --quiet "$old" "$ref" -- backend/database/migrations infra
+    env -i PATH="$PATH" HOME="$HOME" docker image inspect "resto-staging:$old" >/dev/null
+    backup /var/backups/resto
+    ref=$old
+    activate
+    echo "Internal check passed on prior image $ref. Verify externally and roll forward."
+    ;;
   reload-tls)
     dc exec -T gateway nginx -t
     dc exec -T gateway nginx -s reload
@@ -33,18 +55,8 @@ case "${1:-}" in
     ;;
   deploy)
     [ "$(git rev-parse origin/develop)" = "$ref" ] || { echo 'Update to the approved origin/develop commit first.' >&2; exit 1; }
-    dc build api-a
-    dc up -d --wait --wait-timeout 150 db redis
-    backup /var/backups/resto
-    dc run --no-deps --rm -T api-a php artisan migrate --force --no-interaction
-    dc up -d --no-build --wait --wait-timeout 150 api-a api-b reverb worker
-    # Re-render mounted nginx templates and certificates even if the mount path is unchanged.
-    dc up -d --no-deps --force-recreate gateway
-    dc up -d --no-deps --force-recreate --wait --wait-timeout 150 monitor
-    dc exec -T gateway nginx -t
-    dc exec -T gateway nginx -s reload
-    dc exec -T monitor php /opt/resto/monitor.php --once
+    rollout /var/backups/resto
     echo "Staging HTTPS internal check passed at $ref. Verify the external URL."
     ;;
-  *) echo 'Usage: bash infra/staging/ops.sh deploy|backup|check|reload-tls' >&2; exit 2 ;;
+  *) echo 'Usage: bash infra/staging/ops.sh deploy|backup|daily|expire-verified|check|reload-tls|rollback SHA --compatible' >&2; exit 2 ;;
 esac
