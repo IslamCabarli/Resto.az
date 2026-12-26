@@ -18,6 +18,11 @@ final class HealthController extends Controller
             throw new ServiceUnavailableHttpException;
         }
 
-        return response()->json(['status' => 'ok'], 200, ['Cache-Control' => 'no-store']);
+        $headers = ['Cache-Control' => 'no-store'];
+        if (app()->environment('local', 'staging') && config('payments.provider') === 'fake') {
+            $headers['X-Resto-Sandbox'] = app()->environment();
+        }
+
+        return response()->json(['status' => 'ok'], 200, $headers);
     }
 }
