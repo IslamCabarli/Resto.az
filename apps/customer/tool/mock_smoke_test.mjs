@@ -11,6 +11,15 @@ assert.equal(sandbox.required, false);
 assert.deepEqual(sandbox.schema, {type: 'string', enum: ['local', 'staging']});
 assert.match(sandbox.description, /never emitted in production/i);
 console.log('PASS contract metadata: optional non-production smoke guard');
+for (const path of Object.values(contract.paths)) {
+  for (const operation of Object.values(path).filter(item => item.responses)) {
+    assert.ok(operation.responses['429']);
+  }
+}
+const rateLimit = contract.components.responses.RateLimited;
+assert.equal(rateLimit.headers['Retry-After'].schema.type, 'integer');
+assert.equal(rateLimit.content['application/json'].schema.$ref, '#/components/schemas/Error');
+console.log('PASS contract metadata: rate limits for all REST operations');
 console.log('PASS contract metadata: nullable restaurant cover image');
 console.log('PASS contract metadata: newest-first review description');
 assert.equal(contract.paths['/tables/resolve'].get.parameters.find(p => p.name === 'token').schema.maxLength, 255);
@@ -193,4 +202,4 @@ for (const [method, path, status, body] of cases) {
   }
   console.log(`PASS ${method} ${path} -> ${status}`);
 }
-console.log(`Passed ${cases.length} HTTP mock checks and 11 contract metadata checks. Prism is stateless, not a backend.`);
+console.log(`Passed ${cases.length} HTTP mock checks and 12 contract metadata checks. Prism is stateless, not a backend.`);
