@@ -297,6 +297,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось подтвердить создание заказа. Уточните в ресторане, прежде чем заказывать снова.';
 
   @override
+  String get cartItemGone =>
+      'Один из товаров больше недоступен. Обновите меню. Корзина сохранена.';
+
+  @override
   String get orderRejected => 'Проверьте блюда, столик и купон.';
 
   @override

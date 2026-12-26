@@ -117,7 +117,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 
 - [x] P15 Staff menu management contract and Prism examples (not yet a live backend)
 - [x] P16 Staff menu backend, audit and isolated PostgreSQL checks
-- [ ] P17 Restaurant menu editor and Android customer/kitchen verification
+- [x] P17 Restaurant menu editor and Android customer/kitchen verification
 - [ ] P18 Order edge cases and fixes
 - [ ] P19 Reproducible AZ/EN/RU review table
 - [ ] P20 Device protocol and blank result sheet

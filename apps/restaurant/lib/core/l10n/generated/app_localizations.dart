@@ -310,6 +310,150 @@ abstract class AppLocalizations {
   /// **'Bağla'**
   String get dismiss;
 
+  /// No description provided for @menu.
+  ///
+  /// In az, this message translates to:
+  /// **'Menyu'**
+  String get menu;
+
+  /// No description provided for @ordersTab.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifarişlər'**
+  String get ordersTab;
+
+  /// No description provided for @inStock.
+  ///
+  /// In az, this message translates to:
+  /// **'Var'**
+  String get inStock;
+
+  /// No description provided for @soldOut.
+  ///
+  /// In az, this message translates to:
+  /// **'Qurtarıb'**
+  String get soldOut;
+
+  /// No description provided for @newItem.
+  ///
+  /// In az, this message translates to:
+  /// **'Yeni məhsul'**
+  String get newItem;
+
+  /// No description provided for @editItem.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəyiş'**
+  String get editItem;
+
+  /// No description provided for @archiveItem.
+  ///
+  /// In az, this message translates to:
+  /// **'Arxivlə'**
+  String get archiveItem;
+
+  /// No description provided for @archivedItem.
+  ///
+  /// In az, this message translates to:
+  /// **'Arxivdə'**
+  String get archivedItem;
+
+  /// No description provided for @archivePrompt.
+  ///
+  /// In az, this message translates to:
+  /// **'Məhsulu arxivə köçürək? Müştərilər onu görməyəcək. Köhnə sifarişlər dəyişməyəcək.'**
+  String get archivePrompt;
+
+  /// No description provided for @menuCancel.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv et'**
+  String get menuCancel;
+
+  /// No description provided for @saveItem.
+  ///
+  /// In az, this message translates to:
+  /// **'Yadda saxla'**
+  String get saveItem;
+
+  /// No description provided for @dishName.
+  ///
+  /// In az, this message translates to:
+  /// **'Ad'**
+  String get dishName;
+
+  /// No description provided for @dishDescription.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsvir'**
+  String get dishDescription;
+
+  /// No description provided for @dishPrice.
+  ///
+  /// In az, this message translates to:
+  /// **'Qiymət (₼)'**
+  String get dishPrice;
+
+  /// No description provided for @salePercent.
+  ///
+  /// In az, this message translates to:
+  /// **'Endirim (%)'**
+  String get salePercent;
+
+  /// No description provided for @saleHint.
+  ///
+  /// In az, this message translates to:
+  /// **'1–90. Aktiv endirimi silmək üçün boş saxlayın.'**
+  String get saleHint;
+
+  /// No description provided for @requiredAz.
+  ///
+  /// In az, this message translates to:
+  /// **'Azərbaycanca ad tələb olunur.'**
+  String get requiredAz;
+
+  /// No description provided for @menuInvalid.
+  ///
+  /// In az, this message translates to:
+  /// **'Adı, qiyməti və endirimi yoxlayın. Təsvir üçün həmin dildə ad yazın.'**
+  String get menuInvalid;
+
+  /// No description provided for @menuChanged.
+  ///
+  /// In az, this message translates to:
+  /// **'Məhsul dəyişib. Menyunu yeniləyin və yeni qiyməti yoxlayın.'**
+  String get menuChanged;
+
+  /// No description provided for @menuForbidden.
+  ///
+  /// In az, this message translates to:
+  /// **'Bu əməliyyata icazəniz yoxdur. Menyunu yeniləyin.'**
+  String get menuForbidden;
+
+  /// No description provided for @menuOffline.
+  ///
+  /// In az, this message translates to:
+  /// **'Menyuya qoşulmaq olmadı. Şəbəkəni yoxlayıb yeniləyin.'**
+  String get menuOffline;
+
+  /// No description provided for @menuUnsure.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəyişiklik təsdiqlənmədi. Yenidən cəhd etməzdən əvvəl menyunu yeniləyin.'**
+  String get menuUnsure;
+
+  /// No description provided for @menuEmpty.
+  ///
+  /// In az, this message translates to:
+  /// **'Menyu kateqoriyası yoxdur.'**
+  String get menuEmpty;
+
+  /// No description provided for @menuSaved.
+  ///
+  /// In az, this message translates to:
+  /// **'Dəyişiklik yadda saxlanıldı.'**
+  String get menuSaved;
+
   /// No description provided for @wakeFailed.
   ///
   /// In az, this message translates to:

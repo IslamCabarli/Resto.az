@@ -190,7 +190,9 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
                 uncertain
                     ? l.orderUncertain
                     : failure is AppError && failure.status == 422
-                    ? l.orderRejected
+                    ? failure.fields.containsKey('items')
+                          ? l.cartItemGone
+                          : l.orderRejected
                     : errorMessage(l, failure),
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),

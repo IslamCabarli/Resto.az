@@ -125,5 +125,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dismiss => 'Dismiss';
 
   @override
+  String get menu => 'Menu';
+
+  @override
+  String get ordersTab => 'Orders';
+
+  @override
+  String get inStock => 'Available';
+
+  @override
+  String get soldOut => 'Sold out';
+
+  @override
+  String get newItem => 'New item';
+
+  @override
+  String get editItem => 'Edit';
+
+  @override
+  String get archiveItem => 'Archive';
+
+  @override
+  String get archivedItem => 'Archived';
+
+  @override
+  String get archivePrompt =>
+      'Archive this item? Customers will no longer see it. Existing orders will not change.';
+
+  @override
+  String get menuCancel => 'Cancel';
+
+  @override
+  String get saveItem => 'Save';
+
+  @override
+  String get dishName => 'Name';
+
+  @override
+  String get dishDescription => 'Description';
+
+  @override
+  String get dishPrice => 'Price (₼)';
+
+  @override
+  String get salePercent => 'Discount (%)';
+
+  @override
+  String get saleHint => '1–90. Leave empty to remove the active discount.';
+
+  @override
+  String get requiredAz => 'An Azerbaijani name is required.';
+
+  @override
+  String get menuInvalid =>
+      'Check the name, price and discount. Each description needs a name in the same language.';
+
+  @override
+  String get menuChanged =>
+      'This item has changed. Refresh the menu and check the latest price.';
+
+  @override
+  String get menuForbidden => 'You do not have permission. Refresh the menu.';
+
+  @override
+  String get menuOffline =>
+      'Cannot connect. Check your network and refresh the menu.';
+
+  @override
+  String get menuUnsure =>
+      'Change not confirmed. Refresh the menu before trying again.';
+
+  @override
+  String get menuEmpty => 'No menu categories yet.';
+
+  @override
+  String get menuSaved => 'Changes saved.';
+
+  @override
   String get wakeFailed => 'Could not keep the screen awake.';
 }

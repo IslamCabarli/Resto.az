@@ -374,3 +374,8 @@
 - Nə edildi: İşçi menyusu, rol və restoran üzrə nəzarət, versiyalı redaktə, arxiv, audit və qurtarmış məhsul üçün üçdilli 422. Arxiv müştəri axtarışından və endirim nişanından da çıxır.
 - Necə yoxlandı: [P16 sübutları](../verification/P16_MENU.md): backend 922/12948, Pint 216, validate, iki audit, stack, Flutter 244+21+9, Node 26, Python 2. Ayrı PG/Redis 64 HTTP, iki paralel yazı 200/412; 19 miqrasiya ilə bərpa, 5 smoke ssenarisi və 1800 sorğuda 0 yük xətası.
 - Sərhəd: Əsas baza dəyişməyib. Köhnə sxemə yeni kod qoşulmasın. Mobil redaktə və səbət sınağı P17-dədir.
+
+## 2026-12-26 — P17: let restaurant staff manage the menu and guard unavailable checkout
+- Nə edildi: Restoran menyusu: kateqoriyalar, Var/Qurtarıb, rəhbər üçün yaratma, qiymət/endirim, tərcümələr və təsdiqli arxiv; müştərinin 422 cavabında səbəti saxlanır.
+- Necə yoxlandı: İki Android API 36 emulyatoru: sifariş → qurtarıb → rədd → qiymət → yeni sifariş; SQL 451/1703 qəpik, 3 audit. Flutter 245+34+9, backend 922, Node 26, Python 2.
+- Sərhəd: Yalnız lokal, təcrid olunmuş debug sınağı; menyu yeniləmə ilə dəyişir. Real cihaz, SMS və ödəniş yoxlanmadı.

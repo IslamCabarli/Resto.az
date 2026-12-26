@@ -66,7 +66,7 @@ class BoardController extends ChangeNotifier {
     super.dispose();
   }
 
-  bool _denied(Object error) {
+  bool denyAccess(Object error) {
     if (error is! AppError || (error.status != 401 && error.status != 403)) {
       return false;
     }
@@ -117,7 +117,7 @@ class BoardController extends ChangeNotifier {
         unawaited(_connect());
       }
     } catch (error) {
-      if (request.isCancelled || _denied(error)) return;
+      if (request.isCancelled || denyAccess(error)) return;
       refreshFailed = true;
     } finally {
       if (identical(_request, request)) {
@@ -148,7 +148,7 @@ class BoardController extends ChangeNotifier {
         },
       );
     } catch (error) {
-      if (!token.isCancelled) _denied(error);
+      if (!token.isCancelled) denyAccess(error);
     } finally {
       if (identical(_channel, token)) {
         _channel = null;
@@ -182,7 +182,7 @@ class BoardController extends ChangeNotifier {
       _revision++;
       _merge(result, announce: false);
     } catch (error) {
-      if (token.isCancelled || _denied(error)) return;
+      if (token.isCancelled || denyAccess(error)) return;
       actionFailed = true;
       refresh();
     } finally {
