@@ -150,6 +150,7 @@
   "orderRefunded": "Refunded",
   "orderUnavailable": "Order not found.",
   "orderUncertain": "We couldn’t confirm whether the order was placed. Check with the restaurant before ordering again.",
+  "cartItemGone": "An item is no longer available. Refresh the menu. Your cart is saved.",
   "orderRejected": "Check the dishes, table and coupon again.",
   "orderRefreshError": "Status could not be refreshed. Showing the last update.",
   "cartBack": "Back to cart",

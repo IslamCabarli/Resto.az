@@ -105,6 +105,7 @@ class ApiClient {
     CancelToken? cancelToken,
     bool authenticated = true,
     String? idempotencyKey,
+    int? ifMatchVersion,
     int? expectedStatus,
   }) async {
     // Relative paths preserve /api/v1 in Dio's baseUrl.
@@ -120,7 +121,10 @@ class ApiClient {
         options: Options(
           method: method,
           followRedirects: method == 'DELETE' ? false : null,
-          headers: {'Idempotency-Key': ?idempotencyKey},
+          headers: {
+            'Idempotency-Key': ?idempotencyKey,
+            if (ifMatchVersion != null) 'If-Match': '"$ifMatchVersion"',
+          },
           extra: {'authenticated': authenticated},
         ),
       );

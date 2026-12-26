@@ -622,6 +622,12 @@ abstract class AppLocalizations {
   /// **'Sifarişin yaradıldığını təsdiqləyə bilmədik. Təkrar sifariş verməzdən əvvəl restoranla dəqiqləşdirin.'**
   String get orderUncertain;
 
+  /// No description provided for @cartItemGone.
+  ///
+  /// In az, this message translates to:
+  /// **'Səbətdəki məhsullardan biri artıq yoxdur. Menyunu yeniləyin. Səbətiniz saxlanıldı.'**
+  String get cartItemGone;
+
   /// No description provided for @orderRejected.
   ///
   /// In az, this message translates to:

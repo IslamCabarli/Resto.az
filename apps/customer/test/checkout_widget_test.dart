@@ -239,6 +239,28 @@ void main() {
     await t.pump(const Duration(seconds: 15));
     expect(n, 2);
   });
+  testWidgets('sold-out checkout keeps the cart and shows a safe message', (
+    t,
+  ) async {
+    final fake = FakeAdapter(
+      (r) => r.method == 'POST'
+          ? (
+              422,
+              {
+                'code': 'validation_failed',
+                'errors': {
+                  'items': ['raw private response'],
+                },
+              },
+            )
+          : (200, {'data': []}),
+    );
+    final c = await mount(t, fake);
+    await tap(t, key('place-order'));
+    expect(c.read(cartProvider).count, 2);
+    expect(find.textContaining('Your cart is saved.'), findsOneWidget);
+    expect(find.textContaining('raw private response'), findsNothing);
+  });
   for (final code in [422, 429, 500]) {
     testWidgets(
       'create failure $code retains cart, never retries in background',

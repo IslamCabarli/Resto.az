@@ -9,6 +9,7 @@ import 'package:resto_core/resto_core.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
+import '../../menu/presentation/menu_panel.dart';
 import '../data/kitchen_feed.dart';
 import '../data/staff_orders.dart';
 import '../domain/ticket.dart';
@@ -26,7 +27,7 @@ class _KitchenBoardState extends ConsumerState<KitchenBoard>
   late final BoardController board;
   int? highlight, table;
   Timer? clear;
-  bool awakeFailed = false, foreground = true;
+  bool awakeFailed = false, foreground = true, showMenu = false;
 
   @override
   void initState() {
@@ -179,6 +180,14 @@ class _KitchenBoardState extends ConsumerState<KitchenBoard>
                     ),
                   ),
                   Flexible(child: Text(l.venue(widget.venue))),
+                  TextButton.icon(
+                    key: const ValueKey('toggle-menu'),
+                    onPressed: () => setState(() => showMenu = !showMenu),
+                    icon: Icon(
+                      showMenu ? Icons.receipt_long : Icons.restaurant_menu,
+                    ),
+                    label: Text(showMenu ? l.ordersTab : l.menu),
+                  ),
                   IconButton(
                     tooltip: l.refresh,
                     onPressed: board.refresh,
@@ -223,26 +232,33 @@ class _KitchenBoardState extends ConsumerState<KitchenBoard>
                 ),
               ),
             Expanded(
-              child: LayoutBuilder(
-                builder: (context, box) {
-                  final min = MediaQuery.textScalerOf(context).scale(16) > 23
-                      ? 1080.0
-                      : 780.0;
-                  final row = Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (final lane in Lane.values)
-                        Expanded(child: _Lane(lane, board, highlight)),
-                    ],
-                  );
-                  return box.maxWidth >= min
-                      ? row
-                      : SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: SizedBox(width: min, child: row),
+              child: showMenu
+                  ? MenuPanel(
+                      widget.venue,
+                      board.denyAccess,
+                      key: ValueKey((widget.venue, l.localeName)),
+                    )
+                  : LayoutBuilder(
+                      builder: (context, box) {
+                        final min =
+                            MediaQuery.textScalerOf(context).scale(16) > 23
+                            ? 1080.0
+                            : 780.0;
+                        final row = Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (final lane in Lane.values)
+                              Expanded(child: _Lane(lane, board, highlight)),
+                          ],
                         );
-                },
-              ),
+                        return box.maxWidth >= min
+                            ? row
+                            : SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: SizedBox(width: min, child: row),
+                              );
+                      },
+                    ),
             ),
           ],
         );

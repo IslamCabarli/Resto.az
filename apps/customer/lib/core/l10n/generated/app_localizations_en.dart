@@ -297,6 +297,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'We couldn’t confirm whether the order was placed. Check with the restaurant before ordering again.';
 
   @override
+  String get cartItemGone =>
+      'An item is no longer available. Refresh the menu. Your cart is saved.';
+
+  @override
   String get orderRejected => 'Check the dishes, table and coupon again.';
 
   @override

@@ -295,6 +295,10 @@ class AppLocalizationsAz extends AppLocalizations {
       'Sifarişin yaradıldığını təsdiqləyə bilmədik. Təkrar sifariş verməzdən əvvəl restoranla dəqiqləşdirin.';
 
   @override
+  String get cartItemGone =>
+      'Səbətdəki məhsullardan biri artıq yoxdur. Menyunu yeniləyin. Səbətiniz saxlanıldı.';
+
+  @override
   String get orderRejected => 'Yeməkləri, masanı və kuponu yenidən yoxlayın.';
 
   @override

@@ -125,5 +125,83 @@ class AppLocalizationsAz extends AppLocalizations {
   String get dismiss => 'Bağla';
 
   @override
+  String get menu => 'Menyu';
+
+  @override
+  String get ordersTab => 'Sifarişlər';
+
+  @override
+  String get inStock => 'Var';
+
+  @override
+  String get soldOut => 'Qurtarıb';
+
+  @override
+  String get newItem => 'Yeni məhsul';
+
+  @override
+  String get editItem => 'Dəyiş';
+
+  @override
+  String get archiveItem => 'Arxivlə';
+
+  @override
+  String get archivedItem => 'Arxivdə';
+
+  @override
+  String get archivePrompt =>
+      'Məhsulu arxivə köçürək? Müştərilər onu görməyəcək. Köhnə sifarişlər dəyişməyəcək.';
+
+  @override
+  String get menuCancel => 'Ləğv et';
+
+  @override
+  String get saveItem => 'Yadda saxla';
+
+  @override
+  String get dishName => 'Ad';
+
+  @override
+  String get dishDescription => 'Təsvir';
+
+  @override
+  String get dishPrice => 'Qiymət (₼)';
+
+  @override
+  String get salePercent => 'Endirim (%)';
+
+  @override
+  String get saleHint => '1–90. Aktiv endirimi silmək üçün boş saxlayın.';
+
+  @override
+  String get requiredAz => 'Azərbaycanca ad tələb olunur.';
+
+  @override
+  String get menuInvalid =>
+      'Adı, qiyməti və endirimi yoxlayın. Təsvir üçün həmin dildə ad yazın.';
+
+  @override
+  String get menuChanged =>
+      'Məhsul dəyişib. Menyunu yeniləyin və yeni qiyməti yoxlayın.';
+
+  @override
+  String get menuForbidden =>
+      'Bu əməliyyata icazəniz yoxdur. Menyunu yeniləyin.';
+
+  @override
+  String get menuOffline =>
+      'Menyuya qoşulmaq olmadı. Şəbəkəni yoxlayıb yeniləyin.';
+
+  @override
+  String get menuUnsure =>
+      'Dəyişiklik təsdiqlənmədi. Yenidən cəhd etməzdən əvvəl menyunu yeniləyin.';
+
+  @override
+  String get menuEmpty => 'Menyu kateqoriyası yoxdur.';
+
+  @override
+  String get menuSaved => 'Dəyişiklik yadda saxlanıldı.';
+
+  @override
   String get wakeFailed => 'Ekranı açıq saxlamaq mümkün olmadı.';
 }
