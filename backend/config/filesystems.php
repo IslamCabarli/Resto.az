@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // No file-serving or upload endpoint for the private application disk.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

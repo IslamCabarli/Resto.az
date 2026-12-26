@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\KitchenChannelController;
 use App\Http\Controllers\TableLinkController;
+use App\Http\Middleware\ApiRequestLimit;
 use App\Http\Middleware\SandboxPayments;
 use App\Http\Middleware\SetApiLocale;
 use App\Support\ApiErrors;
@@ -22,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
         apiPrefix: 'api/v1',
         then: static function (): void {
+            // Preserve Laravel's native maintenance-exempt health action.
+            Route::getRoutes()->get('GET')['up']->middleware('throttle:120,1,framework-health');
             Route::middleware('throttle:120,1,table-links')->controller(TableLinkController::class)->group(function (): void {
                 Route::get('/t/{token}', 'fallback');
                 Route::get('/.well-known/assetlinks.json', 'android');
@@ -35,8 +38,12 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(SetApiLocale::class);
-        // Production must not expose sandbox routes through 401/429 responses.
-        $middleware->prependToPriorityList(AuthenticatesRequests::class, SandboxPayments::class);
+        // nginx hands FPM the peer's REMOTE_ADDR. No forwarded headers are trusted.
+        $middleware->trustProxies(at: [], headers: 0);
+        $middleware->api(prepend: ApiRequestLimit::class);
+        // Count even rejected bearer attempts, but never expose hidden production routes.
+        $middleware->prependToPriorityList(AuthenticatesRequests::class, ApiRequestLimit::class);
+        $middleware->prependToPriorityList(ApiRequestLimit::class, SandboxPayments::class);
         $middleware->redirectGuestsTo(
             fn (Request $request) => ApiLocale::isApi($request) ? null : route('login'),
         );
