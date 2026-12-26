@@ -101,6 +101,23 @@ for (const code of [403, 409, 429, 503]) {
 }
 console.log('PASS contract metadata: authenticated customer deletion, no request or response body');
 
+const push = contract.paths['/me/push-token'];
+for (const operation of [push.post, push.delete]) {
+  assert.deepEqual(operation.security, [{ bearerAuth: [] }]);
+  assert.equal(operation.responses[204].content, undefined);
+  for (const code of [401, 403, 429, 503]) assert.ok(operation.responses[code]);
+}
+assert.equal(push.delete.requestBody, undefined);
+assert.ok(push.post.responses[409] && push.post.responses[422]);
+const registration = push.post.requestBody.content['application/json'].schema;
+assert.equal(registration.additionalProperties, false);
+assert.deepEqual(registration.required, ['platform', 'device_token']);
+assert.deepEqual(registration.properties.platform.enum, ['android', 'ios']);
+assert.equal(registration.properties.device_token.writeOnly, true);
+assert.equal(registration.properties.device_token.minLength, 16);
+assert.equal(registration.properties.device_token.maxLength, 4096);
+console.log('PASS contract metadata: session-scoped push opt-in and removal');
+
 function checkRestaurantCover(restaurant) {
   assert.ok(Object.hasOwn(restaurant, 'cover_image_url'));
   assert.ok(restaurant.cover_image_url === null || typeof restaurant.cover_image_url === 'string');
@@ -116,6 +133,9 @@ const cases = [
   ['POST', '/auth/otp/verify', 200, { phone: '+994501234567', code: '123456' }],
   ['GET', '/me', 200],
   ['DELETE', '/me', 204],
+  ['POST', '/me/push-token', 204, { platform: 'android', device_token: 'mock-device-only-1' }],
+  ['POST', '/me/push-token', 422, { platform: 'ios', device_token: 'short' }],
+  ['DELETE', '/me/push-token', 204],
   ['PATCH', '/me', 200, { name: 'Murad', locale: 'az' }],
   ['GET', '/restaurants?min_budget_minor=2000&max_budget_minor=5000', 200],
   ['GET', '/restaurants?q=nar&cuisine=demo&has_discount=true&lat=40.4&lng=49.8&radius_m=3000&sort=distance&page=2&per_page=50', 200],
@@ -207,4 +227,4 @@ for (const [method, path, status, body] of cases) {
   }
   console.log(`PASS ${method} ${path} -> ${status}`);
 }
-console.log(`Passed ${cases.length} HTTP mock checks and 13 contract metadata checks. Prism is stateless, not a backend.`);
+console.log(`Passed ${cases.length} HTTP mock checks and 14 contract metadata checks. Prism is stateless, not a backend.`);

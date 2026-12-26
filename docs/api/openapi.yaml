@@ -227,6 +227,90 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+  /me/push-token:
+    post:
+      tags: [Profile]
+      operationId: registerPushToken
+      summary: Müştərinin cari sessiyası üçün bildiriş tokenini qeyd et
+      description: |
+        Cihaz icazəsi və istifadəçi razılığından sonra yalnız öz sessiyanız üçün göndərin.
+        Təkrar sorğu eyni qeydiyyatı saxlayır; yeni token həmin sessiyanın köhnə tokenini əvəz edir.
+        Başqa sessiyaya aid tokeni köçürmür. Bildiriş sürücüsü sönübsə 503 qaytarılır.
+        Qeydiyyat bildirişin göndərilməsinə və ya çatmasına zəmanət vermir.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [platform, device_token]
+              properties:
+                platform:
+                  type: string
+                  enum: [android, ios]
+                device_token:
+                  type: string
+                  writeOnly: true
+                  minLength: 16
+                  maxLength: 4096
+                  pattern: '^[!-~]+$'
+      responses:
+        '204':
+          description: Qeyd edildi; cavabın gövdəsi yoxdur
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Yalnız müştəri sessiyası üçün
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Token bu sessiyaya bağlana bilmir
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          description: Xidmət müvəqqəti əlçatan deyil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags: [Profile]
+      operationId: unregisterPushToken
+      summary: Müştərinin cari sessiyasının bildiriş tokenini sil
+      description: Digər sessiyalara toxunmur. Sürücü sönəndə və ya qeyd olmadıqda da işləyir.
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Bu sessiyada qeydiyyat yoxdur; cavabın gövdəsi yoxdur
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Yalnız müştəri sessiyası üçün
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          description: Xidmət müvəqqəti əlçatan deyil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
   /restaurants:
     get:
       tags: [Restaurants]
