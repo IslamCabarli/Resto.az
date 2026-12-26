@@ -324,3 +324,8 @@
 - Nə edildi: API-də autentifikasiyadan əvvəl marşrut və IP üzrə limitlər, etibarsız proxy başlıqlarının rəddi, şəxsi disk üçün HTTP marşrutlarının bağlanması, rol və açar rotasiyası siyahısı.
 - Necə yoxlandı: Backend 867/12152, Pint 195, validate, iki audit, stack; Flutter 244+18+4, Node 26. Keşli production sınağı: PostgreSQL/Redis, 158 HTTP, iki 429. Git-də 206 commit və 1241 blob, üç pub outdated nəticəsi yoxlanıldı.
 - Sərhəd: Dart 3.14.0 pub audit əmrini tanımır (64); outdated xəbərdarlıq sahələri ayrıca yoxlanılıb. Real açarlar dəyişdirilməyib, xarici infrastruktur və müstəqil audit açıqdır.
+
+## 2026-12-25 — P10 contract/dependency-health
+- Nə edildi: GET /health 503 təsviri Redis və növbəyə genişləndi, ixtiyari Retry-After əlavə edildi.
+- Necə yoxlandı: Əvvəlki müqavilənin qalan hissəsi eynidir. Prism 37 HTTP + 13 metadata, Redocly valid (26 xəbərdarlıq), backend 867/12152, Pint 195, validate, iki audit, stack, Flutter 244+18+4.
+- Sərhəd: Komponent adları və diaqnostika cavabda açıqlanmır. Bu PR yalnız müqavilədir; icra və real nasazlıq sınağı ayrıca aparılır.
