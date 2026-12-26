@@ -17,15 +17,28 @@ class RestaurantDemoSeeder extends Seeder
 
     public function run(): void
     {
+        $this->seed(RestaurantDemoCatalog::restaurants());
+    }
+
+    public function pilot(): int
+    {
+        $definition = RestaurantDemoCatalog::restaurants()[0];
+        $this->seed([$definition]);
+
+        return (int) DB::table('restaurants')->where('slug', $definition['slug'])->sole()->id;
+    }
+
+    private function seed(array $definitions): void
+    {
         if (! app()->environment('local')) {
             throw new LogicException('Restaurant demo seeding is local-only.');
         }
 
         // Also atomic when invoked directly, outside the combined DatabaseSeeder.
         try {
-            DB::transaction(function (): void {
+            DB::transaction(function () use ($definitions): void {
                 $cuisineId = $this->cuisine();
-                foreach (RestaurantDemoCatalog::restaurants() as $definition) {
+                foreach ($definitions as $definition) {
                     $categories = RestaurantDemoCatalog::categories($definition['price_offset_minor']);
                     $restaurantId = $this->restaurant($definition, $categories);
                     $this->ensureRow('cuisine_restaurant', ['cuisine_id' => $cuisineId, 'restaurant_id' => $restaurantId]);

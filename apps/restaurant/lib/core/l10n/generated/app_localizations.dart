@@ -277,7 +277,7 @@ abstract class AppLocalizations {
   /// No description provided for @polling.
   ///
   /// In az, this message translates to:
-  /// **'5 saniyədən bir yenilənir'**
+  /// **'Canlı bağlantı yoxdur · 5 san. yeniləmə'**
   String get polling;
 
   /// No description provided for @stale.

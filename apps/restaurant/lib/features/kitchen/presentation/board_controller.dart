@@ -20,7 +20,7 @@ class BoardController extends ChangeNotifier {
   CancelToken? _request, _channel;
   Timer? _timer;
   int _revision = 0;
-  DateTime? _connectAfter;
+  Timer? _reconnect;
   bool loaded = false,
       live = false,
       refreshFailed = false,
@@ -44,6 +44,8 @@ class BoardController extends ChangeNotifier {
   void stop() {
     _timer?.cancel();
     _timer = null;
+    _reconnect?.cancel();
+    _reconnect = null;
     _channel?.cancel();
     _channel = null;
     _request?.cancel();
@@ -111,8 +113,7 @@ class BoardController extends ChangeNotifier {
         loaded = true;
         refreshFailed = false;
       }
-      if (_channel == null &&
-          (_connectAfter == null || DateTime.now().isAfter(_connectAfter!))) {
+      if (_channel == null && _reconnect == null) {
         unawaited(_connect());
       }
     } catch (error) {
@@ -152,7 +153,12 @@ class BoardController extends ChangeNotifier {
       if (identical(_channel, token)) {
         _channel = null;
         live = false;
-        _connectAfter = DateTime.now().add(const Duration(seconds: 8));
+        token.cancel();
+        // Recheck REST membership before every retry. Stop cancels this timer.
+        _reconnect = Timer(const Duration(seconds: 8), () {
+          _reconnect = null;
+          refresh();
+        });
         notifyListeners();
       }
     }

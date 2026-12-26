@@ -107,7 +107,7 @@ class AppLocalizationsAz extends AppLocalizations {
   String get live => 'Canlı';
 
   @override
-  String get polling => '5 saniyədən bir yenilənir';
+  String get polling => 'Canlı bağlantı yoxdur · 5 san. yeniləmə';
 
   @override
   String get stale => 'Yeniləmə alınmadı. Son məlumat göstərilir.';

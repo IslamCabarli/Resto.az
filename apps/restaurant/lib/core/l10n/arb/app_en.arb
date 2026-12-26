@@ -64,7 +64,7 @@
     }
   },
   "live": "Live",
-  "polling": "Refreshing every 5 seconds",
+  "polling": "Live disconnected · 5s refresh",
   "stale": "Refresh failed. Showing the last update.",
   "updateError": "Status not confirmed. Check the order again.",
   "refresh": "Refresh",

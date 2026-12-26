@@ -54,6 +54,9 @@ class _KitchenBoardState extends ConsumerState<KitchenBoard>
   Future<void> keepAwake(bool enable) async {
     try {
       await WakelockPlus.toggle(enable: enable);
+      if (mounted && enable && awakeFailed) {
+        setState(() => awakeFailed = false);
+      }
     } catch (_) {
       if (mounted && enable) {
         setState(() {
@@ -64,12 +67,16 @@ class _KitchenBoardState extends ConsumerState<KitchenBoard>
   }
 
   Future<void> sound() async {
-    try {
-      if (Platform.isAndroid) {
+    if (Platform.isAndroid) {
+      try {
         final ok = await const MethodChannel('az.resto.restaurant/alerts')
             .invokeMethod<bool>('newOrder');
         if (ok == true) return;
+      } catch (_) {
+        // Try the platform alert if the custom channel is unavailable.
       }
+    }
+    try {
       await SystemSound.play(SystemSoundType.alert);
     } catch (_) {
       /* Visual notification remains available on muted devices. */
@@ -155,15 +162,20 @@ class _KitchenBoardState extends ConsumerState<KitchenBoard>
               child: Row(
                 children: [
                   Icon(
-                    board.live ? Icons.sensors : Icons.sync,
+                    board.live ? Icons.sensors : Icons.wifi_off,
                     size: 20,
-                    color: AppTheme.forest,
+                    color: board.live
+                        ? AppTheme.forest
+                        : Theme.of(context).colorScheme.error,
                   ),
                   const SizedBox(width: 6),
                   Expanded(
-                    child: Text(
-                      board.live ? l.live : l.polling,
-                      key: const ValueKey('connection'),
+                    child: Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        board.live ? l.live : l.polling,
+                        key: const ValueKey('connection'),
+                      ),
                     ),
                   ),
                   Flexible(child: Text(l.venue(widget.venue))),

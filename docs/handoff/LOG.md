@@ -334,3 +334,8 @@
 - Nə edildi: Boş DSN-də sönən Sentry bildirişləri, hər iki mobil tətbiq üçün yalnız sabit xəta kateqoriyaları, backend və özəl staging ötürücüsü, DB/Redis/növbə və worker yoxlaması, monitorinq təlimatı.
 - Necə yoxlandı: Backend 873/12227, Pint 198, validate, iki audit, stack; Flutter 244+18+9, Node 26. Ayrı PG/Redis-də worker olmadan 503, işləyəndə 200; DB, Redis və növbə nasazlıqlarında 503. Təmiz 8 xidmətli məşqdə HTTPS, ötürücü və bərpa keçdi.
 - Sərhəd: Sentry qəbul xidməti, ictimai uptime və mobil cihazda xəta çatdırılması real hesabla sınanmayıb. Xəta mətni və şəxsi məlumat ötürülmür.
+
+## 2026-12-26 — P11 feature/pilot-operations
+- Nə edildi: Bakı tarixləri ilə CSV, yalnız sınaq üçün menecer/sahib təsdiqli tam geri ödəniş və tranzaksiyalı jurnal, bir əmrlə yerli demo və QR PDF, mətbəxdə bağlantı göstəricisi və avtomatik bərpa.
+- Necə yoxlandı: Backend 878/12319, Pint 201, validate, iki audit, stack; Flutter 244+21+9, Node 26. Ayrı PostgreSQL-də 17 miqrasiya, iki paralel qaytarışdan biri uğurlu, bir əks yazı, xalis sıfır, Bakı sərhədi, iki demo icrası və altı QR kodun PDF-dən müstəqil oxunması.
+- Sərhəd: Yeni miqrasiya əsas bazaya tətbiq edilməyib. Bank əməliyyatı yoxdur. Operator girişi və təsdiq ayrıca yoxlanmalıdır; fiziki planşetdə səs və ekranın oyaq qalması, çap və real pilot açıqdır.

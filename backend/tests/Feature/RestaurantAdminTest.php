@@ -42,6 +42,32 @@ final class RestaurantAdminTest extends TestCase
         $this->save($this->data);
     }
 
+    public function test_pilot_is_local_only_and_keeps_table_codes_private_and_stable(): void
+    {
+        foreach (['staging', 'production'] as $environment) {
+            $this->app->detectEnvironment(fn () => $environment);
+            $this->artisan('pilot:demo')->assertFailed();
+        }
+        $this->assertDatabaseCount('restaurants', 0);
+        $this->app->detectEnvironment(fn () => 'local');
+        $this->assertSame(0, Artisan::call('pilot:demo'));
+        $codes = DB::table('tables')->orderBy('id')->pluck('qr_token')->all();
+        $this->assertCount(6, array_unique($codes));
+        $this->assertSame(0, Artisan::call('pilot:demo'));
+        $this->assertDatabaseCount('restaurants', 1);
+        $this->assertDatabaseCount('menu_items', 28);
+        $this->assertDatabaseCount('discounts', 3);
+        $this->assertDatabaseCount('restaurant_staff', 1);
+        $this->assertCount(2, glob(storage_path('app/restaurant-print/*.pdf')));
+        foreach (DB::table('tables')->orderBy('id')->pluck('qr_token') as $i => $code) {
+            $this->assertTrue(hash_equals($codes[$i], $code));
+            $this->assertFalse(str_contains(Artisan::output(), $code));
+        }
+        $this->travel(32)->days();
+        $this->artisan('pilot:demo')->assertFailed();
+        $this->assertCount(2, glob(storage_path('app/restaurant-print/*.pdf')));
+    }
+
     private function save(array $document): void
     {
         file_put_contents($this->source, json_encode($document, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION));
