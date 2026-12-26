@@ -105,7 +105,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 - [x] P06 QR application links
 - [x] P07 Deployment, backups and recovery
 - [x] P08 Environment-aware smoke checks
-- [ ] P09 Security checklist
+- [x] P09 Security checklist
 - [ ] P10 Monitoring
 - [ ] P11 Restaurant operations and pilot fixtures
 - [ ] P12 Android release preparation and iOS static review
