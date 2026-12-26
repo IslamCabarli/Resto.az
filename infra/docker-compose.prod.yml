@@ -35,6 +35,7 @@ x-runtime: &runtime
     PAYMENT_DRIVER: fake
     PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?set sandbox signing secret}
     SMS_DRIVER: none
+    PUSH_DRIVER: none
     BROADCAST_CONNECTION: reverb
     REVERB_APP_ID: resto-staging
     REVERB_APP_KEY: ${REVERB_APP_KEY:?set public app key}

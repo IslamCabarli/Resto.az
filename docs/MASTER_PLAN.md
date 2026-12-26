@@ -110,7 +110,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 - [x] P11 Restaurant operations and pilot fixtures
 - [x] P12 Android release preparation and iOS static review — [checks](release/README.md); R8 task graph only.
   - [ ] P12/T24 acceptance: owner-authorized signed APK/AAB, actual R8 output and end-to-end release run on emulator and device against approved staging.
-- [ ] P13 Optional push boundary
+- [x] P13 Optional push boundary
 - [ ] P14 Full regression, rehearsal and handoff
 
 - [ ] FREEZE 18 Jan: no new features, only fixes

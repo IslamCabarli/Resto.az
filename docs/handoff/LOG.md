@@ -349,3 +349,8 @@
 - Nə edildi: Cari müştəri sessiyası üçün POST/DELETE /me/push-token müqaviləsi; token yalnız yazılır, cavab 204 və boşdur.
 - Necə yoxlandı: Əvvəlki sxem strukturca dəyişməyib. Prism 40 HTTP + 14 metadata, Redocly valid (26 xəbərdarlıq), backend 878/12319, Pint 201, validate, iki audit, stack, Flutter 244+21+9.
 - Sərhəd: Yalnız müqavilə və sintetik mock testləri. Backend, bildiriş və FCM çatdırılması bu PR-da yoxdur.
+
+## 2026-12-26 — P13 be/customer-push
+- Nə edildi: Sessiyaya bağlı şifrəli cihaz qeydiyyatı və silinməsi, status dəyişikliyindən sonra sabit log siqnalı; PUSH_DRIVER standart olaraq sönülüdür.
+- Necə yoxlandı: Backend 884/12456, Pint 208, validate, iki audit, stack; Flutter 244+21+9, Node 26. Ayrı PG/Redis: 18 miqrasiya, 35 HTTP, 5 siqnal, logda 8 həssas dəyər aşkarlanmadı, çıxış/silinmədən sonra 0 qeyd.
+- Sərhəd: Yalnız inteqrasiya yeri: real FCM, mobil icazələr və cihazda çatdırılma yoxdur. Əsas bazaya miqrasiya tətbiq edilməyib. Polling və Reverb qüvvədədir.

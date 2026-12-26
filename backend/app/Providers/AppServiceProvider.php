@@ -10,6 +10,9 @@ use App\Policies\OrderPolicy;
 use App\Policies\UserPolicy;
 use App\Services\Payments\FakeProvider;
 use App\Services\Payments\PaymentProvider;
+use App\Services\Push\LogPushProvider;
+use App\Services\Push\OrderPush;
+use App\Services\Push\PushProvider;
 use App\Services\Sms\LogSmsSender;
 use App\Services\Sms\NoneSmsProvider;
 use App\Services\Sms\SmsProvider;
@@ -44,6 +47,7 @@ class AppServiceProvider extends ServiceProvider
 
             return new FakeProvider;
         });
+        $this->app->bind(PushProvider::class, LogPushProvider::class);
         $this->app->bind(SmsSender::class, SmsProvider::class);
         $this->app->bind(SmsProvider::class, function (): SmsProvider {
             $driver = config('otp.sms_driver');
@@ -86,6 +90,8 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(JobFailed::class, static function (): void {
             SentrySignal::capture('queue');
         });
+        Order::updated([OrderPush::class, 'updated']);
+        RateLimiter::for('push-device', fn (Request $request) => Limit::perMinute(12)->by($request->user()->id));
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Order::class, OrderPolicy::class);
         Gate::define('kitchen-orders', [OrderPolicy::class, 'subscribe']);
