@@ -107,7 +107,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 - [x] P08 Environment-aware smoke checks
 - [x] P09 Security checklist
 - [x] P10 Monitoring
-- [ ] P11 Restaurant operations and pilot fixtures
+- [x] P11 Restaurant operations and pilot fixtures
 - [ ] P12 Android release preparation and iOS static review
 - [ ] P13 Optional push boundary
 - [ ] P14 Full regression, rehearsal and handoff
