@@ -19,6 +19,25 @@ Each run started from a fresh isolated database. The final run additionally enfo
 
 Request times use k6 response timings.duration (send, wait and receive; excludes connection setup). The full journey measures wall time including connection setup, parsing and checks, not a sum of percentiles. Final median HTTP: 587.53 ms; max: 1163.72 ms. Final median journey: 1734 ms; max: 2872 ms. No warm-up, no think time or user retries. About 5.8 seconds of load per run, all on one Docker Desktop engine (29.9.2, Linux amd64, 32 logical CPUs and 16,327,581,696 bytes reported to Docker). Network latency, catalog size, contention and capacity on an actual VPS will differ.
 
+## P14 rerun · 2026-12-26
+
+Tested the application at 7df98a6e, with the fixture correction in the P14 handoff. The first run exited 99 at k6 thresholds. The old synthetic users had no phone, which P05 treats as an anonymized identity: isolated order probes returned 401 with a missing identity versus 201 with a synthetic one. Only the disposable fixture changed. It now requires disabled SMS and push and creates 200 distinct synthetic guest identities. No change to user authorization, pricing, throttles, k6 scenario or thresholds.
+
+| Metric | Corrected run 1 | Corrected run 2 |
+| --- | ---: | ---: |
+| Peak VUs | 200 | 200 |
+| Completed journeys / HTTP requests | 600 / 1,800 | 600 / 1,800 |
+| HTTP / journey failures | 0 / 0 | 0 / 0 |
+| Requests/s | 292.13 | 289.13 |
+| Journeys/s | 97.38 | 96.38 |
+| List p95 (ms) | 1158.44 | 1099.49 |
+| Menu p95 (ms) | 1020.25 | 1074.06 |
+| Create order p95 (ms) | 1064.04 | 1106.96 |
+| All HTTP requests p95 (ms) | 1070.80 | 1094.61 |
+| Full journey p95 (ms) | 2901.10 | 3040.25 |
+
+Both clean runs passed the original error-rate requirement (below 1%). Each separately reconciled all 600 orders, 200 owners, five venues, 30 tables, item totals and zero payments. Three index definitions checked. All three projects, including the failed run, reported cleanup. The latest HTTP p95 was about 19% above the historical 921.32 ms; the bursts are short and cannot isolate a cause. Treat this as a follow-up measurement for the real host, not a capacity guarantee. See [P14 verification](verification/P14_PRELAUNCH.md).
+
 ## Reproduce safely
 
 Use only an approved local Docker Engine with Compose 2.24.4+ supporting !override and !reset (tested on Compose 5.6.1), BuildKit, Python 3.11+ and OpenSSL on PATH. Docker must use a local Unix socket or Windows named pipe. Do not set a remote Docker context. No application environment file, API URL, credentials or staging access needed. From the repository root, cache the pinned service images if missing (the application build also needs its normal image and package sources):

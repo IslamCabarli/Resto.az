@@ -354,3 +354,8 @@
 - Nə edildi: Sessiyaya bağlı şifrəli cihaz qeydiyyatı və silinməsi, status dəyişikliyindən sonra sabit log siqnalı; PUSH_DRIVER standart olaraq sönülüdür.
 - Necə yoxlandı: Backend 884/12456, Pint 208, validate, iki audit, stack; Flutter 244+21+9, Node 26. Ayrı PG/Redis: 18 miqrasiya, 35 HTTP, 5 siqnal, logda 8 həssas dəyər aşkarlanmadı, çıxış/silinmədən sonra 0 qeyd.
 - Sərhəd: Yalnız inteqrasiya yeri: real FCM, mobil icazələr və cihazda çatdırılma yoxdur. Əsas bazaya miqrasiya tətbiq edilməyib. Polling və Reverb qüvvədədir.
+
+## 2026-12-26 — P14 qa/prelaunch-handoff
+- Nə edildi: [Yekun sübutlar](../verification/P14_PRELAUNCH.md), [açıq risklər](OPEN_ISSUES.md) və [T23 təkrarı](../load-test.md). P05-in anonim hesab yoxlaması ilə uyğun olmayan köhnə yük testi istifadəçiləri yalnız təcrid olunmuş sınaqda düzəldildi.
+- Necə yoxlandı: Backend 884/12456, Pint 208 + fixture, validate, iki təzə audit, stack; Flutter 244+21+9, Node 26, Python 2, Prism 40+14. İki k6 sınağının hər birində 200 VU, 600 axın, 1800 sorğu, 0 xəta; son HTTP p95 1094,61 ms. 8 xidmət, 18 miqrasiya, HTTPS, bərpa və ayrıca 5 HTTPS/WSS smoke ssenarisi keçdi.
+- Sərhəd: Yalnız yerli hazırlıq. T22, T24/P12 imzalı qəbul, real pul, SMS, FCM, iOS, fiziki QR/planşet, hüquq və müstəqil təhlükəsizlik baxışı açıqdır. Dart pub audit əmri yoxdur. Əsas baza, main, imza və dərc dəyişməyib.
