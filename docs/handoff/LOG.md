@@ -384,3 +384,8 @@
 - Nə edildi: POST /orders üçün seçimli Idempotency-Key, sahibin ödənilməmiş sifarişi üçün POST /orders/{orderId}/cancel, yeni 409 halları və Prism yoxlaması.
 - Necə yoxlandı: Köhnə müqavilə müqayisəsi, Prism 54 HTTP + 16 metadata, Redocly keçdi (26 xəbərdarlıq); 922 backend, 245+34+9 Flutter, Node 26, Python 2.
 - Sərhəd: Hələ yalnız müqavilədir. Ləğv pul və ya kupon qaytarmır; ödəniş gözlənilirsə ləğv qadağandır.
+
+## 2026-12-26 — P18 backend: deduplicate scoped order retries and cancel before payment
+- Nə edildi: Müştəri və UUID üzrə unikal sifariş, eyni cəhdə cari statuslu dondurulmuş sifariş, fərqli məzmuna 409. Sahib yalnız ödənişsiz və ya uğursuz ödənişli created sifarişini ləğv edə bilər.
+- Necə yoxlandı: 927 test / 13046 təsdiq; Pint, Composer, iki audit, stack, Flutter 245+34+9, Node 26, Python 2. Birdəfəlik PostgreSQL-də 20 miqrasiya, əvvəlki sətrin qorunması, boş rollback/reapply və açarlı rollback qadağası yoxlandı.
+- Sərhəd: Əsas baza dəyişməyib. Miqrasiyanı tətbiq etmədən açarlı sorğu göndərməyin. Kupon bərpa edilmir, ləğv geri ödəniş deyil.
