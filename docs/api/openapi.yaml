@@ -58,7 +58,14 @@ paths:
               example:
                 status: ok
         '503':
-          description: Verilənlər bazası müvəqqəti əlçatan deyil; təhlükəsiz xəta cavabı
+          description: Verilənlər bazası müvəqqəti əlçatan deyil; təhlükəsiz xəta cavabı. Redis və ya növbə yoxlaması uğursuz olduqda da eyni cavab qaytarılır.
+          headers:
+            Retry-After:
+              description: Optional delay in seconds before the next uptime probe. No component details are exposed.
+              required: false
+              schema:
+                type: integer
+                minimum: 1
           content:
             application/json:
               schema:
