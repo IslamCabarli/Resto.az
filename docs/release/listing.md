@@ -2,6 +2,8 @@
 
 Internal pilot materials. Not submitted. Use the display name **Resto** in all locales. The screenshots are from the Android debug app with fictional demo restaurants, not claims about partners. Verify the final signed build and replace the pilot wording before public submission if availability changes.
 
+Store privacy URL placeholder (all locales): **https://<approved-host>/privacy**. Replace with the approved public HTTPS address after legal review and verify the page without authentication. This is not a published URL. A separate external account-deletion request channel is still required.
+
 ## Azərbaycan dili
 
 **Qısa təsvir:** Bakıda restoran tap, menyuya bax və masanın QR kodunu oxut.
