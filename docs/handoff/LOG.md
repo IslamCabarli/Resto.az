@@ -309,3 +309,8 @@
 - Nə edildi: GET /health üçün yalnız local/staging sınaq rejimini göstərən ixtiyari X-Resto-Sandbox başlığı müqaviləyə əlavə edildi.
 - Necə yoxlandı: Əlavəni çıxaranda əvvəlki müqavilə tam eynidir. Prism 37 HTTP + 11 metadata, Redocly valid (28 xəbərdarlıq), backend 856/11691, Pint 193, validate, iki audit, stack, Flutter 244+18+4.
 - Sərhəd: Başlıq autentifikasiya deyil. Production-da qaytarılmır; icra və real yoxlama ayrıca P08 PR-ındadır.
+
+## 2026-12-25 — P08 tools/smoke-checks
+- Nə edildi: Node smoke skripti production-da yalnız 3 açıq GET göndərir; local/staging üçün təsdiqlənmiş host və server siqnalı tələb edir. QR, OTP, sifariş, sandbox ödənişi, status və mətbəxin özəl kanalını yoxlayır.
+- Necə yoxlandı: Backend 862/11715, Pint 193, validate, iki audit, stack; Flutter 244+18+4, Node 26 test. Ayrı PG/Redis və HTTPS/WSS ilə 5 ssenari: 2 ödənmiş sifariş, 2 payout, 0 qalıq müştəri tokeni; production-a yazı və söndürülmüş SMS rədd edildi.
+- Sərhəd: Staging sınağında birdəfəlik kodu təcrid edilmiş test adapteri ötürüb. Real SMS, bank, ictimai server və fiziki mətbəx sınağı deyil.

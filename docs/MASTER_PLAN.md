@@ -104,7 +104,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 - [x] P05 Account deletion and privacy
 - [x] P06 QR application links
 - [x] P07 Deployment, backups and recovery
-- [ ] P08 Environment-aware smoke checks
+- [x] P08 Environment-aware smoke checks
 - [ ] P09 Security checklist
 - [ ] P10 Monitoring
 - [ ] P11 Restaurant operations and pilot fixtures
