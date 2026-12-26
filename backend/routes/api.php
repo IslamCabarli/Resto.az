@@ -5,6 +5,7 @@ use App\Http\Controllers\HealthController;
 use App\Http\Controllers\MeController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PushTokenController;
 use App\Http\Controllers\RestaurantController;
 use App\Http\Controllers\StaffOrderController;
 use App\Http\Controllers\TableResolveController;
@@ -28,6 +29,8 @@ Route::post('/auth/otp/verify', [AuthController::class, 'verifyOtp']);
 Route::middleware('auth:sanctum')->group(function (): void {
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::get('/me', [MeController::class, 'show']);
+    Route::post('/me/push-token', [PushTokenController::class, 'store'])->middleware('throttle:push-device');
+    Route::delete('/me/push-token', [PushTokenController::class, 'destroy'])->middleware('throttle:push-device');
     Route::get('/me/loyalty', [MeController::class, 'loyalty']);
     Route::get('/me/coupons', [MeController::class, 'coupons']);
     Route::patch('/me', [MeController::class, 'update']);
