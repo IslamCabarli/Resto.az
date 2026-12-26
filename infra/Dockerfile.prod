@@ -22,7 +22,7 @@ COPY infra/staging/fpm.conf /usr/local/etc/php-fpm.d/zzz-resto.conf
 COPY infra/staging/monitor.php infra/staging/runtime.sh /opt/resto/
 RUN test ! -e /app/.env && test ! -d /app/tests && test ! -e /app/bootstrap/cache/config.php \
     && install -d -o www-data -g www-data bootstrap/cache storage/app/private storage/framework/cache storage/framework/sessions storage/framework/views storage/logs \
-    && install -d -m 0700 -o www-data -g www-data storage/app/restaurant-print
+    && install -d -m 0700 -o www-data -g www-data storage/app/restaurant-print /opt/resto/signals
 USER www-data
 ENTRYPOINT ["sh", "/opt/resto/runtime.sh"]
 CMD ["php-fpm", "-F"]

@@ -14,10 +14,14 @@ use App\Services\Sms\LogSmsSender;
 use App\Services\Sms\NoneSmsProvider;
 use App\Services\Sms\SmsProvider;
 use App\Services\Sms\SmsSender;
+use App\Support\DependencyHealth;
 use App\Support\ProductionConfig;
+use App\Support\SentrySignal;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Http\Middleware\TrimStrings;
 use Illuminate\Http\Request;
+use Illuminate\Queue\Events\JobFailed;
+use Illuminate\Queue\Events\Looping;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
@@ -78,6 +82,10 @@ class AppServiceProvider extends ServiceProvider
             ProductionConfig::check();
         }
 
+        Event::listen(Looping::class, [DependencyHealth::class, 'worker']);
+        Event::listen(JobFailed::class, static function (): void {
+            SentrySignal::capture('queue');
+        });
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Order::class, OrderPolicy::class);
         Gate::define('kitchen-orders', [OrderPolicy::class, 'subscribe']);

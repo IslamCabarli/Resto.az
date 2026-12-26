@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\DependencyHealth;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
 use Throwable;
 
@@ -12,10 +12,10 @@ final class HealthController extends Controller
     public function __invoke(): JsonResponse
     {
         try {
-            DB::connection()->select('SELECT 1');
+            DependencyHealth::check();
         } catch (Throwable) {
             // Do not retain connection details in the public exception or its chain.
-            throw new ServiceUnavailableHttpException;
+            throw new ServiceUnavailableHttpException(30);
         }
 
         $headers = ['Cache-Control' => 'no-store'];

@@ -5,6 +5,7 @@ export 'src/core/api/api_client.dart';
 export 'src/core/api/app_error.dart';
 export 'src/core/config/app_config.dart';
 export 'src/core/l10n/locale_controller.dart';
+export 'src/core/monitoring/sentry_signal.dart';
 export 'src/core/storage/app_storage.dart';
 export 'src/core/theme/app_theme.dart';
 export 'src/core/utils/money.dart';

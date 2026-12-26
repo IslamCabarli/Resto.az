@@ -112,7 +112,7 @@ def exercise(work):
     cfg = json.loads(run(*compose, 'config', '--format', 'json').stdout)
     require(cfg['name'] == PROJECT and cfg['networks']['private']['internal'])
     require(set(cfg['services']) == {'gateway', 'api-a', 'api-b', 'db', 'redis', 'worker', 'reverb', 'monitor'})
-    require(set(cfg['volumes']) == {'pgdata', 'redisdata'})
+    require(set(cfg['volumes']) == {'pgdata', 'redisdata', 'signals'})
     for item in ('volumes', 'networks'):
         for key, spec in cfg[item].items():
             require(not spec.get('external') and spec['name'] == PROJECT + '_' + key)
@@ -120,7 +120,7 @@ def exercise(work):
         require(not svc.get('ports') and set(svc['networks']) == {'private'})
         require(not svc.get('network_mode') and not svc.get('privileged'))
         for mount in svc.get('volumes', []):
-            require(mount.get('read_only') or mount['source'] in ('pgdata', 'redisdata'))
+            require(mount.get('read_only') or mount['source'] in ('pgdata', 'redisdata', 'signals'))
     driver = work / 'driver.sh'
     driver.write_text('''set -euo pipefail
 umask 077
@@ -160,6 +160,12 @@ source infra/staging/rollout.sh
             'test -s "$1" && test "$(stat -c %a "$1")" = 600')
         tables = len(fixture['tables'])
         RESULT.update(venueImported=True, pdfPrivate=True, tables=tables)
+        RESULT['step'] = 'private monitor relay'
+        # DSN is intentionally empty in the isolated monitor. Verify only that
+        # the non-root producer and consumer can signal through the private volume.
+        run(*api, 'sh', '-ec', 'mkdir /opt/resto/signals/api')
+        run(*compose, 'exec', '-T', 'monitor', 'sh', '-ec', 'test -z "$SENTRY_DSN"; rmdir /opt/resto/signals/api')
+        RESULT['relay'] = True
         RESULT['step'] = 'reactivate cached image'
         before = run(*compose, 'ps', '-q', 'worker', 'reverb').stdout.splitlines()
         run('bash', driver.as_posix(), 'activate', (work / 'before').as_posix(), *compose, timeout=420)

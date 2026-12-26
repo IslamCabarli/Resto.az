@@ -6,7 +6,10 @@ x-runtime: &runtime
   restart: unless-stopped
   security_opt: [no-new-privileges:true]
   networks: [private]
+  volumes: [signals:/opt/resto/signals]
   environment:
+    SENTRY_DSN: ${SENTRY_DSN:-}
+    SENTRY_STAGING_RELAY: 'true'
     APP_NAME: Resto
     APP_ENV: staging
     APP_CONFIG_CACHE: /dev/shm/resto-config.php
@@ -145,6 +148,7 @@ services:
   monitor:
     image: ${RESTO_IMAGE}
     networks: [private, edge]
+    volumes: [signals:/opt/resto/signals]
     restart: unless-stopped
     command: [php, /opt/resto/monitor.php]
     environment:
@@ -164,3 +168,4 @@ networks:
 volumes:
   pgdata: {}
   redisdata: {}
+  signals: {}

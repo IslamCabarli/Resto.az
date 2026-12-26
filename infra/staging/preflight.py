@@ -59,7 +59,9 @@ def valid(services, check_tls=False):
         and mode in ('auto', expected)
         and valid_host(host) and host == app['REVERB_HOST'] == gateway['environment']['STAGING_HOST']
         and app['REVERB_PORT'] == '9443' and app['REVERB_STAGING_GATEWAY'] == 'true'
-        and re.fullmatch(r'https://[A-Za-z0-9]+@[a-zA-Z0-9.-]+/[0-9]+', monitor['SENTRY_DSN'])
+        and app['SENTRY_DSN'] == monitor['SENTRY_DSN'] and app['SENTRY_STAGING_RELAY'] == 'true'
+        and (not monitor['SENTRY_DSN'] or re.fullmatch(
+            r'https://[a-zA-Z0-9]{1,128}@[a-zA-Z0-9.-]{1,253}/[1-9][0-9]{0,19}', monitor['SENTRY_DSN']))
         and str(tls.resolve()).startswith('/etc/resto/')
         and all((tls / f).is_file() for f in ['fullchain.pem', 'privkey.pem'])
         and all(not cfg.get('ports') for name, cfg in services.items() if name != 'gateway')

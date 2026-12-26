@@ -76,7 +76,7 @@ def exercise(work):
     require(config['networks']['private']['name'] == PROJECT + '_private')
     require(not config['networks']['private'].get('external'))
     require('load.test' in services['gateway']['networks']['private']['aliases'])
-    require(set(config['volumes']) == {'pgdata', 'redisdata'})
+    require(set(config['volumes']) == {'pgdata', 'redisdata', 'signals'})
     for key, vol in config['volumes'].items():
         require(vol['name'] == PROJECT + '_' + key and not vol.get('external'))
     for name in ['db', 'redis', 'gateway', 'api-a', 'api-b', 'reverb', 'k6']:
@@ -84,7 +84,7 @@ def exercise(work):
         require(not svc.get('ports') and set(svc['networks']) == {'private'})
         require(not svc.get('network_mode') and not svc.get('privileged'))
         for mount in svc.get('volumes', []):
-            require(mount.get('read_only') or mount['source'] in ('pgdata', 'redisdata'))
+            require(mount.get('read_only') or mount['source'] in ('pgdata', 'redisdata', 'signals'))
     require(services['db']['environment']['POSTGRES_DB'] == PROJECT)
     require(all(services[s]['environment']['DB_DATABASE'] == PROJECT for s in ('api-a', 'api-b', 'reverb')))
     require(services['k6']['logging']['driver'] == services['api-a']['logging']['driver'] == 'none')

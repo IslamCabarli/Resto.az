@@ -71,6 +71,9 @@ final class ApiErrors
         }
 
         // Do not pass the exception, request, URL, user or submitted values to logs.
+        if (self::status($exception) >= 500) {
+            SentrySignal::capture('api');
+        }
         Log::error('API request failed.', [
             'code' => self::code(self::status($exception)),
             'status' => self::status($exception),

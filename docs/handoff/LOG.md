@@ -329,3 +329,8 @@
 - Nə edildi: GET /health 503 təsviri Redis və növbəyə genişləndi, ixtiyari Retry-After əlavə edildi.
 - Necə yoxlandı: Əvvəlki müqavilənin qalan hissəsi eynidir. Prism 37 HTTP + 13 metadata, Redocly valid (26 xəbərdarlıq), backend 867/12152, Pint 195, validate, iki audit, stack, Flutter 244+18+4.
 - Sərhəd: Komponent adları və diaqnostika cavabda açıqlanmır. Bu PR yalnız müqavilədir; icra və real nasazlıq sınağı ayrıca aparılır.
+
+## 2026-12-26 — P10 feature/safe-monitoring
+- Nə edildi: Boş DSN-də sönən Sentry bildirişləri, hər iki mobil tətbiq üçün yalnız sabit xəta kateqoriyaları, backend və özəl staging ötürücüsü, DB/Redis/növbə və worker yoxlaması, monitorinq təlimatı.
+- Necə yoxlandı: Backend 873/12227, Pint 198, validate, iki audit, stack; Flutter 244+18+9, Node 26. Ayrı PG/Redis-də worker olmadan 503, işləyəndə 200; DB, Redis və növbə nasazlıqlarında 503. Təmiz 8 xidmətli məşqdə HTTPS, ötürücü və bərpa keçdi.
+- Sərhəd: Sentry qəbul xidməti, ictimai uptime və mobil cihazda xəta çatdırılması real hesabla sınanmayıb. Xəta mətni və şəxsi məlumat ötürülmür.
