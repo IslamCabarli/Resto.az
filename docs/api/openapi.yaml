@@ -876,6 +876,163 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
 
+  /staff/menu:
+    get:
+      tags: [Staff]
+      operationId: getStaffMenu
+      summary: İşçinin restoranının tam menyusu
+      description: >-
+        Requires a current staff assignment and matching membership. Includes empty categories,
+        unavailable and archived items. Category names are localized; item translations are editable.
+        The membership role is not the account role. Never cache this response.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Restoranın cari məlumatları
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/StaffMenu'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/MenuForbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+
+  /staff/menu/items:
+    post:
+      tags: [Staff]
+      operationId: postStaffMenuItem
+      summary: Məhsul əlavə et
+      description: >-
+        Owner or manager only. A category belonging to another restaurant returns 403.
+        Send JSON integer qəpik, not a string or a decimal. No automatic retries.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StaffMenuCreate'
+      responses:
+        '201':
+          description: Yeni məhsul
+          content:
+            application/json:
+              example:
+                data:
+                  id: 32
+                  category_id: 3
+                  version: 1
+                  name: { az: Plov }
+                  description: { az: '' }
+                  price_minor: 1800
+                  is_available: true
+                  is_archived: false
+                  discount_percent: null
+                  discounted_price_minor: null
+                  image_url: null
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/StaffMenuItem'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/MenuForbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+
+  /staff/menu/items/{itemId}:
+    patch:
+      tags: [Staff]
+      operationId: patchStaffMenuItem
+      summary: Məhsulu qismən dəyiş
+      description: >-
+        All assigned members may toggle is_available. Only owners and managers may edit
+        other fields. Reject a forbidden mixed request in full. Omitted fields stay unchanged.
+        Archived items cannot be edited. A successful change increments version once;
+        order snapshots never change. Send If-Match to detect concurrent edits.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/MenuItemId'
+        - $ref: '#/components/parameters/MenuIfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StaffMenuPatch'
+      responses:
+        '200':
+          description: Restoranın cari məlumatları
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    $ref: '#/components/schemas/StaffMenuItem'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/MenuForbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/MenuArchived'
+        '412':
+          $ref: '#/components/responses/MenuStale'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+    delete:
+      tags: [Staff]
+      operationId: deleteStaffMenuItem
+      summary: Məhsulu arxivə köçür
+      description: >-
+        Owner or manager only. Archive rather than delete. The item becomes unavailable,
+        leaves the public menu and remains in staff history. Repeated archive without
+        a stale precondition is a no-op. Send If-Match to detect concurrent edits.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/MenuItemId'
+        - $ref: '#/components/parameters/MenuIfMatch'
+      responses:
+        '204':
+          description: Arxivləndi; məhsul və əvvəlki sifarişlər saxlanılır
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/MenuForbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '412':
+          $ref: '#/components/responses/MenuStale'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+
   /staff/orders:
     get:
       tags: [Staff]
@@ -990,6 +1147,19 @@ components:
       schema:
         type: integer
         example: 1
+    MenuItemId:
+      name: itemId
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1, example: 31 }
+    MenuIfMatch:
+      name: If-Match
+      in: header
+      description: One double-quoted item version from the staff menu. A stale version returns 412.
+      schema:
+        type: string
+        pattern: '^"[1-9][0-9]*"$'
+        example: '"1"'
     OrderId:
       name: orderId
       in: path
@@ -999,6 +1169,24 @@ components:
         example: 101
 
   responses:
+    MenuForbidden:
+      description: Rol, təyinat və ya restoran uyğun deyil
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    MenuArchived:
+      description: Arxivlənmiş məhsulu dəyişmək olmaz
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    MenuStale:
+      description: Versiya dəyişib; menyunu yeniləyib yenidən yoxlayın
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
     RateLimited:
       description: Sorğu limiti aşılıb. Göstərilən müddətdən sonra yenidən cəhd edin.
       headers:
@@ -1269,6 +1457,98 @@ components:
           type: boolean
           example: true
 
+    StaffMenuName:
+      type: object
+      description: Nonblank names. When provided, replaces the complete translation set. Azerbaijani is required.
+      additionalProperties: false
+      required: [az]
+      properties:
+        az: { type: string, maxLength: 255, pattern: '\S', example: Plov }
+        en: { type: string, maxLength: 255, pattern: '\S', example: Pilaf }
+        ru: { type: string, maxLength: 255, pattern: '\S', example: Плов }
+    StaffMenuDescription:
+      type: object
+      description: >-
+        Only locales with a corresponding name. Replaces descriptions when provided;
+        missing descriptions default to empty. Removing a name also removes its description.
+      additionalProperties: false
+      properties:
+        az: { type: string, example: Zəfəranlı }
+        en: { type: string, example: With saffron }
+        ru: { type: string, example: С шафраном }
+    StaffMenuCreate:
+      type: object
+      additionalProperties: false
+      required: [category_id, name, price_minor, is_available]
+      properties:
+        category_id: { type: integer, minimum: 1, example: 3 }
+        name:
+          $ref: '#/components/schemas/StaffMenuName'
+        description:
+          $ref: '#/components/schemas/StaffMenuDescription'
+        price_minor: { type: integer, minimum: 1, maximum: 2147483647, example: 1800 }
+        is_available: { type: boolean, example: true }
+    StaffMenuPatch:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name:
+          $ref: '#/components/schemas/StaffMenuName'
+        description:
+          $ref: '#/components/schemas/StaffMenuDescription'
+        price_minor: { type: integer, minimum: 1, maximum: 2147483647, example: 1800 }
+        is_available: { type: boolean, example: true }
+        discount_percent:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 90
+          example: 15
+          description: >-
+            Replace active discounts for this restaurant and item with this percent until changed,
+            or send null to clear active discounts. Future scheduled offers remain; the highest
+            valid active percentage wins without stacking. Omit to leave offers untouched.
+    StaffMenuItem:
+      type: object
+      required: [id, category_id, version, name, description, price_minor, is_available, is_archived, discount_percent, discounted_price_minor, image_url]
+      properties:
+        id: { type: integer, minimum: 1, example: 31 }
+        category_id: { type: integer, minimum: 1, example: 3 }
+        version: { type: integer, minimum: 1, example: 1 }
+        name:
+          $ref: '#/components/schemas/StaffMenuName'
+        description:
+          $ref: '#/components/schemas/StaffMenuDescription'
+        price_minor: { type: integer, minimum: 0, maximum: 2147483647, example: 1800 }
+        is_available: { type: boolean, example: true }
+        is_archived: { type: boolean, example: false }
+        discount_percent:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 90
+          example: 15
+        discounted_price_minor: { type: integer, minimum: 0, nullable: true, example: 1530 }
+        image_url: { type: string, nullable: true, example: null }
+    StaffMenu:
+      type: object
+      required: [restaurant_id, role, categories]
+      properties:
+        restaurant_id: { type: integer, minimum: 1, example: 1 }
+        role: { type: string, enum: [owner, manager, kitchen], example: manager }
+        categories:
+          type: array
+          items:
+            type: object
+            required: [id, name, items]
+            properties:
+              id: { type: integer, minimum: 1, example: 3 }
+              name: { type: string, example: Əsas yeməklər }
+              items:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StaffMenuItem'
     OrderStatus:
       type: string
       enum: [created, paid, accepted, preparing, ready, served, cancelled, refunded]

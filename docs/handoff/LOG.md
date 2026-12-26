@@ -359,3 +359,8 @@
 - Nə edildi: [Yekun sübutlar](../verification/P14_PRELAUNCH.md), [açıq risklər](OPEN_ISSUES.md) və [T23 təkrarı](../load-test.md). P05-in anonim hesab yoxlaması ilə uyğun olmayan köhnə yük testi istifadəçiləri yalnız təcrid olunmuş sınaqda düzəldildi.
 - Necə yoxlandı: Backend 884/12456, Pint 208 + fixture, validate, iki təzə audit, stack; Flutter 244+21+9, Node 26, Python 2, Prism 40+14. İki k6 sınağının hər birində 200 VU, 600 axın, 1800 sorğu, 0 xəta; son HTTP p95 1094,61 ms. 8 xidmət, 18 miqrasiya, HTTPS, bərpa və ayrıca 5 HTTPS/WSS smoke ssenarisi keçdi.
 - Sərhəd: Yalnız yerli hazırlıq. T22, T24/P12 imzalı qəbul, real pul, SMS, FCM, iOS, fiziki QR/planşet, hüquq və müstəqil təhlükəsizlik baxışı açıqdır. Dart pub audit əmri yoxdur. Əsas baza, main, imza və dərc dəyişməyib.
+
+## 2026-12-26 — P15 contract/menu-management
+- Nə edildi: İşçi menyusunun oxunması, məhsul yaratma, qismən dəyişmə və arxivləmə müqaviləsi. Mövcud qəpik/endirim sahələri, üç rol və If-Match ilə versiya yoxlaması.
+- Necə yoxlandı: Əvvəlki OpenAPI strukturunun eyniliyi, Prism 53 HTTP + 15 metadata, Redocly keçdi (26 xəbərdarlıq). Backend 884/12456, Pint 208, validate, iki audit və stack; Flutter 244+21+9, Node 26, Python 2.
+- Sərhəd: Statik müqavilə və mock nümunələridir. Rol, audit və yarış davranışının real yoxlaması P16-da, tətbiq P17-dədir.

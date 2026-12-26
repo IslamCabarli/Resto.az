@@ -113,6 +113,17 @@ Task checklist (tick when merged into develop with all done-criteria met):
 - [x] P13 Optional push boundary
 - [x] P14 Full regression, rehearsal and handoff
 
+**2026-12-26 · RESTO_APP_COMPLETION_PLAN.md:** Murad authorized P15–P21 sequentially in this conversation. One scoped PR per task into develop; additive contract PRs first. Islam handles repository settings. Local demo only: no domain, server purchase, host change, QR printing, live money/SMS or store release. The signed P12/T24 and external T22 checks remain separate.
+
+- [x] P15 Staff menu management contract and Prism examples (not yet a live backend)
+- [ ] P16 Staff menu backend, audit and isolated PostgreSQL checks
+- [ ] P17 Restaurant menu editor and Android customer/kitchen verification
+- [ ] P18 Order edge cases and fixes
+- [ ] P19 Reproducible AZ/EN/RU review table
+- [ ] P20 Device protocol and blank result sheet
+  - [ ] P20 acceptance: Murad records a real run on at least one Android device.
+- [ ] P21 Approved design alignment and refreshed screenshots
+
 - [ ] FREEZE 18 Jan: no new features, only fixes
 
 If time runs short, cut in this order (first cut first): T21 admin tools (use CSV/seeders), T13 reviews, distance sorting/location, T20 payout ledger, T17 realtime (kitchen app polls every 5 s instead). NEVER cut: auth, restaurants and menu, QR to table, orders, kitchen app, sandbox payment, coupon logic, CI, security rules.

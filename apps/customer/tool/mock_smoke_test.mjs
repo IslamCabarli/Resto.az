@@ -118,6 +118,28 @@ assert.equal(registration.properties.device_token.minLength, 16);
 assert.equal(registration.properties.device_token.maxLength, 4096);
 console.log('PASS contract metadata: session-scoped push opt-in and removal');
 
+const staffMenu = contract.paths['/staff/menu'];
+const staffCreate = contract.paths['/staff/menu/items'].post;
+const itemPath = contract.paths['/staff/menu/items/{itemId}'];
+for (const op of [staffMenu.get, staffCreate, itemPath.patch, itemPath.delete]) {
+  assert.deepEqual(op.security ?? contract.security, [{bearerAuth: []}]);
+  for (const status of [401, 403, 404, 422, 429]) assert.ok(op.responses[status]);
+}
+for (const op of [itemPath.patch, itemPath.delete]) {
+  assert.ok(op.parameters.some(p => p.$ref === '#/components/parameters/MenuIfMatch'));
+  assert.ok(op.responses[412]);
+}
+assert.ok(itemPath.patch.responses[409]);
+assert.equal(itemPath.delete.responses[204].content, undefined);
+const {StaffMenu, StaffMenuPatch, StaffMenuCreate, StaffMenuItem} = contract.components.schemas;
+assert.deepEqual(StaffMenu.properties.role.enum, ['owner', 'manager', 'kitchen']);
+assert.equal(StaffMenuPatch.additionalProperties, false);
+assert.equal(StaffMenuCreate.additionalProperties, false);
+assert.equal(StaffMenuPatch.minProperties, 1);
+assert.ok(StaffMenuItem.required.includes('is_archived'));
+assert.equal(StaffMenuPatch.properties.discount_percent.nullable, true);
+console.log('PASS contract metadata: staff menu membership, archive, writes and version preconditions');
+
 function checkRestaurantCover(restaurant) {
   assert.ok(Object.hasOwn(restaurant, 'cover_image_url'));
   assert.ok(restaurant.cover_image_url === null || typeof restaurant.cover_image_url === 'string');
@@ -163,6 +185,19 @@ const cases = [
   ['GET', '/me/loyalty', 200],
   ['POST', '/broadcasting/auth', 200, {socket_id: '123.456', channel_name: 'private-restaurant.1.orders'}],
   ['POST', '/broadcasting/auth', 422, {socket_id: 'bad', channel_name: 'public'}],
+  ['GET', '/staff/menu', 200],
+  ['POST', '/staff/menu/items', 201, {category_id: 3, name: {az: 'Plov'}, price_minor: 1800, is_available: true}],
+  ['POST', '/staff/menu/items', 422, {category_id: 3, name: {en: 'Pilaf'}, price_minor: 1800, is_available: true}],
+  ['PATCH', '/staff/menu/items/31', 200, {is_available: false}],
+  ['PATCH', '/staff/menu/items/31', 200, {price_minor: 1800, discount_percent: 15}],
+  ['PATCH', '/staff/menu/items/31', 200, {discount_percent: null}],
+  ['PATCH', '/staff/menu/items/31', 422, {name: {az: '  '}}],
+  ['PATCH', '/staff/menu/items/31', 422, {price_minor: 0}],
+  ['PATCH', '/staff/menu/items/31', 422, {price_minor: 1.5}],
+  ['PATCH', '/staff/menu/items/31', 422, {discount_percent: 91}],
+  ['PATCH', '/staff/menu/items/31', 422, {is_archived: true}],
+  ['PATCH', '/staff/menu/items/31', 422, {}],
+  ['DELETE', '/staff/menu/items/31', 204],
   ['GET', '/staff/orders', 200],
   ['GET', '/staff/orders?status=paid', 200],
   ['GET', '/staff/orders?status=unknown', 422],
@@ -191,6 +226,7 @@ for (const [method, path, status, body] of cases) {
   // Shape only: Prism cannot check HMAC or simulate an actual paid transition.
   if (path === '/webhooks/payment') headers['X-Payment-Signature'] = '0'.repeat(64);
   else if (path !== '/health') headers.Authorization = 'Bearer mock-token';
+  if (path.startsWith('/staff/menu/items/')) headers['If-Match'] = '"1"';
   const url = path === '/broadcasting/auth' ? new URL(path, base) : base + path;
   const response = await fetch(url, {
     method,
@@ -221,10 +257,17 @@ for (const [method, path, status, body] of cases) {
     } else {
       assert.ok(Object.hasOwn(json, 'data'), `${path}: missing data envelope`);
       if (path.startsWith('/restaurants?')) json.data.forEach(checkRestaurantCover);
+      if (path.startsWith('/staff/menu')) {
+        const item = path === '/staff/menu' ? json.data.categories[0].items[0] : json.data;
+        assert.equal(item.name.az, 'Plov');
+        assert.equal(item.price_minor, 1800);
+        assert.equal(item.discounted_price_minor, method === 'POST' ? null : 1530);
+        assert.equal(item.is_archived, false);
+      }
       if (path === '/restaurants/1') checkRestaurantCover(json.data);
       if (path.startsWith('/tables/resolve?')) checkRestaurantCover(json.data.restaurant);
     }
   }
   console.log(`PASS ${method} ${path} -> ${status}`);
 }
-console.log(`Passed ${cases.length} HTTP mock checks and 14 contract metadata checks. Prism is stateless, not a backend.`);
+console.log(`Passed ${cases.length} HTTP mock checks and 15 contract metadata checks. Prism is stateless, not a backend.`);
