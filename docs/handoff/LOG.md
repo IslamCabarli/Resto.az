@@ -364,3 +364,8 @@
 - Nə edildi: İşçi menyusunun oxunması, məhsul yaratma, qismən dəyişmə və arxivləmə müqaviləsi. Mövcud qəpik/endirim sahələri, üç rol və If-Match ilə versiya yoxlaması.
 - Necə yoxlandı: Əvvəlki OpenAPI strukturunun eyniliyi, Prism 53 HTTP + 15 metadata, Redocly keçdi (26 xəbərdarlıq). Backend 884/12456, Pint 208, validate, iki audit və stack; Flutter 244+21+9, Node 26, Python 2.
 - Sərhəd: Statik müqavilə və mock nümunələridir. Rol, audit və yarış davranışının real yoxlaması P16-da, tətbiq P17-dədir.
+
+## 2026-12-26 — P16 prerequisite chore/carbon-audit
+- Nə edildi: #73 üçün CI-də yeni çıxan GHSA-5cvh-686p-h46c və GHSA-3hfg-7jjg-93f8 xəbərdarlıqlarını aradan qaldırmaq üçün yalnız nesbot/carbon 3.15.2 → 3.17.0 kilid yeniləməsi.
+- Necə yoxlandı: CI 51944051059 və keşsiz lokal audit eyni iki problemi təsdiqlədi. Packagist, dry-run, təzə installed/locked auditlər, strict validate, stack, backend 884/12456, Pint 208, Flutter 244+21+9, Node 26 və Python 2 keçdi.
+- Sərhəd: İstisna və ya yoxlama azaldılması yoxdur. Menyu tətbiqi #73-də ayrıca yoxlanır.
