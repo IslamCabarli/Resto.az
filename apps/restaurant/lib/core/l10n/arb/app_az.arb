@@ -64,7 +64,7 @@
     }
   },
   "live": "Canlı",
-  "polling": "5 saniyədən bir yenilənir",
+  "polling": "Canlı bağlantı yoxdur · 5 san. yeniləmə",
   "stale": "Yeniləmə alınmadı. Son məlumat göstərilir.",
   "updateError": "Status dəyişmədi. Sifarişi yenidən yoxlayın.",
   "refresh": "Yenilə",

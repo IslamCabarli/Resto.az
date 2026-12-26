@@ -15,7 +15,8 @@ final class PayoutSummary extends Command
 {
     protected $signature = 'payouts:summary {restaurant : Positive restaurant ID}
         {--from= : First Baku date (YYYY-MM-DD)}
-        {--to= : Last Baku date (YYYY-MM-DD), inclusive}';
+        {--to= : Last Baku date (YYYY-MM-DD), inclusive}
+        {--csv : Output only the three summary rows and CSV header}';
 
     protected $description = 'Read payout postings in AZN qepik for a restaurant (all dates or a paired Baku date range)';
 
@@ -31,7 +32,7 @@ final class PayoutSummary extends Command
             return self::INVALID;
         }
 
-        $start = $end = null;
+        $from = $to = $start = $end = null;
         $period = 'all';
         if ($this->input->hasParameterOption(['--from', '--to'])) {
             $from = $this->day($this->option('from'));
@@ -60,6 +61,20 @@ final class PayoutSummary extends Command
             $this->error('Cannot produce a reliable payout summary. Check ledger and integer limits.');
 
             return self::FAILURE;
+        }
+
+        if ($this->option('csv')) {
+            // All cells come from validated IDs/dates, fixed labels or signed integers.
+            $stream = fopen('php://memory', 'w+');
+            fputcsv($stream, ['restaurant_id', 'from_baku', 'to_baku', 'timezone', 'currency', 'unit', 'kind', ...array_keys($totals['originals'])], escape: '');
+            foreach ($totals as $kind => $values) {
+                fputcsv($stream, [$id, $from?->format('Y-m-d') ?? '', $to?->format('Y-m-d') ?? '', 'Asia/Baku', 'AZN', 'qepik', $kind, ...array_values($values)], escape: '');
+            }
+            rewind($stream);
+            $this->output->write(stream_get_contents($stream));
+            fclose($stream);
+
+            return self::SUCCESS;
         }
 
         $this->line("restaurant_id={$id} period={$period} timezone=Asia/Baku currency=AZN unit=qepik");

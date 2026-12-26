@@ -107,7 +107,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get live => 'Live';
 
   @override
-  String get polling => 'Refreshing every 5 seconds';
+  String get polling => 'Live disconnected · 5s refresh';
 
   @override
   String get stale => 'Refresh failed. Showing the last update.';

@@ -107,7 +107,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get live => 'Онлайн';
 
   @override
-  String get polling => 'Обновление каждые 5 секунд';
+  String get polling => 'Нет связи в реальном времени · каждые 5 с';
 
   @override
   String get stale => 'Сбой обновления. Показаны последние данные.';

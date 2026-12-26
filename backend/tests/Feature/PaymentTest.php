@@ -11,6 +11,7 @@ use App\Services\Payments\PaymentProvider;
 use App\Services\Payments\Payments;
 use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
@@ -204,6 +205,93 @@ final class PaymentTest extends TestCase
         $this->assertDatabaseHas('loyalty_progress', ['user_id' => $this->buyer->id, 'qualifying_payments_count' => 0]);
         $this->assertDatabaseCount('payouts', 2);
         $this->assertDatabaseHas('payouts', ['gross_minor' => 3333, 'commission_minor' => 166, 'restaurant_minor' => 3167, 'coupon_minor' => 500, 'status' => 'reversed']);
+    }
+
+    public function test_baku_csv_distinguishes_posting_days_without_personal_fields(): void
+    {
+        $body = $this->notice();
+        $this->send($body)->assertStatus(202);
+        $this->send(['status' => 'refunded'] + $body)->assertStatus(202);
+        DB::table('payouts')->where('status', 'pending')->update(['created_at' => '2026-12-18 19:59:59']);
+        DB::table('payouts')->where('status', 'reversed')->update(['created_at' => '2026-12-18 20:00:00']);
+        $id = $this->order->restaurant_id;
+        $args = ['restaurant' => (string) $id, '--csv' => true];
+        $this->assertSame(0, Artisan::call('payouts:summary', $args + ['--from' => '2026-12-19', '--to' => '2026-12-19']));
+        $this->assertSame([
+            'restaurant_id,from_baku,to_baku,timezone,currency,unit,kind,entries,gross_minor,commission_minor,restaurant_minor,coupon_minor,customer_minor,platform_minor',
+            $id.',2026-12-19,2026-12-19,Asia/Baku,AZN,qepik,originals,0,0,0,0,0,0,0',
+            $id.',2026-12-19,2026-12-19,Asia/Baku,AZN,qepik,reversals,1,3333,166,3167,500,2833,-334',
+            $id.',2026-12-19,2026-12-19,Asia/Baku,AZN,qepik,net,-1,-3333,-166,-3167,-500,-2833,334',
+        ], explode("\n", trim(Artisan::output())));
+        $this->assertSame(0, Artisan::call('payouts:summary', $args));
+        $this->assertStringContainsString($id.',,,Asia/Baku,AZN,qepik,net,0,0,0,0,0,0,0', Artisan::output());
+        $this->artisan('payouts:summary', $args + ['--from' => '=1'])->assertExitCode(2);
+    }
+
+    private function approval(string $role = 'manager'): array
+    {
+        $id = $this->order->restaurant_id;
+        $member = User::factory()->create(['role' => 'staff', 'restaurant_id' => $id]);
+        DB::table('restaurant_staff')->insert(['restaurant_id' => $id, 'user_id' => $member->id, 'role' => $role]);
+
+        return ['restaurant' => $id, 'order' => $this->order->id, '--approved-by' => $member->id,
+            '--reason' => 'unavailable', '--confirm-sandbox' => true];
+    }
+
+    public function test_approved_refund_offsets_ledger_and_loyalty_once_for_paid_and_accepted(): void
+    {
+        foreach (['paid' => 'manager', 'accepted' => 'owner'] as $prior => $role) {
+            $this->order = $this->place();
+            $this->send($this->notice())->assertStatus(202);
+            if ($prior === 'accepted') {
+                DB::table('orders')->where('id', $this->order->id)->update(['status' => 'accepted']);
+            }
+            $args = $this->approval($role);
+            $this->artisan('pilot:refund', $args)->assertSuccessful();
+            $this->artisan('pilot:refund', $args)->assertFailed();
+            $this->assertDatabaseHas('sandbox_refunds', ['restaurant_id' => $args['restaurant'], 'prior_status' => $prior,
+                'amount_minor' => 2833, 'approved_by' => $args['--approved-by'], 'approver_role' => $role, 'reason' => 'unavailable']);
+            $this->assertSame(OrderStatus::Refunded, $this->order->fresh()->status);
+        }
+        $this->assertDatabaseCount('sandbox_refunds', 2);
+        $this->assertDatabaseCount('payouts', 4);
+        $this->assertDatabaseHas('loyalty_progress', ['user_id' => $this->buyer->id, 'qualifying_payments_count' => 0]);
+    }
+
+    public function test_refund_fails_closed_for_wrong_scope_or_state_and_disabled_driver(): void
+    {
+        $args = $this->approval();
+        $this->artisan('pilot:refund', $args)->assertFailed();
+        $this->send($this->notice())->assertStatus(202);
+        foreach ([['restaurant' => 99], ['--approved-by' => $this->buyer->id], ['--approved-by' => $this->approval('kitchen')['--approved-by']],
+            ['--confirm-sandbox' => false], ['--reason' => 'free text'], ['order' => '0']] as $change) {
+            $this->artisan('pilot:refund', $change + $args)->assertFailed();
+        }
+        DB::table('payouts')->update(['status' => 'settled']);
+        $this->artisan('pilot:refund', $args)->assertFailed();
+        DB::table('payouts')->update(['status' => 'pending']);
+        DB::table('orders')->update(['status' => 'preparing']);
+        $this->artisan('pilot:refund', $args)->assertFailed();
+        DB::table('orders')->update(['status' => 'paid']);
+        config(['payments.provider' => 'none']);
+        $this->artisan('pilot:refund', $args)->assertFailed();
+        config(['payments.provider' => 'fake']);
+        $this->app->detectEnvironment(fn () => 'production');
+        $this->artisan('pilot:refund', $args)->assertFailed();
+        $this->assertDatabaseCount('sandbox_refunds', 0);
+        $this->assertDatabaseCount('payouts', 1);
+        $this->assertSame(OrderStatus::Paid, $this->order->fresh()->status);
+    }
+
+    public function test_refund_and_ledger_roll_back_if_the_journal_cannot_be_written(): void
+    {
+        $this->send($this->notice())->assertStatus(202);
+        DB::statement("CREATE TRIGGER refuse_refund BEFORE INSERT ON sandbox_refunds BEGIN SELECT RAISE(ABORT, 'fixture'); END");
+        $this->artisan('pilot:refund', $this->approval())->assertFailed();
+        $this->assertSame(OrderStatus::Paid, $this->order->fresh()->status);
+        $this->assertDatabaseCount('payouts', 1);
+        $this->assertDatabaseHas('payments', ['status' => 'succeeded']);
+        $this->assertDatabaseHas('loyalty_progress', ['user_id' => $this->buyer->id, 'qualifying_payments_count' => 1]);
     }
 
     public function test_summary_offsets_refunds_on_their_posting_day_and_keeps_the_original(): void

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/services.dart' show SystemChannels;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -97,6 +98,8 @@ class FakeHttp implements HttpClientAdapter {
 class Feed extends KitchenFeed {
   Feed() : super(Dio());
   final connected = Completer<void>();
+  Completer<void>? disconnect;
+  int connections = 0;
   void Function(CustomerOrder)? send;
   @override
   Future<void> listen(
@@ -105,10 +108,12 @@ class Feed extends KitchenFeed {
     void Function() ready,
     void Function(CustomerOrder) receive,
   ) async {
+    connections++;
     send = receive;
     if (!connected.isCompleted) connected.complete();
     ready();
-    await stop.whenCancel;
+    disconnect = Completer<void>();
+    await Future.any([stop.whenCancel, disconnect!.future]);
   }
 }
 
@@ -334,6 +339,78 @@ void main() {
       await t.pumpWidget(const SizedBox());
     },
   );
+  testWidgets(
+    'disconnect is visible, polls, rejects old events and reconnects',
+    (t) async {
+      final feed = Feed();
+      final fake = FakeHttp();
+      await launch(t, fake, feed: feed);
+      final old = feed.send!;
+      expect(feed.connections, 1);
+      feed.disconnect!.complete();
+      await t.pumpAndSettle();
+      expect(find.byIcon(Icons.wifi_off), findsOneWidget);
+      expect(find.text('Live disconnected · 5s refresh'), findsOneWidget);
+      old(ticket('ready'));
+      final before = fake.requests.length;
+      await t.pump(const Duration(seconds: 5));
+      expect(fake.requests.length, greaterThan(before));
+      expect(feed.connections, 1);
+      expect(find.text('Mark served'), findsNothing);
+      await t.pump(const Duration(seconds: 3));
+      await t.pumpAndSettle();
+      expect(feed.connections, 2);
+      expect(find.text('Live'), findsOneWidget);
+      expect(find.byKey(const ValueKey('alert')), findsNothing);
+      feed.disconnect!.complete();
+      await t.pumpAndSettle();
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 10));
+      expect(feed.connections, 2);
+    },
+  );
+
+  testWidgets('access loss prevents reconnect during backoff', (t) async {
+    final feed = Feed();
+    final fake = FakeHttp();
+    await launch(t, fake, feed: feed);
+    feed.disconnect!.complete();
+    await t.pumpAndSettle();
+    fake.status = 403;
+    await t.pump(const Duration(seconds: 5));
+    await t.pumpAndSettle();
+    await t.pump(const Duration(seconds: 10));
+    expect(feed.connections, 1);
+    expect(find.text('No onion'), findsNothing);
+    await t.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('polling announces a newly paid ticket just once', (t) async {
+    final messenger = t.binding.defaultBinaryMessenger;
+    var alerts = 0;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'SystemSound.play' &&
+          call.arguments == 'SystemSoundType.alert') {
+        alerts++;
+      }
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    final fake = FakeHttp()..rows = [];
+    await launch(t, fake);
+    expect(alerts, 0);
+    fake.rows = [row];
+    await t.pump(const Duration(seconds: 5));
+    await t.pumpAndSettle();
+    expect(find.byKey(const ValueKey('alert')), findsOneWidget);
+    await t.pump(const Duration(seconds: 5));
+    await t.pumpAndSettle();
+    expect(alerts, 1);
+    await t.pumpWidget(const SizedBox());
+  });
+
   testWidgets('in-flight snapshot cannot undo a newer event', (t) async {
     final feed = Feed();
     final fake = FakeHttp();
