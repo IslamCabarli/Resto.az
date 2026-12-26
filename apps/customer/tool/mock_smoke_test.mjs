@@ -6,6 +6,11 @@ import assert from 'node:assert/strict';
 const contract = Bun.YAML.parse(await Bun.file(new URL('../../../docs/api/openapi.yaml', import.meta.url)).text());
 assert.equal(contract.components.schemas.Restaurant.properties.cover_image_url.nullable, true);
 assert.match(contract.paths['/restaurants/{restaurantId}/reviews'].get.description, /newest first/i);
+const sandbox = contract.paths['/health'].get.responses['200'].headers['X-Resto-Sandbox'];
+assert.equal(sandbox.required, false);
+assert.deepEqual(sandbox.schema, {type: 'string', enum: ['local', 'staging']});
+assert.match(sandbox.description, /never emitted in production/i);
+console.log('PASS contract metadata: optional non-production smoke guard');
 console.log('PASS contract metadata: nullable restaurant cover image');
 console.log('PASS contract metadata: newest-first review description');
 assert.equal(contract.paths['/tables/resolve'].get.parameters.find(p => p.name === 'token').schema.maxLength, 255);
@@ -188,4 +193,4 @@ for (const [method, path, status, body] of cases) {
   }
   console.log(`PASS ${method} ${path} -> ${status}`);
 }
-console.log(`Passed ${cases.length} HTTP mock checks and 10 contract metadata checks. Prism is stateless, not a backend.`);
+console.log(`Passed ${cases.length} HTTP mock checks and 11 contract metadata checks. Prism is stateless, not a backend.`);
