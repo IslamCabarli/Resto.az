@@ -364,3 +364,8 @@
 - Nə edildi: İşçi menyusunun oxunması, məhsul yaratma, qismən dəyişmə və arxivləmə müqaviləsi. Mövcud qəpik/endirim sahələri, üç rol və If-Match ilə versiya yoxlaması.
 - Necə yoxlandı: Əvvəlki OpenAPI strukturunun eyniliyi, Prism 53 HTTP + 15 metadata, Redocly keçdi (26 xəbərdarlıq). Backend 884/12456, Pint 208, validate, iki audit və stack; Flutter 244+21+9, Node 26, Python 2.
 - Sərhəd: Statik müqavilə və mock nümunələridir. Rol, audit və yarış davranışının real yoxlaması P16-da, tətbiq P17-dədir.
+
+## 2026-12-26 — P16 be/menu-management
+- Nə edildi: İşçi menyusu, rol və restoran üzrə nəzarət, versiyalı redaktə, arxiv, audit və qurtarmış məhsul üçün üçdilli 422. Arxiv müştəri axtarışından və endirim nişanından da çıxır.
+- Necə yoxlandı: [P16 sübutları](../verification/P16_MENU.md): backend 922/12948, Pint 216, validate, iki audit, stack, Flutter 244+21+9, Node 26, Python 2. Ayrı PG/Redis 64 HTTP, iki paralel yazı 200/412; 19 miqrasiya ilə bərpa, 5 smoke ssenarisi və 1800 sorğuda 0 yük xətası.
+- Sərhəd: Əsas baza dəyişməyib. Köhnə sxemə yeni kod qoşulmasın. Mobil redaktə və səbət sınağı P17-dədir.

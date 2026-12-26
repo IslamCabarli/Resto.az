@@ -116,7 +116,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 **2026-12-26 · RESTO_APP_COMPLETION_PLAN.md:** Murad authorized P15–P21 sequentially in this conversation. One scoped PR per task into develop; additive contract PRs first. Islam handles repository settings. Local demo only: no domain, server purchase, host change, QR printing, live money/SMS or store release. The signed P12/T24 and external T22 checks remain separate.
 
 - [x] P15 Staff menu management contract and Prism examples (not yet a live backend)
-- [ ] P16 Staff menu backend, audit and isolated PostgreSQL checks
+- [x] P16 Staff menu backend, audit and isolated PostgreSQL checks
 - [ ] P17 Restaurant menu editor and Android customer/kitchen verification
 - [ ] P18 Order edge cases and fixes
 - [ ] P19 Reproducible AZ/EN/RU review table
