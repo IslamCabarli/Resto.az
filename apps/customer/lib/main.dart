@@ -6,6 +6,7 @@ import 'app.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  SentrySignal.install(MobileApp.customer);
   String locale = 'az';
   try {
     locale = await const SecureAppStorage().read(StorageKeys.locale) ?? 'az';

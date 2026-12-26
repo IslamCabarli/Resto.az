@@ -1,6 +1,9 @@
 <?php
 
-// Deliberately no Laravel bootstrap, request context or exception payloads.
+use App\Support\SentrySignal;
+
+// Shared pure envelope builder only; no Laravel bootstrap or user context.
+require '/app/app/Support/SentrySignal.php';
 function request(string $url, array $options = []): string|false
 {
     $ch = curl_init($url);
@@ -21,17 +24,17 @@ function healthy(string $host): bool
     return $body !== false && json_decode($body, true) === ['status' => 'ok'];
 }
 
-function reportOutage(array $destination): bool
+function reportSignal(string $dsn, string $kind): bool
 {
-    [, $key, $host, $project] = $destination;
-    $event = ['event_id' => bin2hex(random_bytes(16)), 'timestamp' => gmdate('c'),
-        'level' => 'error', 'environment' => 'staging', 'platform' => 'php',
-        'message' => 'Resto staging: three consecutive HTTPS health checks failed'];
-    $payload = json_encode(['event_id' => $event['event_id']])."\n".'{"type":"event"}'."\n".json_encode($event)."\n";
+    try {
+        $event = SentrySignal::envelope($dsn, $kind, 'staging');
 
-    return request('https://'.$host.'/api/'.$project.'/envelope/', [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $payload,
-        CURLOPT_HTTPHEADER => ['Content-Type: application/x-sentry-envelope', 'X-Sentry-Auth: Sentry sentry_version=7, sentry_key='.$key],
-    ]) !== false;
+        return $event !== null && request($event['url'], [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $event['body'],
+            CURLOPT_HTTPHEADER => ['Content-Type: application/x-sentry-envelope', 'X-Sentry-Auth: '.$event['auth']],
+        ]) !== false;
+    } catch (Throwable) {
+        return false;
+    }
 }
 
 $host = getenv('STAGING_HOST');
@@ -42,12 +45,24 @@ if (($argv[1] ?? '') === '--once') {
     exit(healthy($host) ? 0 : 1);
 }
 $dsn = getenv('SENTRY_DSN') ?: '';
-if ($dsn !== '' && ! preg_match('~\Ahttps://([a-zA-Z0-9]+)@([a-zA-Z0-9.-]+)/([0-9]+)\z~', $dsn, $destination)) {
+if ($dsn !== '' && ! SentrySignal::valid($dsn)) {
     fwrite(STDERR, "Invalid Sentry configuration.\n");
     exit(2);
 }
 $failures = $next = 0;
+$retry = ['api' => 0, 'queue' => 0];
 while (true) {
+    // Coalesce each category. Never read files, paths, arbitrary text or exception data.
+    foreach ($retry as $kind => $at) {
+        $flag = SentrySignal::RELAY.'/'.$kind;
+        clearstatcache(true, $flag);
+        if ($dsn !== '' && $at <= time() && ! is_link($flag) && is_dir($flag)) {
+            if (reportSignal($dsn, $kind)) {
+                @rmdir($flag);
+            }
+            $retry[$kind] = time() + 300;
+        }
+    }
     if (healthy($host)) {
         if ($failures >= 3) {
             fwrite(STDOUT, "HTTPS health restored.\n");
@@ -55,7 +70,7 @@ while (true) {
         $failures = $next = 0;
     } elseif (++$failures >= 3 && time() >= $next) {
         fwrite(STDERR, "HTTPS health unavailable.\n");
-        $sent = $dsn !== '' && reportOutage($destination);
+        $sent = $dsn !== '' && reportSignal($dsn, 'outage');
         $next = time() + ($sent ? 1800 : 300);
     }
     sleep(30);

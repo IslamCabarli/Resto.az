@@ -14,6 +14,11 @@ return [
     |
     */
 
+    'sentry' => [
+        'dsn' => env('SENTRY_DSN', ''),
+        'relay' => env('SENTRY_STAGING_RELAY', false),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
