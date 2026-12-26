@@ -4,8 +4,10 @@ namespace App\Providers;
 
 use App\Events\PaymentSettled;
 use App\Jobs\PublishKitchenOrder;
+use App\Models\MenuItem;
 use App\Models\Order;
 use App\Models\User;
+use App\Policies\MenuItemPolicy;
 use App\Policies\OrderPolicy;
 use App\Policies\UserPolicy;
 use App\Services\Payments\FakeProvider;
@@ -94,6 +96,9 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('push-device', fn (Request $request) => Limit::perMinute(12)->by($request->user()->id));
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Order::class, OrderPolicy::class);
+        Gate::policy(MenuItem::class, MenuItemPolicy::class);
+        RateLimiter::for('staff-menu-read', fn (Request $request) => Limit::perMinute(120)->by($request->user()->id));
+        RateLimiter::for('staff-menu-write', fn (Request $request) => Limit::perMinute(60)->by($request->user()->id));
         Gate::define('kitchen-orders', [OrderPolicy::class, 'subscribe']);
         RateLimiter::for('kitchen-channel', fn (Request $request) => Limit::perMinute(60)->by($request->user()->id));
         Event::listen(PaymentSettled::class, static function (PaymentSettled $event): void {

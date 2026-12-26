@@ -43,7 +43,7 @@ final class RestaurantCatalog
         $restaurant->load([
             'menuCategories' => fn (HasMany $query) => $query->orderBy('sort')->orderBy('id'),
             'menuCategories.translations',
-            'menuCategories.items' => fn (HasMany $query) => $query->orderBy('sort')->orderBy('id'),
+            'menuCategories.items' => fn (HasMany $query) => $query->where('is_archived', false)->orderBy('sort')->orderBy('id'),
             'menuCategories.items.translations',
             'menuCategories.items.discounts' => fn (HasMany $query) => $this->pricing
                 ->activeDiscounts($query->getQuery(), $at)->where('restaurant_id', $restaurant->id),
@@ -78,6 +78,7 @@ final class RestaurantCatalog
     public function publicQuery(CarbonInterface $at, ?bool $discount = null): Builder
     {
         $valid = fn (Builder $query) => $this->pricing->activeDiscounts($query, $at)
+            ->whereHas('menuItem', fn (Builder $item) => $item->where('is_archived', false))
             ->whereHas('menuItem.category', fn (Builder $category) => $category
                 ->whereColumn('menu_categories.restaurant_id', 'discounts.restaurant_id'));
 

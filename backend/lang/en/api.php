@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'items_unavailable' => 'An item in your cart is no longer available. Refresh the menu.',
     'validation_failed' => 'The submitted data is invalid.',
     'unauthenticated' => 'Please sign in to continue.',
     'forbidden' => 'This action is not allowed.',

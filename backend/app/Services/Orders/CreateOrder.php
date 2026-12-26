@@ -31,13 +31,13 @@ final class CreateOrder
 
             // Lock in ID order, retaining the original line order and separate notes below.
             $ids = array_unique(array_column($input['items'], 'menu_item_id'));
-            $items = MenuItem::query()->whereIntegerInRaw('id', $ids)->where('is_available', true)
+            $items = MenuItem::query()->whereIntegerInRaw('id', $ids)->where('is_available', true)->where('is_archived', false)
                 ->orderBy('id')->sharedLock()->with([
                     'category' => fn ($query) => $query->where('restaurant_id', $restaurant->id)->orderBy('id')->sharedLock(),
                     'translations' => fn ($query) => $query->whereIn('locale', [ApiLocale::DEFAULT, $locale])->sharedLock(),
                 ])->get()->keyBy('id');
             if ($items->count() !== count($ids) || $items->contains(fn (MenuItem $item) => ! $item->category)) {
-                $this->invalid('items');
+                throw ValidationException::withMessages(['items' => [__('api.items_unavailable')]]);
             }
 
             $coupon = null;
