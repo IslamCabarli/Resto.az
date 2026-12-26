@@ -42,6 +42,13 @@ paths:
       responses:
         '200':
           description: API və verilənlər bazası işləyir
+          headers:
+            X-Resto-Sandbox:
+              description: Optional smoke-test safety signal for local or staging with fake payments only. Never emitted in production. Not authentication or permission to write.
+              required: false
+              schema:
+                type: string
+                enum: [local, staging]
           content:
             application/json:
               schema:

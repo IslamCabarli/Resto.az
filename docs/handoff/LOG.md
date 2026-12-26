@@ -304,3 +304,8 @@
 - Nə edildi: Deploy üçün ortaq skript, tətbiq keşləri, worker/Reverb yenilənməsi, uyğun əvvəlki image-ə qayıdış, IPv4/domen seçimi, gündəlik nüsxə, 14 günlük saxlama, təcrid olunmuş bərpa və GO_LIVE təlimatı.
 - Necə yoxlandı: Təmiz lokal Docker: 8 xidmət, 16 miqrasiya, HTTPS, sınaq restoranı və 7 masalı PDF, worker/Reverb yeniləndi. PostgreSQL bərpasında 7 masa və iki sınaq sətri (3500 qəpik) yoxlandı, zədələnmiş nüsxə rədd edildi. Backend 856/11691, Pint 193, validate, iki audit, stack; Flutter 244+18+4.
 - Sərhəd: İctimai VPS, sertifikat verilməsi, server cron-u, uzaq ehtiyat nüsxəsi və əvvəlki versiyaya real keçid yoxlanmayıb. Redis arxivi yoxlanılıb, növbə təkrar icra edilməyib.
+
+## 2026-12-25 — P08 contract/smoke-environment
+- Nə edildi: GET /health üçün yalnız local/staging sınaq rejimini göstərən ixtiyari X-Resto-Sandbox başlığı müqaviləyə əlavə edildi.
+- Necə yoxlandı: Əlavəni çıxaranda əvvəlki müqavilə tam eynidir. Prism 37 HTTP + 11 metadata, Redocly valid (28 xəbərdarlıq), backend 856/11691, Pint 193, validate, iki audit, stack, Flutter 244+18+4.
+- Sərhəd: Başlıq autentifikasiya deyil. Production-da qaytarılmır; icra və real yoxlama ayrıca P08 PR-ındadır.
