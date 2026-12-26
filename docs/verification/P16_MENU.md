@@ -33,6 +33,10 @@ Ayrıca PostgreSQL/PostGIS 16, Redis və iki HTTP prosesi. 19 miqrasiya, boş so
 
 P16-nın siyahı, menyu və sifariş sorğularını ayrıca `infra/load/run.py` ilə yoxladıq. Bir lokal k6 sınağı: 200 virtual istifadəçi, 600 tam axın, 1800 HTTP sorğusu, 0 xəta. HTTP p95 984,57 ms, axın p95 2739,05 ms. SQL nəticəsi `600|200|5|30|600`; resurslar silindi. Bu, menyu redaktorlarının paralel sınağı və ya server tutumu zəmanəti deyil.
 
+## Asılılıq yoxlaması
+
+İlk [#73 CI](https://github.com/IslamCabarli/Resto.az/actions/runs/51944051059) sonradan dərc edilmiş iki Carbon xəbərdarlığına görə dayandı. [#74](https://github.com/IslamCabarli/Resto.az/pull/74) yalnız Carbon kilidini 3.17.0-a yenilədi. Yenilənmiş develop ilə adi merge-dən sonra bütün backend və Flutter yoxlamaları, Node/Python sınaqları və yuxarıdakı 64 HTTP, o cümlədən paralel yazı yenidən keçdi. Deploy, k6 və HTTPS/WSS ölçmələri ilkin P16 mənbəyinə aiddir.
+
 ## Sınaq sərhədi
 
 Əsas bazaya tətbiq edilməyib. P11, P13 və P16 miqrasiyaları üçün hədəfi, ehtiyat nüsxəni və `migrate:status` nəticəsini yoxlayıb yalnız razılıqdan sonra davam edin. Yeni kodu köhnə sxem üzərində işlətməyin. Mövcud miqrasiyalar dəyişdirilməyib. Mobil axın və səbət ekranı P17-də ayrıca yoxlanır.
