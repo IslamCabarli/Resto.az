@@ -379,3 +379,8 @@
 - Nə edildi: Restoran menyusu: kateqoriyalar, Var/Qurtarıb, rəhbər üçün yaratma, qiymət/endirim, tərcümələr və təsdiqli arxiv; müştərinin 422 cavabında səbəti saxlanır.
 - Necə yoxlandı: İki Android API 36 emulyatoru: sifariş → qurtarıb → rədd → qiymət → yeni sifariş; SQL 451/1703 qəpik, 3 audit. Flutter 245+34+9, backend 922, Node 26, Python 2.
 - Sərhəd: Yalnız lokal, təcrid olunmuş debug sınağı; menyu yeniləmə ilə dəyişir. Real cihaz, SMS və ödəniş yoxlanmadı.
+
+## 2026-12-26 — P18 contract: protect order retries and allow unpaid cancellation
+- Nə edildi: POST /orders üçün seçimli Idempotency-Key, sahibin ödənilməmiş sifarişi üçün POST /orders/{orderId}/cancel, yeni 409 halları və Prism yoxlaması.
+- Necə yoxlandı: Köhnə müqavilə müqayisəsi, Prism 54 HTTP + 16 metadata, Redocly keçdi (26 xəbərdarlıq); 922 backend, 245+34+9 Flutter, Node 26, Python 2.
+- Sərhəd: Hələ yalnız müqavilədir. Ləğv pul və ya kupon qaytarmır; ödəniş gözlənilirsə ləğv qadağandır.

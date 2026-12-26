@@ -559,8 +559,20 @@ paths:
     post:
       tags: [Orders]
       summary: Sifariş yarat (hələ ödənilməyib)
+      description: |
+        Idempotency-Key seçimlidir. Hər yeni sifariş üçün yeni UUID istifadə edin.
+        Eyni istifadəçi, eyni açar və eyni sifariş (masa, kupon, sıralı məhsullar,
+        miqdar və qeydlər) təkrar göndəriləndə ikinci sifariş yaratmadan əvvəlki
+        sifarişin cari vəziyyəti qaytarılır (201). Məzmun fərqlidirsə 409.
+        Açar olmadan əvvəlki davranış qalır; belə sorğunu avtomatik təkrarlamayın.
       parameters:
         - $ref: '#/components/parameters/AcceptLanguage'
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema:
+            type: string
+            format: uuid
       requestBody:
         required: true
         content:
@@ -568,6 +580,12 @@ paths:
             schema:
               $ref: '#/components/schemas/OrderCreate'
       responses:
+        '409':
+          description: Sorğu mövcud sifarişlə ziddiyyət təşkil edir
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         '201':
           description: Sifariş yaradıldı
           content:
@@ -647,6 +665,52 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+
+  /orders/{orderId}/cancel:
+    post:
+      tags: [Orders]
+      operationId: cancelUnpaidOrder
+      summary: Öz ödənilməmiş sifarişini ləğv et
+      description: |
+        Yalnız created statusunda, ödəniş cəhdi yoxdursa və ya bütün cəhdlər uğursuz olubsa.
+        Artıq cancelled olan öz sifarişi üçün təkrar sorğu dəyişikliksiz uğurludur.
+        Digər vəziyyətlərdə 409. Bu əməliyyat pul və ya istifadə edilmiş kuponu qaytarmır.
+      parameters:
+        - $ref: '#/components/parameters/OrderId'
+      responses:
+        '200':
+          description: Ləğv edilmiş sifariş
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Order'
+              example:
+                data:
+                  id: 101
+                  status: cancelled
+                  restaurant_id: 1
+                  table: {id: 12, number: 5}
+                  items: [{menu_item_id: 31, name: Dolma, quantity: 2, unit_price_minor: 1530}]
+                  subtotal_minor: 3600
+                  discount_minor: 540
+                  coupon_minor: 0
+                  total_minor: 3060
+                  created_at: '2026-12-26T12:00:00Z'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Sorğu mövcud sifarişlə ziddiyyət təşkil edir
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          $ref: '#/components/responses/RateLimited'
 
   /orders/{orderId}/pay:
     post:
