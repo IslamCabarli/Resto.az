@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Validator;
 
 final class StoreOrderRequest extends FormRequest
@@ -38,9 +39,18 @@ final class StoreOrderRequest extends FormRequest
         ];
     }
 
+    public function retryKey(): ?string
+    {
+        return $this->hasHeader('Idempotency-Key') ? strtolower((string) $this->header('Idempotency-Key')) : null;
+    }
+
     public function after(): array
     {
         return [function (Validator $validator): void {
+            $key = $this->retryKey();
+            if ($key !== null && (count($this->headers->all('Idempotency-Key')) !== 1 || ! Str::isUuid($key))) {
+                $validator->errors()->add('Idempotency-Key', __('api.validation_failed'));
+            }
             if (array_diff(array_keys($validator->getData()), ['table_id', 'coupon_id', 'items']) !== []) {
                 $validator->errors()->add('fields', __('api.validation_failed'));
             }

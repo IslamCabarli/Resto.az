@@ -386,6 +386,30 @@ final class PaymentTest extends TestCase
         $this->assertDatabaseCount('payments', 2);
     }
 
+    public function test_unpaid_cancel_rejects_pending_and_paid_without_refunding(): void
+    {
+        Sanctum::actingAs($this->buyer);
+        $url = '/api/v1/orders/'.$this->order->id.'/cancel';
+        $body = $this->notice();
+        $this->postJson($url)->assertConflict();
+        $this->send($body)->assertStatus(202);
+        $this->postJson($url)->assertConflict();
+        $this->assertSame(OrderStatus::Paid, $this->order->refresh()->status);
+        $this->assertDatabaseHas('payments', ['status' => 'succeeded']);
+        $this->assertDatabaseCount('payouts', 1);
+    }
+
+    public function test_declined_attempt_allows_cancel_but_not_a_new_payment_afterwards(): void
+    {
+        Sanctum::actingAs($this->buyer);
+        $body = $this->notice();
+        $this->send(['status' => 'failed'] + $body)->assertStatus(202);
+        $this->postJson('/api/v1/orders/'.$this->order->id.'/cancel')->assertOk()->assertJsonPath('data.status', 'cancelled');
+        $this->open((string) Str::uuid())->assertConflict();
+        $this->assertDatabaseCount('payments', 1);
+        $this->assertDatabaseCount('payouts', 0);
+    }
+
     public function test_cancelled_order_never_settles(): void
     {
         $body = $this->notice();
