@@ -339,3 +339,8 @@
 - Nə edildi: Bakı tarixləri ilə CSV, yalnız sınaq üçün menecer/sahib təsdiqli tam geri ödəniş və tranzaksiyalı jurnal, bir əmrlə yerli demo və QR PDF, mətbəxdə bağlantı göstəricisi və avtomatik bərpa.
 - Necə yoxlandı: Backend 878/12319, Pint 201, validate, iki audit, stack; Flutter 244+21+9, Node 26. Ayrı PostgreSQL-də 17 miqrasiya, iki paralel qaytarışdan biri uğurlu, bir əks yazı, xalis sıfır, Bakı sərhədi, iki demo icrası və altı QR kodun PDF-dən müstəqil oxunması.
 - Sərhəd: Yeni miqrasiya əsas bazaya tətbiq edilməyib. Bank əməliyyatı yoxdur. Operator girişi və təsdiq ayrıca yoxlanmalıdır; fiziki planşetdə səs və ekranın oyaq qalması, çap və real pilot açıqdır.
+
+## 2026-12-26 — P12 app/release-checks
+- Nə edildi: Android release üçün R8, resurs optimallaşdırması və qayda fayllarını yoxlayan Gradle tapşırığı, versiya və iOS statik yoxlamaları, mağaza və imzalı qəbul təlimatı.
+- Necə yoxlandı: Backend 878/12319, Pint 201, validate, iki audit, stack; Flutter 244+21+9, Node 26, Python 2. Offline Gradle qaydası keçdi; optimallaşdırma sönəndə və imza ayarı olmayanda gözlənilən imtina. APK/AAB qrafında R8, iOS-da 19 ikon mövqeyi, 6 icazə mətni, 9 mağaza şəkli yoxlandı.
+- Sərhəd: P12/T24 imzalı qəbul açıqdır: açar, real build və R8 nəticəsi, mağaza versiya tarixçəsi, staging, release emulyator/cihaz və iOS build sınanmayıb.

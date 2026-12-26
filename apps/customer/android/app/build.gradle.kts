@@ -89,6 +89,31 @@ android {
     }
 }
 
+// The Flutter plugin contributes optimized Android and embedding rules. Verify
+// the configured release DSL rather than shipping a second blanket keep file.
+val verifyReleasePolicy = tasks.register("verifyReleasePolicy") {
+    group = "verification"
+    description = "Inspect release shrinker settings without compiling or signing."
+}
+androidComponents.finalizeDsl { extension ->
+    val release = extension.buildTypes.getByName("release")
+    // AGP suffixes its generated file with its version. Resolve the same file
+    // through the DSL instead of comparing a hard-coded filename or version.
+    val optimizedRules = extension.getDefaultProguardFile("proguard-android-optimize.txt")
+    val optimized = release.isMinifyEnabled && release.isShrinkResources && !release.isDebuggable &&
+        optimizedRules in release.proguardFiles &&
+        release.proguardFiles.any { it.name == "flutter_proguard_rules.pro" && it.isFile }
+    verifyReleasePolicy.configure {
+        doLast {
+            check(optimized) { "Release requires R8, resource shrinking and optimized Android/Flutter rules." }
+            logger.lifecycle("Resto release policy: R8, resource shrinking, optimized Android/Flutter rules; non-debuggable.")
+        }
+    }
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    dependsOn(verifyReleasePolicy)
+}
+
 if (uploadSettings == null) {
     tasks.matching { it.name == "preReleaseBuild" }.configureEach {
         doFirst { throw GradleException("Release requires approved external RESTO_UPLOAD_PROPERTIES.") }
