@@ -19,7 +19,7 @@ class MenuItem extends Model
 
     protected function casts(): array
     {
-        return ['id' => 'integer', 'category_id' => 'integer', 'price_minor' => 'integer', 'is_available' => 'boolean', 'sort' => 'integer'];
+        return ['id' => 'integer', 'category_id' => 'integer', 'price_minor' => 'integer', 'is_available' => 'boolean', 'is_archived' => 'boolean', 'version' => 'integer', 'sort' => 'integer'];
     }
 
     public function category(): BelongsTo

@@ -44,8 +44,8 @@ final class RouteSecurityTest extends TestCase
                 $this->assertContains(ThrottleRequests::class, $classes, $route->uri());
             }
         }
-        // The 26th operation (fake completion) is registered only in local/staging.
-        $this->assertSame(25, $api);
+        // The 30th operation (fake completion) is registered only in local/staging.
+        $this->assertSame(29, $api);
         $this->get('/storage/private.txt')->assertNotFound();
         $this->put('/storage/private.txt')->assertNotFound();
     }

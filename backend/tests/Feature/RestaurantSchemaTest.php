@@ -46,6 +46,7 @@ class RestaurantSchemaTest extends TestCase
         $this->assertEmpty(config('database.connections.sqlite.url'));
         $url = config('database.connections.sqlite.url');
         $this->assertTrue($url === null || $url === '');
+        $this->assertSame('array', config('cache.default'));
         $this->assertSame('sqlite', DB::connection()->getDriverName());
     }
 
@@ -59,7 +60,8 @@ class RestaurantSchemaTest extends TestCase
             'cuisine_restaurant' => ['cuisine_id', 'restaurant_id'],
             'menu_categories' => ['id', 'restaurant_id', 'kind', 'sort'],
             'menu_category_translations' => ['category_id', 'locale', 'name'],
-            'menu_items' => ['id', 'category_id', 'price_minor', 'is_available', 'image_url', 'sort'],
+            'menu_items' => ['id', 'category_id', 'price_minor', 'is_available', 'image_url', 'sort', 'is_archived', 'version'],
+            'menu_item_audits' => ['id', 'restaurant_id', 'menu_item_id', 'user_id', 'action', 'version', 'before', 'after', 'created_at'],
             'menu_item_translations' => ['item_id', 'locale', 'name', 'description'],
             'discounts' => ['id', 'restaurant_id', 'menu_item_id', 'percent', 'starts_at', 'ends_at'],
             'tables' => ['id', 'restaurant_id', 'number', 'qr_token'],
@@ -86,6 +88,7 @@ class RestaurantSchemaTest extends TestCase
             ['cuisine_restaurant', ['cuisine_id', 'restaurant_id']],
             ['menu_category_translations', ['category_id', 'locale']],
             ['menu_item_translations', ['item_id', 'locale']],
+            ['menu_item_audits', ['menu_item_id', 'version']],
             ['tables', ['qr_token']],
             ['tables', ['restaurant_id', 'number']],
             ['restaurant_staff', ['restaurant_id', 'user_id']],
@@ -102,6 +105,7 @@ class RestaurantSchemaTest extends TestCase
             'menu_categories' => ['restaurant_id'],
             'menu_category_translations' => ['category_id'],
             'menu_items' => ['category_id'],
+            'menu_item_audits' => ['restaurant_id', 'menu_item_id', 'user_id'],
             'menu_item_translations' => ['item_id'],
             'discounts' => ['restaurant_id', 'menu_item_id'],
             'tables' => ['restaurant_id'],

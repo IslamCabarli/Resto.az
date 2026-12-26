@@ -369,3 +369,8 @@
 - Nə edildi: #73 üçün CI-də yeni çıxan GHSA-5cvh-686p-h46c və GHSA-3hfg-7jjg-93f8 xəbərdarlıqlarını aradan qaldırmaq üçün yalnız nesbot/carbon 3.15.2 → 3.17.0 kilid yeniləməsi.
 - Necə yoxlandı: CI 51944051059 və keşsiz lokal audit eyni iki problemi təsdiqlədi. Packagist, dry-run, təzə installed/locked auditlər, strict validate, stack, backend 884/12456, Pint 208, Flutter 244+21+9, Node 26 və Python 2 keçdi.
 - Sərhəd: İstisna və ya yoxlama azaldılması yoxdur. Menyu tətbiqi #73-də ayrıca yoxlanır.
+
+## 2026-12-26 — P16 be/menu-management
+- Nə edildi: İşçi menyusu, rol və restoran üzrə nəzarət, versiyalı redaktə, arxiv, audit və qurtarmış məhsul üçün üçdilli 422. Arxiv müştəri axtarışından və endirim nişanından da çıxır.
+- Necə yoxlandı: [P16 sübutları](../verification/P16_MENU.md): backend 922/12948, Pint 216, validate, iki audit, stack, Flutter 244+21+9, Node 26, Python 2. Ayrı PG/Redis 64 HTTP, iki paralel yazı 200/412; 19 miqrasiya ilə bərpa, 5 smoke ssenarisi və 1800 sorğuda 0 yük xətası.
+- Sərhəd: Əsas baza dəyişməyib. Köhnə sxemə yeni kod qoşulmasın. Mobil redaktə və səbət sınağı P17-dədir.

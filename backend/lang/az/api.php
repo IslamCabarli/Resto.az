@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'items_unavailable' => 'Səbətdəki məhsullardan biri artıq mövcud deyil. Menyunu yeniləyin.',
     'validation_failed' => 'Sorğudakı məlumatlar düzgün deyil.',
     'unauthenticated' => 'Davam etmək üçün daxil olun.',
     'forbidden' => 'Bu əməliyyata icazə verilmir.',

@@ -7,6 +7,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PushTokenController;
 use App\Http\Controllers\RestaurantController;
+use App\Http\Controllers\StaffMenuController;
 use App\Http\Controllers\StaffOrderController;
 use App\Http\Controllers\TableResolveController;
 use App\Http\Middleware\SandboxPayments;
@@ -36,6 +37,12 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::patch('/me', [MeController::class, 'update']);
     Route::delete('/me', [MeController::class, 'destroy'])->middleware('throttle:account-delete');
 
+    Route::get('/staff/menu', [StaffMenuController::class, 'index'])->middleware('throttle:staff-menu-read');
+    Route::middleware('throttle:staff-menu-write')->group(function (): void {
+        Route::post('/staff/menu/items', [StaffMenuController::class, 'store']);
+        Route::patch('/staff/menu/items/{itemId}', [StaffMenuController::class, 'update']);
+        Route::delete('/staff/menu/items/{itemId}', [StaffMenuController::class, 'destroy']);
+    });
     Route::get('/staff/orders', [StaffOrderController::class, 'index'])->middleware('throttle:staff-order-read');
     Route::patch('/staff/orders/{orderId}/status', [StaffOrderController::class, 'update'])->middleware('throttle:staff-order-update');
 

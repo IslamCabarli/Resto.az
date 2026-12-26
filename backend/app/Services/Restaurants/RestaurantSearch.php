@@ -75,6 +75,7 @@ final class RestaurantSearch
         };
         $query->where(fn (Builder $names) => $names
             ->whereHas('translations', fn (Builder $q) => $matches($q, 'restaurant_id'))
-            ->orWhereHas('menuCategories.items.translations', fn (Builder $q) => $matches($q, 'item_id')));
+            ->orWhereHas('menuCategories.items', fn (Builder $items) => $items->where('is_archived', false)
+                ->whereHas('translations', fn (Builder $q) => $matches($q, 'item_id'))));
     }
 }
