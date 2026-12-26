@@ -319,3 +319,8 @@
 - Nə edildi: Əvvəlki 11 limit cavabını saxlayaraq 13 əməliyyata 429 və ortaq RateLimited cavabı əlavə edildi.
 - Necə yoxlandı: Əlavələr çıxarılanda əvvəlki müqavilə dəyişməyib. Prism 37 HTTP + 12 metadata, Redocly valid (26 xəbərdarlıq); backend 862/11715, Pint 193, validate, iki audit, stack, Flutter 244+18+4.
 - Sərhəd: Bu PR yalnız müqavilə və mock yoxlamasıdır; faktiki limitlər və icazə sınaqları P09 icrasındadır.
+
+## 2026-12-25 — P09 security/route-budgets
+- Nə edildi: API-də autentifikasiyadan əvvəl marşrut və IP üzrə limitlər, etibarsız proxy başlıqlarının rəddi, şəxsi disk üçün HTTP marşrutlarının bağlanması, rol və açar rotasiyası siyahısı.
+- Necə yoxlandı: Backend 867/12152, Pint 195, validate, iki audit, stack; Flutter 244+18+4, Node 26. Keşli production sınağı: PostgreSQL/Redis, 158 HTTP, iki 429. Git-də 206 commit və 1241 blob, üç pub outdated nəticəsi yoxlanıldı.
+- Sərhəd: Dart 3.14.0 pub audit əmrini tanımır (64); outdated xəbərdarlıq sahələri ayrıca yoxlanılıb. Real açarlar dəyişdirilməyib, xarici infrastruktur və müstəqil audit açıqdır.
