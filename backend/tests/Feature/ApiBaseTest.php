@@ -104,6 +104,33 @@ class ApiBaseTest extends TestCase
         $this->assertSame(['Accept-Language'], $response->baseResponse->getVary());
     }
 
+    public static function smokeEnvironments(): array
+    {
+        return [
+            ['local', 'fake', 'local'],
+            ['staging', 'fake', 'staging'],
+            ['staging', 'none', null],
+            ['production', 'fake', null],
+            ['production', 'none', null],
+            ['testing', 'fake', null],
+        ];
+    }
+
+    #[DataProvider('smokeEnvironments')]
+    public function test_health_signals_only_explicit_sandboxes(string $environment, string $driver, ?string $expected): void
+    {
+        $this->app['env'] = $environment;
+        config(['payments.provider' => $driver]);
+        try {
+            $response = $this->getJson('/api/v1/health', ['X-Resto-Sandbox' => 'local'])
+                ->assertOk()->assertExactJson(['status' => 'ok']);
+            $this->assertSame($expected, $response->headers->get('X-Resto-Sandbox'));
+            $this->assertTrue($response->headers->hasCacheControlDirective('no-store'));
+        } finally {
+            $this->app['env'] = 'testing';
+        }
+    }
+
     public function test_health_fails_safely_when_the_configured_database_really_cannot_connect(): void
     {
         config(['app.debug' => true]);
