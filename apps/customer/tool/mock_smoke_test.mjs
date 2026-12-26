@@ -48,6 +48,15 @@ assert.equal(schema('per_page').maximum, 50);
 console.log('PASS contract metadata: restaurant search bounds and validation');
 
 const orders = contract.paths['/orders'];
+const orderKey = orders.post.parameters.find(p => p.name === 'Idempotency-Key');
+assert.equal(orderKey.in, 'header');
+assert.equal(orderKey.required, false);
+assert.equal(orderKey.schema.format, 'uuid');
+assert.ok(orders.post.responses['409']);
+const cancelOrder = contract.paths['/orders/{orderId}/cancel'].post;
+assert.deepEqual(Object.keys(cancelOrder.responses), ['200', '401', '404', '409', '429']);
+assert.equal(cancelOrder.responses['200'].content['application/json'].schema.properties.data.$ref, '#/components/schemas/Order');
+console.log('PASS contract metadata: optional order retry UUID and unpaid cancellation');
 for (const operation of [orders.post, orders.get, contract.paths['/orders/{orderId}'].get]) {
   assert.equal(operation.responses['429'].content['application/json'].schema.$ref, '#/components/schemas/Error');
 }
@@ -173,6 +182,7 @@ const cases = [
   ['POST', '/orders', 422, { table_id: 12, items: [{ menu_item_id: 31, quantity: 0 }] }],
   ['GET', '/orders', 200],
   ['GET', '/orders/101', 200],
+  ['POST', '/orders/101/cancel', 200],
   ['POST', '/orders/101/pay', 200, { method: 'google_pay' }],
   ['POST', '/orders/101/pay', 200, { method: 'apple_pay' }],
   ['POST', '/orders/101/pay', 422, { method: 'cash' }],
@@ -226,6 +236,7 @@ for (const [method, path, status, body] of cases) {
   // Shape only: Prism cannot check HMAC or simulate an actual paid transition.
   if (path === '/webhooks/payment') headers['X-Payment-Signature'] = '0'.repeat(64);
   else if (path !== '/health') headers.Authorization = 'Bearer mock-token';
+  if (path === '/orders' && body?.items[0].quantity === 2) delete headers['Idempotency-Key'];
   if (path.startsWith('/staff/menu/items/')) headers['If-Match'] = '"1"';
   const url = path === '/broadcasting/auth' ? new URL(path, base) : base + path;
   const response = await fetch(url, {
@@ -257,6 +268,7 @@ for (const [method, path, status, body] of cases) {
     } else {
       assert.ok(Object.hasOwn(json, 'data'), `${path}: missing data envelope`);
       if (path.startsWith('/restaurants?')) json.data.forEach(checkRestaurantCover);
+      if (path.endsWith('/cancel')) assert.equal(json.data.status, 'cancelled');
       if (path.startsWith('/staff/menu')) {
         const item = path === '/staff/menu' ? json.data.categories[0].items[0] : json.data;
         assert.equal(item.name.az, 'Plov');
@@ -270,4 +282,4 @@ for (const [method, path, status, body] of cases) {
   }
   console.log(`PASS ${method} ${path} -> ${status}`);
 }
-console.log(`Passed ${cases.length} HTTP mock checks and 15 contract metadata checks. Prism is stateless, not a backend.`);
+console.log(`Passed ${cases.length} HTTP mock checks and 16 contract metadata checks. Prism is stateless, not a backend.`);
