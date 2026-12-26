@@ -6,6 +6,7 @@ use App\Http\Requests\OrderHistoryRequest;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Resources\OrderResource;
 use App\Models\Order;
+use App\Services\Orders\CancelOrder;
 use App\Services\Orders\CreateOrder;
 use App\Support\ApiLocale;
 use Illuminate\Http\JsonResponse;
@@ -16,7 +17,7 @@ final class OrderController extends Controller
 {
     public function store(StoreOrderRequest $request, CreateOrder $create): JsonResponse
     {
-        $order = $create->execute($request->user(), $request->validated(), ApiLocale::resolve($request));
+        $order = $create->execute($request->user(), $request->validated(), ApiLocale::resolve($request), $request->retryKey());
 
         return (new OrderResource($order))->response()->setStatusCode(201)->header('Cache-Control', 'no-store');
     }
@@ -28,6 +29,13 @@ final class OrderController extends Controller
             ->paginate(OrderHistoryRequest::PER_PAGE, page: (int) $request->validated('page', 1));
 
         return OrderResource::collection($orders)->response()->header('Cache-Control', 'no-store');
+    }
+
+    public function cancel(Request $request, string $orderId, CancelOrder $cancel): JsonResponse
+    {
+        $order = $cancel->execute($request->user(), $orderId);
+
+        return (new OrderResource($order))->response()->header('Cache-Control', 'no-store');
     }
 
     public function show(Request $request, string $orderId): JsonResponse

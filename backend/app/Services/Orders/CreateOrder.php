@@ -18,10 +18,19 @@ final class CreateOrder
 {
     public function __construct(private readonly MenuPricing $pricing) {}
 
-    public function execute(User $user, array $input, string $locale): Order
+    public function execute(User $user, array $input, string $locale, ?string $key = null): Order
     {
-        return DB::transaction(function () use ($user, $input, $locale): Order {
-            $user->lockProfile();
+        return DB::transaction(function () use ($user, $input, $locale, $key): Order {
+            // Serialize keyed writes by owner before reading the key or touching stock/coupons.
+            $user->lockProfile(exclusive: $key !== null);
+            if ($key !== null) {
+                $prior = Order::query()->where('user_id', $user->id)->where('request_key', $key)->with('items')->first();
+                if ($prior !== null) {
+                    $this->assertReplay($prior, $input);
+
+                    return $prior;
+                }
+            }
             $table = DiningTable::query()->select(['id', 'restaurant_id', 'number'])
                 ->whereKey($input['table_id'])->sharedLock()->first();
             $restaurant = $table ? Restaurant::query()->active()->whereKey($table->restaurant_id)->sharedLock()->first() : null;
@@ -83,6 +92,9 @@ final class CreateOrder
                 $this->invalid('coupon_id');
             }
             $order = new Order;
+            if ($key !== null) {
+                $order->request_key = $key;
+            }
             $order->forceFill([
                 'user_id' => $user->id, 'restaurant_id' => $restaurant->id,
                 'table_id' => $table->id, 'table_number' => $table->number,
@@ -104,6 +116,18 @@ final class CreateOrder
 
             return $order->load('items');
         }, 3);
+    }
+
+    // Compare the original ordered lines, not the current catalog. Never duplicate notes in a retry log.
+    private function assertReplay(Order $prior, array $input): void
+    {
+        abort_if($prior->table_id !== $input['table_id'] || $prior->coupon_id !== ($input['coupon_id'] ?? null)
+            || $prior->items->count() !== count($input['items']), 409);
+        foreach ($input['items'] as $index => $line) {
+            $saved = $prior->items[$index];
+            abort_if($saved->menu_item_id !== $line['menu_item_id'] || $saved->quantity !== $line['quantity']
+                || $saved->note !== ($line['note'] ?? null), 409);
+        }
     }
 
     private function invalid(string $field): never

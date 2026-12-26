@@ -9,6 +9,7 @@ use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\RestaurantFixtures;
@@ -256,6 +257,69 @@ class CustomerOrderTest extends TestCase
         Sanctum::actingAs($this->customer);
         $this->travel(61)->seconds();
         $this->getJson($detail)->assertOk();
+    }
+
+    public function test_retry_returns_original_snapshot_and_current_status_even_after_menu_and_coupon_changes(): void
+    {
+        Sanctum::actingAs($this->customer);
+        $key = (string) Str::uuid();
+        $headers = ['Idempotency-Key' => $key];
+        $payload = $this->body() + ['coupon_id' => $this->coupon()];
+        $payload['items'][] = ['note' => null] + $payload['items'][0];
+        $first = $this->postJson(self::URL, $payload, $headers)->assertCreated()->assertJsonMissingPath('data.request_key')->json();
+        $this->item->forceFill(['price_minor' => 111, 'is_available' => false])->save();
+        unset($payload['items'][1]['note']);
+        $this->postJson(self::URL, $payload, ['Idempotency-Key' => strtoupper($key)])->assertCreated()->assertExactJson($first);
+        foreach ([['coupon_id' => null], ['table_id' => 999], ['items' => array_reverse($payload['items'])], ['items' => $this->body()['items']]] as $change) {
+            $this->postJson(self::URL, $change + $payload, $headers)->assertConflict();
+        }
+        $other = $payload;
+        $other['items'][1]['quantity'] = 3;
+        $this->postJson(self::URL, $other, $headers)->assertConflict();
+        $id = $first['data']['id'];
+        $url = self::URL.'/'.$id.'/cancel';
+        $this->postJson($url)->assertOk()->assertJsonPath('data.status', 'cancelled');
+        $this->postJson($url)->assertOk()->assertJsonPath('data.status', 'cancelled');
+        $this->postJson(self::URL, $payload, $headers)->assertCreated()->assertJsonPath('data.status', 'cancelled');
+        $this->assertDatabaseCount('orders', 1);
+        $this->assertDatabaseCount('order_items', 2);
+        $this->assertDatabaseHas('coupons', ['used_order_id' => $id, 'status' => 'used']);
+        $this->assertDatabaseCount('payments', 0);
+        $this->assertDatabaseCount('loyalty_order_credits', 0);
+    }
+
+    public function test_retry_key_is_optional_owner_scoped_and_never_in_response(): void
+    {
+        Sanctum::actingAs($this->customer);
+        foreach (['not-uuid', '', str_repeat('1', 80)] as $bad) {
+            $this->postJson(self::URL, $this->body(), ['Idempotency-Key' => $bad])->assertUnprocessable();
+        }
+        $headers = ['Idempotency-Key' => (string) Str::uuid()];
+        $this->postJson(self::URL, $this->body(), $headers)->assertCreated();
+        $this->postJson(self::URL, $this->body())->assertCreated();
+        $this->postJson(self::URL, $this->body())->assertCreated();
+        Sanctum::actingAs(User::factory()->create());
+        $this->postJson(self::URL, $this->body(), $headers)->assertCreated();
+        $this->getJson(self::URL)->assertOk()->assertJsonCount(1, 'data')->assertJsonMissingPath('data.0.request_key');
+        $this->assertDatabaseCount('orders', 4);
+    }
+
+    public function test_cancel_hides_other_orders_and_limits_requests_per_customer(): void
+    {
+        $this->postJson(self::URL.'/1/cancel')->assertUnauthorized();
+        Sanctum::actingAs($this->customer);
+        $id = $this->postJson(self::URL, $this->body())->assertCreated()->json('data.id');
+        $url = self::URL.'/'.$id.'/cancel';
+        Sanctum::actingAs(User::factory()->create());
+        $this->postJson(self::URL.'/9223372036854775808/cancel')->assertNotFound();
+        foreach (range(1, 19) as $n) {
+            $this->postJson($url)->assertNotFound();
+        }
+        $this->postJson($url)->assertTooManyRequests()->assertHeader('Retry-After');
+        $this->assertDatabaseHas('orders', ['id' => $id, 'status' => 'created']);
+        Sanctum::actingAs($this->customer);
+        $response = $this->postJson($url)->assertOk();
+        $this->assertStringContainsString('no-store', $response->headers->get('Cache-Control'));
     }
 
     public function test_order_create_limit_is_per_customer_and_does_not_block_reads(): void

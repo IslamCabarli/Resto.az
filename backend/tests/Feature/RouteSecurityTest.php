@@ -45,7 +45,7 @@ final class RouteSecurityTest extends TestCase
             }
         }
         // The 30th operation (fake completion) is registered only in local/staging.
-        $this->assertSame(29, $api);
+        $this->assertSame(30, $api);
         $this->get('/storage/private.txt')->assertNotFound();
         $this->put('/storage/private.txt')->assertNotFound();
     }
