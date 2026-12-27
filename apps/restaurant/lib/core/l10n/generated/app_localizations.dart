@@ -166,6 +166,24 @@ abstract class AppLocalizations {
   /// **'Yenidən cəhd et'**
   String get retry;
 
+  /// No description provided for @retryCheckout.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenidən göndər'**
+  String get retryCheckout;
+
+  /// No description provided for @retryCheckoutHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Təsdiq alınmadı. Eyni sifarişi yenidən göndərə və ya sifarişlərinizə baxa bilərsiniz. Səbəti dəyişsəniz, bu, yeni sifariş sayılacaq.'**
+  String get retryCheckoutHint;
+
+  /// No description provided for @retryReviews.
+  ///
+  /// In az, this message translates to:
+  /// **'Rəyləri yenilə'**
+  String get retryReviews;
+
   /// No description provided for @denied.
   ///
   /// In az, this message translates to:

@@ -309,7 +309,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Отмена не означает возврат денег. Если вы оплатили заказ, свяжитесь с рестораном.';
 
   @override
-  String get retryCheckout => 'Повторить отправку заказа';
+  String get retryCheckout => 'Отправить снова';
 
   @override
   String get retryCheckoutHint =>
@@ -640,7 +640,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get loadingReviews => 'Загрузка отзывов';
 
   @override
-  String get retryReviews => 'Повторить загрузку отзывов';
+  String get retryReviews => 'Обновить отзывы';
 
   @override
   String get noReviews => 'Пока нет отзывов.';

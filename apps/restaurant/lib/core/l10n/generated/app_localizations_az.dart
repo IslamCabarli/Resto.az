@@ -45,6 +45,16 @@ class AppLocalizationsAz extends AppLocalizations {
   String get retry => 'Yenidən cəhd et';
 
   @override
+  String get retryCheckout => 'Yenidən göndər';
+
+  @override
+  String get retryCheckoutHint =>
+      'Təsdiq alınmadı. Eyni sifarişi yenidən göndərə və ya sifarişlərinizə baxa bilərsiniz. Səbəti dəyişsəniz, bu, yeni sifariş sayılacaq.';
+
+  @override
+  String get retryReviews => 'Rəyləri yenilə';
+
+  @override
   String get denied => 'Bu restoranın sifarişlərinə girişiniz yoxdur.';
 
   @override

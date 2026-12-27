@@ -10,7 +10,7 @@ Mənbə: hər iki tətbiqin `lib/core/l10n/arb/app_{az,en,ru}.arb` faylları. Ye
 
 ## Müştəri · `customer`
 
-**194 açar** · çatışmır: 0 · EN ilə eyni: 10 · uzunluq: 13
+**194 açar** · çatışmır: 0 · EN ilə eyni: 10 · uzunluq: 11
 
 | Açar | AZ | EN | RU | Yoxlama |
 |---|---|---|---|---|
@@ -168,9 +168,9 @@ Mənbə: hər iki tətbiqin `lib/core/l10n/arb/app_{az,en,ru}.arb` faylları. Ye
 | `restaurantRating` | ★ {rating} | ★ {rating} | ★ {rating} | EN ilə eyni: AZ, RU |
 | `restaurantsFound` | {count} restoran | {count} restaurants | {count} ресторанов | — |
 | `retry` | Yenidən cəhd et | Try again | Повторить | — |
-| `retryCheckout` | Eyni sifarişi yenidən göndər | Retry the same order | Повторить отправку заказа | Düymə: AZ 28, RU 25 |
-| `retryCheckoutHint` | Cavab alınmadı. Eyni sifarişi yenidən göndərə və ya sifarişlərinizə baxa bilərsiniz. Səbəti dəyişsəniz, bu, yeni sifariş sayılacaq. | No confirmation received. Retry the same order or check your orders. Changing the cart starts a new order. | Подтверждение не получено. Повторите отправку или проверьте свои заказы. Изменение корзины создаст новый заказ. | Uzun: AZ 131, EN 106, RU 111 |
-| `retryReviews` | Rəyləri yenilə | Retry reviews | Повторить загрузку отзывов | Düymə: RU 26 |
+| `retryCheckout` | Yenidən göndər | Retry the same order | Отправить снова | — |
+| `retryCheckoutHint` | Təsdiq alınmadı. Eyni sifarişi yenidən göndərə və ya sifarişlərinizə baxa bilərsiniz. Səbəti dəyişsəniz, bu, yeni sifariş sayılacaq. | No confirmation received. Retry the same order or check your orders. Changing the cart starts a new order. | Подтверждение не получено. Повторите отправку или проверьте свои заказы. Изменение корзины создаст новый заказ. | Uzun: AZ 132, EN 106, RU 111 |
+| `retryReviews` | Rəyləri yenilə | Retry reviews | Обновить отзывы | — |
 | `reviewCount` | {count} rəy | {count} reviews | {count} отзывов | — |
 | `reviewDenied` | Bu sifariş üçün rəy qəbul edilmədi. Artıq rəy yazmış ola bilərsiniz. | This order is not eligible or has already been reviewed. | Нельзя оставить отзыв по этому заказу. Возможно, отзыв уже отправлен. | — |
 | `reviewOptional` | Şərh (istəyə görə) | Comment (optional) | Комментарий (необязательно) | — |
@@ -211,7 +211,7 @@ Mənbə: hər iki tətbiqin `lib/core/l10n/arb/app_{az,en,ru}.arb` faylları. Ye
 
 ## Restoran · `restaurant`
 
-**60 açar** · çatışmır: 0 · EN ilə eyni: 0 · uzunluq: 2
+**63 açar** · çatışmır: 0 · EN ilə eyni: 0 · uzunluq: 3
 
 | Açar | AZ | EN | RU | Yoxlama |
 |---|---|---|---|---|
@@ -255,6 +255,9 @@ Mənbə: hər iki tətbiqin `lib/core/l10n/arb/app_{az,en,ru}.arb` faylları. Ye
 | `requiredAz` | Azərbaycanca ad tələb olunur. | An Azerbaijani name is required. | Нужно название на азербайджанском. | — |
 | `resend` | Yenidən göndər | Resend code | Отправить ещё раз | — |
 | `retry` | Yenidən cəhd et | Try again | Повторить | — |
+| `retryCheckout` | Yenidən göndər | Retry the same order | Отправить снова | — |
+| `retryCheckoutHint` | Təsdiq alınmadı. Eyni sifarişi yenidən göndərə və ya sifarişlərinizə baxa bilərsiniz. Səbəti dəyişsəniz, bu, yeni sifariş sayılacaq. | No confirmation received. Retry the same order or check your orders. Changing the cart starts a new order. | Подтверждение не получено. Повторите отправку или проверьте свои заказы. Изменение корзины создаст новый заказ. | Uzun: AZ 132, EN 106, RU 111 |
+| `retryReviews` | Rəyləri yenilə | Retry reviews | Обновить отзывы | — |
 | `saleHint` | 1–90. Aktiv endirimi silmək üçün boş saxlayın. | 1–90. Leave empty to remove the active discount. | 1–90. Оставьте поле пустым, чтобы снять активную скидку. | — |
 | `salePercent` | Endirim (%) | Discount (%) | Скидка (%) | — |
 | `saveItem` | Yadda saxla | Save | Сохранить | — |
