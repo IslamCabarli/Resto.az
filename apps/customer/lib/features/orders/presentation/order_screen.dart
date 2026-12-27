@@ -81,6 +81,8 @@ class _OrderTracker extends ConsumerStatefulWidget {
   ConsumerState<_OrderTracker> createState() => _OrderTrackerState();
 }
 
+enum _Cancellation { idle, confirming, sending, blocked, unknown }
+
 class _OrderTrackerState extends ConsumerState<_OrderTracker>
     with WidgetsBindingObserver {
   CustomerOrder? order;
@@ -90,16 +92,38 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
   bool foreground = true;
   bool paying = false;
   int confirmationsLeft = 0;
+  _Cancellation cancellation = _Cancellation.idle;
+
+  bool get ownsOrder =>
+      mounted && ref.read(sessionProvider).asData?.value?.id == widget.owner;
+
+  bool get canAct =>
+      foreground &&
+      !paying &&
+      pending == null &&
+      confirmationsLeft == 0 &&
+      issue == null &&
+      order?.status == OrderStatus.created;
+
+  void beginCancellation() {
+    if (!ownsOrder || !canAct || cancellation == _Cancellation.blocked) return;
+    setState(() => cancellation = _Cancellation.confirming);
+  }
 
   Future<void> pay(CustomerOrder current) async {
-    if (paying || current.status != OrderStatus.created) return;
-    paying = true;
+    if (!ownsOrder ||
+        !canAct ||
+        current != order ||
+        cancellation == _Cancellation.confirming) {
+      return;
+    }
+    setState(() => paying = true);
     cancel();
     final accepted = await context.pushNamed<bool>(
       'payment',
       extra: (owner: widget.owner, order: current),
     );
-    if (!mounted) return;
+    if (!ownsOrder) return;
     setState(() {
       paying = false;
       confirmationsLeft = accepted == true ? 6 : 0;
@@ -117,13 +141,18 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    foreground = lifecycle == null || lifecycle == AppLifecycleState.resumed;
     order = widget.initial;
     schedule();
     if (order == null) fetch();
   }
 
   void schedule() {
-    if (!foreground || paying || stopped) {
+    if (!foreground ||
+        paying ||
+        cancellation == _Cancellation.sending ||
+        stopped) {
       timer?.cancel();
       timer = null;
     } else {
@@ -144,6 +173,14 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
     foreground = state == AppLifecycleState.resumed;
     if (!foreground) {
       cancel();
+      setState(() {
+        // A cancelled transport cannot tell us whether the server committed.
+        if (cancellation == _Cancellation.sending) {
+          cancellation = _Cancellation.unknown;
+        } else if (cancellation == _Cancellation.confirming) {
+          cancellation = _Cancellation.idle;
+        }
+      });
     } else if (!stopped) {
       schedule();
       fetch();
@@ -157,15 +194,36 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
     super.dispose();
   }
 
-  Future<void> fetch() async {
-    if (pending != null || !foreground || paying) return;
+  Future<void> fetch() => _request();
+
+  bool _active(CancelToken request) =>
+      ownsOrder &&
+      foreground &&
+      identical(request, pending) &&
+      !request.isCancelled;
+
+  Future<void> _request({bool submitCancel = false}) async {
+    if (!ownsOrder || pending != null || !foreground || paying) return;
+    if (submitCancel && (!canAct || cancellation != _Cancellation.confirming)) {
+      return;
+    }
     final request = CancelToken();
-    pending = request;
+    setState(() {
+      pending = request;
+      if (submitCancel) cancellation = _Cancellation.sending;
+    });
+    if (submitCancel) schedule();
+    var reconcile = false;
     try {
-      final latest = await ref
-          .read(orderRepositoryProvider)
-          .detail(widget.id, request);
-      if (!mounted || request.isCancelled) return;
+      final repository = ref.read(orderRepositoryProvider);
+      final latest = submitCancel
+          ? await repository.cancelUnpaid(widget.id, request)
+          : await repository.detail(widget.id, request);
+      if (!_active(request)) return;
+      if (submitCancel &&
+          (latest.id != widget.id || latest.status != OrderStatus.cancelled)) {
+        throw const AppError('invalid_response');
+      }
       if (latest.status != OrderStatus.created &&
           (order == null || order!.status == OrderStatus.created)) {
         unawaited(
@@ -176,19 +234,37 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
         if (confirmationsLeft > 0) confirmationsLeft--;
         order = latest;
         issue = null;
+        if (latest.status != OrderStatus.created &&
+            !(latest.status == OrderStatus.paid &&
+                cancellation == _Cancellation.blocked)) {
+          cancellation = _Cancellation.idle;
+        }
       });
     } catch (error) {
-      if (!mounted || request.isCancelled) return;
+      if (!_active(request)) return;
       setState(() {
         issue = error;
-        if (stopped) order = null;
+        if (stopped) {
+          order = null;
+          cancellation = _Cancellation.idle;
+        } else if (submitCancel) {
+          cancellation = error is AppError && error.status == 409
+              ? _Cancellation.blocked
+              : _Cancellation.unknown;
+          issue = null;
+          reconcile = true;
+        } else if (cancellation == _Cancellation.confirming) {
+          cancellation = _Cancellation.idle;
+        }
       });
     } finally {
-      if (mounted && identical(request, pending)) {
+      if (_active(request)) {
         pending = null;
         schedule();
       }
     }
+    // Never replay a POST. Only a fresh detail response can unlock actions.
+    if (reconcile) await fetch();
   }
 
   @override
@@ -202,44 +278,85 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        if (error != null) ...[
-          Text(
-            current != null
-                ? l.orderRefreshError
-                : error is AppError && error.status == 404
-                ? l.orderUnavailable
-                : errorMessage(l, error),
-          ),
-          if (error is AppError && error.status == 401)
-            TextButton(
-              onPressed: () => context.pushNamed('phone'),
-              child: Text(l.signIn),
-            )
-          else
-            TextButton(onPressed: fetch, child: Text(l.retry)),
-        ],
-        if (current != null) ...[
-          Text(
-            l.orderNumber(current.id),
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-          const SizedBox(height: 12),
-          DiningContext(current.table.restaurantId, current.table),
-          const SizedBox(height: 12),
-          Text(
-            orderStatusLabel(l, current.status),
-            key: const ValueKey('current-status'),
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          if (current.status == OrderStatus.created && error == null)
-            if (confirmationsLeft > 0)
-              Text(l.paymentPending, key: const ValueKey('payment-pending'))
-            else
-              FilledButton(
-                key: const ValueKey('pay-order'),
-                onPressed: () => pay(current),
-                child: Text(l.payment),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (error != null) ...[
+              Text(
+                current != null
+                    ? l.orderRefreshError
+                    : error is AppError && error.status == 404
+                    ? l.orderUnavailable
+                    : errorMessage(l, error),
               ),
+              if (error is AppError && error.status == 401)
+                TextButton(
+                  onPressed: () => context.pushNamed('phone'),
+                  child: Text(l.signIn),
+                )
+              else
+                TextButton(onPressed: fetch, child: Text(l.retry)),
+            ],
+            if (current != null) ...[
+              Text(
+                l.orderNumber(current.id),
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
+              const SizedBox(height: 12),
+              DiningContext(current.table.restaurantId, current.table),
+              const SizedBox(height: 12),
+              Text(
+                orderStatusLabel(l, current.status),
+                key: const ValueKey('current-status'),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              if (current.status == OrderStatus.cancelled)
+                Text(l.cancelNotRefund),
+              if (cancellation == _Cancellation.blocked)
+                Text(l.cancelOrderBlocked),
+              if (cancellation == _Cancellation.unknown)
+                Text(l.cancelOrderUnknown),
+              if (current.status == OrderStatus.created &&
+                  error == null &&
+                  !paying)
+                if (confirmationsLeft > 0)
+                  Text(l.paymentPending, key: const ValueKey('payment-pending'))
+                else if (cancellation == _Cancellation.sending)
+                  const LinearProgressIndicator()
+                else if (cancellation == _Cancellation.confirming) ...[
+                  Text(l.cancelOrderConfirm),
+                  FilledButton(
+                    key: const ValueKey('confirm-cancel'),
+                    onPressed: canAct
+                        ? () => _request(submitCancel: true)
+                        : null,
+                    child: Text(l.cancelOrder),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      if (cancellation == _Cancellation.confirming) {
+                        setState(() => cancellation = _Cancellation.idle);
+                      }
+                    },
+                    child: Text(l.keepOrder),
+                  ),
+                ] else ...[
+                  FilledButton(
+                    key: const ValueKey('pay-order'),
+                    onPressed: canAct ? () => pay(current) : null,
+                    child: Text(l.payment),
+                  ),
+                  if (cancellation != _Cancellation.blocked)
+                    TextButton(
+                      key: const ValueKey('cancel-order'),
+                      onPressed: canAct ? beginCancellation : null,
+                      child: Text(l.cancelOrder),
+                    ),
+                ],
+            ],
+          ],
+        ),
+        if (current != null) ...[
           if (current.status == OrderStatus.served) ReviewAction(current),
           if (current.status != OrderStatus.cancelled &&
               current.status != OrderStatus.refunded)

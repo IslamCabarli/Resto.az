@@ -285,6 +285,35 @@ class AppLocalizationsAz extends AppLocalizations {
   String get orderCancelled => 'Ləğv edildi';
 
   @override
+  String get cancelOrder => 'Sifarişi ləğv et';
+
+  @override
+  String get cancelOrderConfirm =>
+      'Sifariş ləğv edilsin? İstifadə edilmiş kupon qaytarılmayacaq.';
+
+  @override
+  String get keepOrder => 'Sifarişi saxla';
+
+  @override
+  String get cancelOrderBlocked =>
+      'Ödəniş və ya sifariş statusuna görə ləğv mümkün olmadı.';
+
+  @override
+  String get cancelOrderUnknown =>
+      'Ləğv təsdiqlənmədi. Sifarişin vəziyyətini yeniləyin.';
+
+  @override
+  String get cancelNotRefund =>
+      'Ləğv pulun qaytarıldığını bildirmir. Ödəniş etmisinizsə, restoranla əlaqə saxlayın.';
+
+  @override
+  String get retryCheckout => 'Eyni sifarişi yenidən göndər';
+
+  @override
+  String get retryCheckoutHint =>
+      'Cavab alınmadı. Eyni sifarişi yenidən göndərə və ya sifarişlərinizə baxa bilərsiniz. Səbəti dəyişsəniz, bu, yeni sifariş sayılacaq.';
+
+  @override
   String get orderRefunded => 'Ödəniş geri qaytarıldı';
 
   @override

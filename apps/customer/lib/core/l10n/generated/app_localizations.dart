@@ -604,6 +604,54 @@ abstract class AppLocalizations {
   /// **'Ləğv edildi'**
   String get orderCancelled;
 
+  /// No description provided for @cancelOrder.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifarişi ləğv et'**
+  String get cancelOrder;
+
+  /// No description provided for @cancelOrderConfirm.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifariş ləğv edilsin? İstifadə edilmiş kupon qaytarılmayacaq.'**
+  String get cancelOrderConfirm;
+
+  /// No description provided for @keepOrder.
+  ///
+  /// In az, this message translates to:
+  /// **'Sifarişi saxla'**
+  String get keepOrder;
+
+  /// No description provided for @cancelOrderBlocked.
+  ///
+  /// In az, this message translates to:
+  /// **'Ödəniş və ya sifariş statusuna görə ləğv mümkün olmadı.'**
+  String get cancelOrderBlocked;
+
+  /// No description provided for @cancelOrderUnknown.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv təsdiqlənmədi. Sifarişin vəziyyətini yeniləyin.'**
+  String get cancelOrderUnknown;
+
+  /// No description provided for @cancelNotRefund.
+  ///
+  /// In az, this message translates to:
+  /// **'Ləğv pulun qaytarıldığını bildirmir. Ödəniş etmisinizsə, restoranla əlaqə saxlayın.'**
+  String get cancelNotRefund;
+
+  /// No description provided for @retryCheckout.
+  ///
+  /// In az, this message translates to:
+  /// **'Eyni sifarişi yenidən göndər'**
+  String get retryCheckout;
+
+  /// No description provided for @retryCheckoutHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Cavab alınmadı. Eyni sifarişi yenidən göndərə və ya sifarişlərinizə baxa bilərsiniz. Səbəti dəyişsəniz, bu, yeni sifariş sayılacaq.'**
+  String get retryCheckoutHint;
+
   /// No description provided for @orderRefunded.
   ///
   /// In az, this message translates to:
