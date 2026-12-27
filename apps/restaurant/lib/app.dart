@@ -13,6 +13,7 @@ class KitchenApp extends ConsumerWidget {
     debugShowCheckedModeBanner: false,
     onGenerateTitle: (context) => AppLocalizations.of(context).title,
     theme: AppTheme.light,
+    darkTheme: AppTheme.dark,
     locale: ref.watch(localeProvider),
     localizationsDelegates: const [
       AppLocalizations.delegate,

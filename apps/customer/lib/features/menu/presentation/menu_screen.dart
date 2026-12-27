@@ -25,12 +25,12 @@ class MenuScreen extends ConsumerWidget {
         actions: [
           IconButton(
             tooltip: l.scanTable,
-            icon: const Icon(Icons.qr_code_scanner),
+            icon: const Icon(AppTheme.scanIcon),
             onPressed: () => context.pushNamed('scan'),
           ),
           IconButton(
             tooltip: l.cart,
-            icon: const Icon(Icons.shopping_bag_outlined),
+            icon: const Icon(AppTheme.cartIcon),
             onPressed: () => context.pushNamed('cart'),
           ),
         ],
@@ -79,7 +79,12 @@ class MenuScreen extends ConsumerWidget {
           ? null
           : SafeArea(
               top: false,
-              minimum: const EdgeInsets.fromLTRB(16, 6, 16, 12),
+              minimum: const EdgeInsets.fromLTRB(
+                AppTheme.margin,
+                8,
+                AppTheme.margin,
+                16,
+              ),
               child: FilledButton(
                 key: const ValueKey('open-cart'),
                 onPressed: () => context.pushNamed('cart'),
@@ -123,7 +128,10 @@ class _CategoryViewState extends State<_CategoryView> {
     final dishes = active?.items ?? const <MenuDish>[];
     return ListView.separated(
       key: const ValueKey('menu-items'),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppTheme.margin,
+        vertical: 16,
+      ),
       physics: const AlwaysScrollableScrollPhysics(),
       itemCount: dishes.length + 1,
       separatorBuilder: (_, _) => const SizedBox(height: 16),
@@ -226,7 +234,12 @@ class _DishCard extends StatelessWidget {
                                     decoration: TextDecoration.lineThrough,
                                   ),
                                 ),
-                                Text('−${dish.discountPercent}%'),
+                                Text(
+                                  '−${dish.discountPercent}%',
+                                  style: theme.textTheme.labelLarge?.copyWith(
+                                    color: theme.colorScheme.primary,
+                                  ),
+                                ),
                               ],
                             ),
                           Text(

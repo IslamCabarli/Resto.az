@@ -166,7 +166,7 @@ class _KitchenBoardState extends ConsumerState<KitchenBoard>
                     board.live ? Icons.sensors : Icons.wifi_off,
                     size: 20,
                     color: board.live
-                        ? AppTheme.forest
+                        ? Theme.of(context).colorScheme.primary
                         : Theme.of(context).colorScheme.error,
                   ),
                   const SizedBox(width: 6),
@@ -209,12 +209,12 @@ class _KitchenBoardState extends ConsumerState<KitchenBoard>
               ),
             if (table != null)
               Material(
-                color: const Color(0xffffda84),
+                color: Theme.of(context).colorScheme.tertiaryContainer,
                 child: Row(
                   children: [
                     const Padding(
                       padding: EdgeInsets.all(10),
-                      child: Icon(Icons.notifications_active_outlined),
+                      child: Icon(AppTheme.alertIcon),
                     ),
                     Expanded(
                       child: Text(
@@ -277,14 +277,10 @@ class _Lane extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final orders = board.lane(lane);
     final (title, color, icon) = switch (lane) {
-      Lane.fresh => (
-        l.fresh,
-        const Color(0xff854615),
-        Icons.receipt_long_outlined,
-      ),
+      Lane.fresh => (l.fresh, AppTheme.freshLane, Icons.receipt_long_outlined),
       Lane.preparing => (
         l.preparing,
-        const Color(0xff304f75),
+        AppTheme.preparingLane,
         Icons.soup_kitchen_outlined,
       ),
       Lane.ready => (l.ready, AppTheme.forest, Icons.check_circle_outline),
@@ -306,22 +302,10 @@ class _Lane extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(icon, color: Colors.white),
+                Icon(icon, color: AppTheme.white),
                 const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    title,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                Text(
-                  orders.length.toString(),
-                  style: const TextStyle(color: Colors.white, fontSize: 18),
-                ),
+                Expanded(child: Text(title, style: AppTheme.laneTitle)),
+                Text(orders.length.toString(), style: AppTheme.laneTitle),
               ],
             ),
           ),
@@ -357,7 +341,9 @@ class _Ticket extends StatelessWidget {
     };
     return Card(
       key: ValueKey('order-${order.id}'),
-      color: highlighted ? const Color(0xffffefbd) : Colors.white,
+      color: highlighted
+          ? Theme.of(context).colorScheme.tertiaryContainer
+          : null,
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(
@@ -381,8 +367,8 @@ class _Ticket extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 6),
                   child: Text(
                     item.note!,
-                    style: const TextStyle(
-                      color: Color(0xff854615),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurface,
                       fontWeight: FontWeight.w600,
                     ),
                   ),

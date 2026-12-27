@@ -15,6 +15,9 @@ class CartScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final cart = ref.watch(cartProvider);
     final lines = cart.lines.values.toList();
+    final inset = MediaQuery.sizeOf(context).width < 360
+        ? 16.0
+        : AppTheme.margin;
     return Scaffold(
       appBar: AppBar(
         title: Text(l.cart),
@@ -22,7 +25,7 @@ class CartScreen extends ConsumerWidget {
           IconButton(
             tooltip: l.scanTable,
             onPressed: () => context.pushNamed('scan'),
-            icon: const Icon(Icons.qr_code_scanner),
+            icon: const Icon(AppTheme.scanIcon),
           ),
         ],
       ),
@@ -30,7 +33,7 @@ class CartScreen extends ConsumerWidget {
           ? null
           : SafeArea(
               top: false,
-              minimum: const EdgeInsets.all(16),
+              minimum: EdgeInsets.symmetric(horizontal: inset, vertical: 16),
               child: FilledButton(
                 key: const ValueKey('checkout'),
                 onPressed: () =>
@@ -42,7 +45,7 @@ class CartScreen extends ConsumerWidget {
         child: lines.isEmpty
             ? Center(child: Text(l.cartEmpty))
             : ListView.separated(
-                padding: const EdgeInsets.all(16),
+                padding: EdgeInsets.symmetric(horizontal: inset, vertical: 16),
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
                 itemCount: lines.length + 2,
@@ -123,6 +126,7 @@ class _Estimate extends StatelessWidget {
     Widget amount(String label, int value, {bool strong = false}) {
       final style = strong
           ? Theme.of(context).textTheme.titleLarge
+                ?.copyWith(color: Theme.of(context).colorScheme.primary)
           : Theme.of(context).textTheme.bodyLarge;
       return Wrap(
         alignment: WrapAlignment.spaceBetween,

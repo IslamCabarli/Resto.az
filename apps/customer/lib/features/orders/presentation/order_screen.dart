@@ -308,7 +308,11 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
               Text(
                 orderStatusLabel(l, current.status),
                 key: const ValueKey('current-status'),
-                style: Theme.of(context).textTheme.titleLarge,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: current.status == OrderStatus.cancelled
+                      ? Theme.of(context).colorScheme.error
+                      : Theme.of(context).colorScheme.primary,
+                ),
               ),
               if (current.status == OrderStatus.cancelled)
                 Text(l.cancelNotRefund),
@@ -369,8 +373,8 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
                   children: [
                     Icon(
                       stage.index <= current.status.index
-                          ? Icons.check_circle
-                          : Icons.radio_button_unchecked,
+                          ? AppTheme.doneIcon
+                          : AppTheme.waitingIcon,
                       color: stage.index <= current.status.index
                           ? Theme.of(context).colorScheme.primary
                           : null,
