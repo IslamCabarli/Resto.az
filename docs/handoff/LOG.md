@@ -394,3 +394,8 @@
 - Nə edildi: Sifarişin təsdiqi itərsə eyni açarla əl ilə təkrar, ödənilməmiş sifarişin təsdiqli ləğvi, statusun yenilənməsi və ləğv ilə geri ödənişin fərqi AZ/EN/RU ekranlarında.
 - Necə yoxlandı: İlk 117+4 Flutter yoxlaması, P17 arxivində və P18-də ayrıca PostgreSQL, iki paralel yarış; son 257+34+9 Flutter, backend 927/13046, Node 26 və Python 2 keçdi.
 - Sərhəd: Cəhd hesab və dəyişməmiş yaddaşdakı səbətlə məhduddur. Proses bağlananda tarixçəni yoxlayın. Real ödəniş və fiziki sınaq yoxdur.
+
+## 2026-12-27 — P19: generate the two-app AZ EN RU review sheet
+- Nə edildi: Hər iki tətbiqin AZ/EN/RU ARB fayllarından docs/i18n/REVIEW.md yaradan skript, --check və 4 regresiya sınağı əlavə edildi.
+- Necə yoxlandı: 194+60 açar, çatışmayan 0, EN ilə eyni 10, uzunluq siqnalı 15; iki çıxış eyni, köhnə nüsxə rədd edildi. Backend 927, Flutter 300, Node 26, Python 6.
+- Sərhəd: İşarələr redaktor üçündür, tərcümə xətası və ya ekran daşması sübutu deyil. İslamın rəyi olmadan mətnlər dəyişməyib.
