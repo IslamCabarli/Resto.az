@@ -232,6 +232,27 @@ void main() {
       expect(c.read(cartProvider).count, accept ? 0 : 1);
     });
   }
+  for (final accept in [true, false]) {
+    testWidgets('another restaurant prompts before discarding cart: $accept', (
+      t,
+    ) async {
+      final camera = _Camera();
+      final c = await _mount(t, camera, FakeAdapter((_) => _success));
+      const old = (restaurantId: 2, id: 55, number: 6);
+      c.read(tableProvider.notifier).select(old);
+      c.read(cartProvider.notifier).add(demoMenu(2).first.items.first, old);
+      camera.detect(_url);
+      // The resolver progress indicator still animates behind the dialog.
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 350));
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(c.read(cartProvider).count, 1);
+      await t.tap(find.text(accept ? 'Clear and continue' : 'Keep cart'));
+      await t.pumpAndSettle();
+      expect(c.read(tableProvider)?.restaurantId, accept ? 1 : 2);
+      expect(c.read(cartProvider).count, accept ? 0 : 1);
+    });
+  }
   testWidgets(
     'popping while resolving never changes cart or navigates afterwards',
     (t) async {

@@ -10,6 +10,7 @@ import '../../menu/domain/cart.dart';
 import '../../menu/presentation/cart_controller.dart';
 import '../../menu/presentation/cart_widgets.dart';
 import '../data/order_repository.dart';
+import 'checkout_attempt.dart';
 import 'order_widgets.dart';
 
 final checkoutCouponsProvider = FutureProvider.autoDispose
@@ -54,12 +55,17 @@ class _CheckoutForm extends ConsumerStatefulWidget {
 class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
   int? selectedId;
   bool busy = false;
-  bool uncertain = false;
   AppError? issue;
 
   Future<void> submit(Cart cart, Coupon? selected) async {
-    if (busy || uncertain || !identical(cart, ref.read(cartProvider))) return;
-    if (selectedId != null &&
+    if (busy ||
+        !identical(cart, ref.read(cartProvider)) ||
+        ref.read(sessionProvider).asData?.value?.id != widget.userId) {
+      return;
+    }
+    final previous = ref.read(checkoutAttemptProvider);
+    if (previous == null &&
+        selectedId != null &&
         (selected == null || !selected.available(DateTime.now()))) {
       setState(() {
         selectedId = null;
@@ -68,6 +74,7 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
       ref.invalidate(checkoutCouponsProvider(widget.userId));
       return;
     }
+    final attempt = ref.read(checkoutAttemptProvider.notifier).begin(selected);
     setState(() {
       busy = true;
       issue = null;
@@ -75,7 +82,7 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
     try {
       final order = await ref
           .read(orderRepositoryProvider)
-          .create(cart, selected?.id);
+          .create(cart, attempt.coupon?.id, attemptKey: attempt.key);
       if (!mounted ||
           ref.read(sessionProvider).asData?.value?.id != widget.userId) {
         return;
@@ -91,11 +98,15 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
     } catch (error) {
       if (!mounted) return;
       final failure = error is AppError ? error : const AppError('unexpected');
+      // A retry may hit a rate limit even though the first call committed.
+      if (failure.status == 422 ||
+          (previous == null &&
+              (const [401, 403, 429].contains(failure.status) ||
+                  failure.code == 'storage'))) {
+        ref.read(checkoutAttemptProvider.notifier).rejected(attempt);
+      }
       setState(() {
         issue = failure;
-        uncertain =
-            !const [401, 403, 422, 429].contains(failure.status) &&
-            failure.code != 'storage';
         if (failure.status == 422) selectedId = null;
       });
       if (failure.status == 422) {
@@ -125,7 +136,11 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
     final coupons =
         available.asData?.value.where((c) => c.available(now)).toList() ??
         const <Coupon>[];
-    final selected = coupons.where((c) => c.id == selectedId).firstOrNull;
+    final pending = ref.watch(checkoutAttemptProvider);
+    final uncertain = pending != null;
+    final selected = pending != null
+        ? pending.coupon
+        : coupons.where((c) => c.id == selectedId).firstOrNull;
     final reduction = (selected?.amountMinor ?? 0).clamp(0, cart.totalMinor);
     final failure = issue ?? available.error;
     final needsLogin = failure is AppError && failure.status == 401;
@@ -144,7 +159,9 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
               line.note,
             ),
           const Divider(height: 28),
-          if (available.isLoading)
+          if (uncertain && selected != null)
+            Text(l.couponNumber(selected.id))
+          else if (available.isLoading)
             const LinearProgressIndicator()
           else if (available.hasError)
             TextButton(
@@ -183,13 +200,23 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
             estimate: true,
           ),
           const SizedBox(height: 16),
-          if (failure != null)
+          if (uncertain && !busy) ...[
+            Text(l.retryCheckoutHint),
+            TextButton(
+              onPressed: () => context.pushNamed('history'),
+              child: Text(l.orderHistory),
+            ),
+            if (!needsLogin && !(failure is AppError && failure.status == 409))
+              FilledButton(
+                key: const ValueKey('retry-checkout'),
+                onPressed: () => submit(cart, selected),
+                child: Text(l.retryCheckout),
+              ),
+          ] else if (failure != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: Text(
-                uncertain
-                    ? l.orderUncertain
-                    : failure is AppError && failure.status == 422
+                failure is AppError && failure.status == 422
                     ? failure.fields.containsKey('items')
                           ? l.cartItemGone
                           : l.orderRejected
@@ -202,7 +229,7 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
               onPressed: () => context.pushNamed('phone', extra: 'checkout'),
               child: Text(l.signIn),
             )
-          else
+          else if (!uncertain || busy)
             FilledButton(
               key: const ValueKey('place-order'),
               onPressed: busy || uncertain || available.asData == null

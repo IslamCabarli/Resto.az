@@ -287,6 +287,35 @@ class AppLocalizationsRu extends AppLocalizations {
   String get orderCancelled => 'Отменён';
 
   @override
+  String get cancelOrder => 'Отменить заказ';
+
+  @override
+  String get cancelOrderConfirm =>
+      'Отменить заказ? Использованный купон не вернётся.';
+
+  @override
+  String get keepOrder => 'Оставить заказ';
+
+  @override
+  String get cancelOrderBlocked =>
+      'Отмена невозможна из-за статуса заказа или оплаты.';
+
+  @override
+  String get cancelOrderUnknown =>
+      'Отмена не подтверждена. Обновите статус заказа.';
+
+  @override
+  String get cancelNotRefund =>
+      'Отмена не означает возврат денег. Если вы оплатили заказ, свяжитесь с рестораном.';
+
+  @override
+  String get retryCheckout => 'Повторить отправку заказа';
+
+  @override
+  String get retryCheckoutHint =>
+      'Подтверждение не получено. Повторите отправку или проверьте свои заказы. Изменение корзины создаст новый заказ.';
+
+  @override
   String get orderRefunded => 'Деньги возвращены';
 
   @override

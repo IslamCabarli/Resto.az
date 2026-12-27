@@ -5,6 +5,7 @@ import 'package:customer/core/router/app_router.dart';
 import 'package:customer/features/menu/presentation/cart_controller.dart';
 import 'package:customer/features/restaurants/data/restaurant_detail_repository.dart';
 import 'package:customer/features/restaurants/data/restaurant_repository.dart';
+import 'package:dio/dio.dart' show DioException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -122,8 +123,13 @@ void main() {
       response.complete((201, {'data': demoOrder}));
       await t.pumpAndSettle();
       expect(c.read(cartProvider).lines, isEmpty);
-      expect(find.text('11.00 ₼'), findsOneWidget);
       expect(t.widget<Text>(key('current-status')).data, 'Order created');
+      await t.scrollUntilVisible(
+        key('order-summary'),
+        100,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.text('11.00 ₼'), findsOneWidget);
       await t.pump(const Duration(seconds: 3));
       expect(fake.requests.length, 2);
       await t.pump(const Duration(seconds: 2));
@@ -261,6 +267,70 @@ void main() {
     expect(find.textContaining('Your cart is saved.'), findsOneWidget);
     expect(find.textContaining('raw private response'), findsNothing);
   });
+  for (final withCoupon in [true, false]) {
+    testWidgets(
+      'lost confirmation keeps the same checkout across routes, coupon: $withCoupon',
+      (t) async {
+        var posted = 0;
+        final fake = FakeAdapter((r) {
+          if (r.method != 'POST') {
+            return (200, posted == 0 ? couponList : {'data': []});
+          }
+          posted++;
+          if (posted == 1) {
+            throw DioException.connectionError(
+              requestOptions: r,
+              reason: 'private response',
+            );
+          }
+          if (posted == 2) return (429, {});
+          return (201, {'data': withCoupon ? demoOrder : noCouponOrder});
+        });
+        final c = await mount(t, fake);
+        if (withCoupon) {
+          await tap(t, find.text('No coupon').first);
+          await tap(t, find.textContaining('Coupon #7').last);
+        }
+        await tap(t, key('place-order'));
+        final router = c.read(routerProvider);
+        router.go('/cart');
+        await t.pumpAndSettle();
+        router.go('/checkout');
+        await t.pumpAndSettle();
+        expect(posted, 1);
+        expect(find.textContaining('private response'), findsNothing);
+        await tap(t, key('retry-checkout'));
+        expect(posted, 2);
+        await tap(t, key('retry-checkout'));
+        final writes = fake.requests.where((r) => r.method == 'POST');
+        expect(writes.length, 3);
+        final uuid = writes.first.headers['Idempotency-Key'];
+        expect(uuid, isA<String>().having((s) => s.length, 'length', 36));
+        for (final write in writes) {
+          expect(write.headers['Idempotency-Key'], uuid);
+          expect(write.data, writes.first.data);
+        }
+        expect(router.state.uri.path, '/orders/101');
+        expect(c.read(cartProvider).lines, isEmpty);
+      },
+    );
+  }
+  testWidgets(
+    'editing a cart after an uncertain submission creates a new intent',
+    (t) async {
+      final fake = FakeAdapter(
+        (r) => r.method == 'POST' ? (503, {}) : (200, {'data': []}),
+      );
+      final c = await mount(t, fake);
+      await tap(t, key('place-order'));
+      final first = fake.requests.last.headers['Idempotency-Key'];
+      c.read(cartProvider.notifier).decrement(31);
+      await t.pumpAndSettle();
+      expect(key('retry-checkout'), findsNothing);
+      await tap(t, key('place-order'));
+      expect(fake.requests.last.headers['Idempotency-Key'], isNot(first));
+    },
+  );
   for (final code in [422, 429, 500]) {
     testWidgets(
       'create failure $code retains cart, never retries in background',
@@ -276,10 +346,15 @@ void main() {
         expect(fake.requests.where((r) => r.method == 'POST').length, 1);
         expect(c.read(cartProvider).count, 2);
         expect(find.text('internal'), findsNothing);
-        expect(
-          t.widget<FilledButton>(key('place-order')).onPressed == null,
-          code == 500,
-        );
+        if (code == 500) {
+          expect(key('place-order'), findsNothing);
+          expect(key('retry-checkout'), findsOneWidget);
+        } else {
+          expect(
+            t.widget<FilledButton>(key('place-order')).onPressed,
+            isNotNull,
+          );
+        }
       },
     );
   }

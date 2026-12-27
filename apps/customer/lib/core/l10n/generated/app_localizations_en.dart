@@ -287,6 +287,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderCancelled => 'Cancelled';
 
   @override
+  String get cancelOrder => 'Cancel order';
+
+  @override
+  String get cancelOrderConfirm =>
+      'Cancel this order? Any coupon used will not be restored.';
+
+  @override
+  String get keepOrder => 'Keep order';
+
+  @override
+  String get cancelOrderBlocked =>
+      'The payment or order status prevented cancellation.';
+
+  @override
+  String get cancelOrderUnknown =>
+      'Cancellation is unconfirmed. Refresh the order status.';
+
+  @override
+  String get cancelNotRefund =>
+      'Cancellation does not confirm a refund. If you paid, contact the restaurant.';
+
+  @override
+  String get retryCheckout => 'Retry the same order';
+
+  @override
+  String get retryCheckoutHint =>
+      'No confirmation received. Retry the same order or check your orders. Changing the cart starts a new order.';
+
+  @override
   String get orderRefunded => 'Refunded';
 
   @override

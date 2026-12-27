@@ -24,18 +24,24 @@ class OrderRepository {
     return List.unmodifiable(all);
   }
 
-  Future<CustomerOrder> create(Cart cart, int? couponId) async {
+  Future<CustomerOrder> create(
+    Cart cart,
+    int? couponId, {
+    String? attemptKey,
+  }) async {
     final table = cart.table;
     if (table == null ||
         cart.lines.isEmpty ||
         table.restaurantId != cart.restaurantId) {
       throw const AppError('invalid_cart');
     }
-    // POST is not idempotent. Never retry after a transport or decode error.
+    // A retry must carry the original intent key and unchanged request body.
     final body = jsonObject(
       await _api.request(
         'orders',
         method: 'POST',
+        expectedStatus: 201,
+        idempotencyKey: attemptKey,
         data: {
           'table_id': table.id,
           'items': [
@@ -108,6 +114,23 @@ class OrderRepository {
     final review = Review.fromJson(body['data']);
     if (review.rating != rating) throw const AppError('invalid_response');
     return review;
+  }
+
+  Future<CustomerOrder> cancelUnpaid(int id, CancelToken cancel) async {
+    if (id <= 0) throw const AppError('not_found', status: 404);
+    final body = jsonObject(
+      await _api.request(
+        'orders/$id/cancel',
+        method: 'POST',
+        cancelToken: cancel,
+        expectedStatus: 200,
+      ),
+    );
+    final order = CustomerOrder.fromJson(body['data']);
+    if (order.id != id || order.status != OrderStatus.cancelled) {
+      throw const AppError('invalid_response');
+    }
+    return order;
   }
 
   Future<CustomerOrder> detail(int id, CancelToken cancel) async {

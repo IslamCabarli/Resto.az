@@ -389,3 +389,8 @@
 - Nə edildi: Müştəri və UUID üzrə unikal sifariş, eyni cəhdə cari statuslu dondurulmuş sifariş, fərqli məzmuna 409. Sahib yalnız ödənişsiz və ya uğursuz ödənişli created sifarişini ləğv edə bilər.
 - Necə yoxlandı: 927 test / 13046 təsdiq; Pint, Composer, iki audit, stack, Flutter 245+34+9, Node 26, Python 2. Birdəfəlik PostgreSQL-də 20 miqrasiya, əvvəlki sətrin qorunması, boş rollback/reapply və açarlı rollback qadağası yoxlandı.
 - Sərhəd: Əsas baza dəyişməyib. Miqrasiyanı tətbiq etmədən açarlı sorğu göndərməyin. Kupon bərpa edilmir, ləğv geri ödəniş deyil.
+
+## 2026-12-27 — P18: protect checkout retries and confirm unpaid cancellation
+- Nə edildi: Sifarişin təsdiqi itərsə eyni açarla əl ilə təkrar, ödənilməmiş sifarişin təsdiqli ləğvi, statusun yenilənməsi və ləğv ilə geri ödənişin fərqi AZ/EN/RU ekranlarında.
+- Necə yoxlandı: İlk 117+4 Flutter yoxlaması, P17 arxivində və P18-də ayrıca PostgreSQL, iki paralel yarış; son 257+34+9 Flutter, backend 927/13046, Node 26 və Python 2 keçdi.
+- Sərhəd: Cəhd hesab və dəyişməmiş yaddaşdakı səbətlə məhduddur. Proses bağlananda tarixçəni yoxlayın. Real ödəniş və fiziki sınaq yoxdur.
