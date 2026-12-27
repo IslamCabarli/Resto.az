@@ -405,6 +405,11 @@
 - Necə yoxlandı: Addımların ardıcıllığı, 8 sütunlu 3 boş sətir və pilot keçidi yoxlandı; 927 backend, 300 Flutter, 26 Node, 6 Python testi keçdi.
 - Sərhəd: Yalnız protokol hazırdır. Real sınaq keçirilməyib; Murad nəticə yazanadək P20 cihaz qəbulu açıqdır.
 
+## 2026-12-27 — infra/vps-sizing · pilot üçün resurs ölçməsi
+- Nə edildi: docs/runbook/VPS_SIZING.md və infra/load/measure.py əlavə edildi. Pilot üçün 4 vCPU, 8 GiB RAM, 80 GiB NVMe və sabit IPv4 tövsiyə olunur.
+- Necə yoxlandı: P14 məşqi, iki uğurlu 200 VU sınağı (hərəsində 1 800 HTTP, 0 xəta), 8 xidmət, PG/Redis, arxiv, 20/200 WSS, ayrıca 20 VU ilə 2/4 CPU müqayisəsi. Son RAM piki 399,79 MB.
+- Sərhəd: Yalnız lokal Docker və sintetik məlumat. Alış edilmədi; real VPS, IP sertifikatının verilməsi və yenilənməsi, telefon, tətbiq keçidləri və kənar bərpa yoxlanmadı.
+
 ## 2026-12-27 — P21: align both Flutter apps with the approved Resto design
 - Nə edildi: Hər iki tətbiqdə ortaq açıq/qaranlıq tema, rəng, tipoqrafiya və ikonlar; müştəri kartları, QR, menyu, səbət, ödəniş, status, profil və mətbəx görünüşü yeniləndi. Q8 bağlandı; docs/design/ALIGNMENT.md və 9 yeni Android PNG əlavə edildi.
 - Necə yoxlandı: Backend 927/13046, Pint, Composer validate/audit (installed + locked), stack, Flutter analyze və 269+37+11 test, Node 26, Python 6, i18n və release statik yoxlamaları keçdi. AZ/EN/RU, 200% mətn, iki tema; API 36 emulyatorunda 9 fərqli 1080×2160 kadr və RU gecə görünüşü yoxlandı.
