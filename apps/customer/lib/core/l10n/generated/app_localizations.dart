@@ -643,13 +643,13 @@ abstract class AppLocalizations {
   /// No description provided for @retryCheckout.
   ///
   /// In az, this message translates to:
-  /// **'Eyni sifarişi yenidən göndər'**
+  /// **'Yenidən göndər'**
   String get retryCheckout;
 
   /// No description provided for @retryCheckoutHint.
   ///
   /// In az, this message translates to:
-  /// **'Cavab alınmadı. Eyni sifarişi yenidən göndərə və ya sifarişlərinizə baxa bilərsiniz. Səbəti dəyişsəniz, bu, yeni sifariş sayılacaq.'**
+  /// **'Təsdiq alınmadı. Eyni sifarişi yenidən göndərə və ya sifarişlərinizə baxa bilərsiniz. Səbəti dəyişsəniz, bu, yeni sifariş sayılacaq.'**
   String get retryCheckoutHint;
 
   /// No description provided for @orderRefunded.

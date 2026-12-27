@@ -307,11 +307,11 @@ class AppLocalizationsAz extends AppLocalizations {
       'Ləğv pulun qaytarıldığını bildirmir. Ödəniş etmisinizsə, restoranla əlaqə saxlayın.';
 
   @override
-  String get retryCheckout => 'Eyni sifarişi yenidən göndər';
+  String get retryCheckout => 'Yenidən göndər';
 
   @override
   String get retryCheckoutHint =>
-      'Cavab alınmadı. Eyni sifarişi yenidən göndərə və ya sifarişlərinizə baxa bilərsiniz. Səbəti dəyişsəniz, bu, yeni sifariş sayılacaq.';
+      'Təsdiq alınmadı. Eyni sifarişi yenidən göndərə və ya sifarişlərinizə baxa bilərsiniz. Səbəti dəyişsəniz, bu, yeni sifariş sayılacaq.';
 
   @override
   String get orderRefunded => 'Ödəniş geri qaytarıldı';

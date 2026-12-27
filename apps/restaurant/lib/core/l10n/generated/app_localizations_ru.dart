@@ -45,6 +45,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get retry => 'Повторить';
 
   @override
+  String get retryCheckout => 'Отправить снова';
+
+  @override
+  String get retryCheckoutHint =>
+      'Подтверждение не получено. Повторите отправку или проверьте свои заказы. Изменение корзины создаст новый заказ.';
+
+  @override
+  String get retryReviews => 'Обновить отзывы';
+
+  @override
   String get denied => 'У вас нет доступа к заказам этого ресторана.';
 
   @override

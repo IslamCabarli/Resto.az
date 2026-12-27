@@ -45,6 +45,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Try again';
 
   @override
+  String get retryCheckout => 'Retry the same order';
+
+  @override
+  String get retryCheckoutHint =>
+      'No confirmation received. Retry the same order or check your orders. Changing the cart starts a new order.';
+
+  @override
+  String get retryReviews => 'Retry reviews';
+
+  @override
   String get denied => 'You don’t have access to this restaurant’s orders.';
 
   @override
