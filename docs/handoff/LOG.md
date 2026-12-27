@@ -409,3 +409,8 @@
 - Nə edildi: Hər iki tətbiqdə ortaq açıq/qaranlıq tema, rəng, tipoqrafiya və ikonlar; müştəri kartları, QR, menyu, səbət, ödəniş, status, profil və mətbəx görünüşü yeniləndi. Q8 bağlandı; docs/design/ALIGNMENT.md və 9 yeni Android PNG əlavə edildi.
 - Necə yoxlandı: Backend 927/13046, Pint, Composer validate/audit (installed + locked), stack, Flutter analyze və 269+37+11 test, Node 26, Python 6, i18n və release statik yoxlamaları keçdi. AZ/EN/RU, 200% mətn, iki tema; API 36 emulyatorunda 9 fərqli 1080×2160 kadr və RU gecə görünüşü yoxlandı.
 - Sərhəd: LOCAL sınaq bazası və qonaq səbəti; ödəniş, real cihaz, iOS build, imzalama və mağaza təsdiqi yoxdur. P20 cihaz qəbulunu Murad qeyd edəcək.
+
+## 2026-12-27 — Localize short retry actions and clarify unconfirmed checkout
+- Nə edildi: Müştəri tətbiqində AZ/RU təkrar göndərmə, RU rəy düyməsi və AZ təsdiq izahı düzəldildi. Restoran kataloquna çatışmayan üç açar AZ/EN/RU əlavə edildi; lokalizasiya faylları və REVIEW.md yeniləndi.
+- Necə yoxlandı: Hesabat --check: 257 açar, əskik 0. Müştəri ekranlarında dörd 320×700 / 200% Flutter testi, vizual baxış (docs/i18n/retry-320px-200pct.png). Flutter 273+37+11, backend 927, Node 26, Python 6, analiz, Pint, Composer və stack keçdi.
+- Sərhəd: Şəkil sınaq məlumatları və Segoe UI ilə Flutter renderlərindən kəsilmiş düymələri göstərir. Restoranda bu müştəri ekranları yoxdur. Real telefon və P20 yoxlanmadı.
