@@ -399,3 +399,8 @@
 - Nə edildi: Hər iki tətbiqin AZ/EN/RU ARB fayllarından docs/i18n/REVIEW.md yaradan skript, --check və 4 regresiya sınağı əlavə edildi.
 - Necə yoxlandı: 194+60 açar, çatışmayan 0, EN ilə eyni 10, uzunluq siqnalı 15; iki çıxış eyni, köhnə nüsxə rədd edildi. Backend 927, Flutter 300, Node 26, Python 6.
 - Sərhəd: İşarələr redaktor üçündür, tərcümə xətası və ya ekran daşması sübutu deyil. İslamın rəyi olmadan mətnlər dəyişməyib.
+
+## 2026-12-27 — P20: prepare Android field protocol and blank human results
+- Nə edildi: İki-üç Android telefonunda Muradın keçirəcəyi sınaq üçün docs/verification/devices.md: hazırlıq, 14 addım, gözlənilən nəticələr və boş hesabat.
+- Necə yoxlandı: Addımların ardıcıllığı, 8 sütunlu 3 boş sətir və pilot keçidi yoxlandı; 927 backend, 300 Flutter, 26 Node, 6 Python testi keçdi.
+- Sərhəd: Yalnız protokol hazırdır. Real sınaq keçirilməyib; Murad nəticə yazanadək P20 cihaz qəbulu açıqdır.
