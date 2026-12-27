@@ -57,9 +57,9 @@ Prism eyni Dolma House nümunəsini, total=42 və səhifə 2 sorğusuna da meta.
 
 ## Q8 — Dizaynın vizual təsdiqi
 
-**Status: İslamın qərarı gözləyir.**
+**Status: bağlandı — İslam təsdiqlədi, 2026-12-26.**
 
-PR #8 yalnız maket/branding **təklifi** kimi merge edildi. `docs/design/README.md` statusu dəyişməyib: approved branding və shipped screens deyil. Ödəniş, səbət və digər gələcək ekranların PNG-si həmin funksiyaların hazır olması demək deyil. Logo/palet/ekran axını üçün son vizual təsdiqi İslam verir.
+PR #8-dəki loqo, rəng palitrası və səkkiz maket [təsdiqlənmiş vizual istiqamətdir](../design/README.md). [P21 müqayisəsi](../design/ALIGNMENT.md) işləyən ekranlarla maketləri ayırır. Bu qərar real ödənişi və mağaza buraxılışını təsdiqləmir.
 
 ## Növbəti iş və dəyişdirilməyən sərhədlər
 

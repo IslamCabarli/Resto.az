@@ -83,7 +83,11 @@ Set PUBLIC_KEY to that environment's public Reverb app key before each command. 
 
 Use fresh per-environment config caches. Before accepting traffic or starting workers run **php artisan config:check** with APP_ENV=production. The same checks run at production app boot, including the resolved PostgreSQL/Redis, HTTPS, QR and Reverb settings. The check never tests credentials, connectivity or provider availability. Invalid cached values require removing that deployment's config cache before rebuilding it. Never move a config cache between environments or commit it. Follow the VPS, signing and device gates independently.
 
-## Local checks · 2026-12-19
+## Current screenshots · P21 · 2026-12-27
+
+The nine [listing captures](listing.md) now come from customer source 46a9a92624eca51a82bfe64f341271312e01a12e, ordinary lib/main.dart, Android API 36 x86_64 debug build, SHA-256 f453014d3766b347729be4d93a4ab4d21006262443eff4d3c2552a6caf26dd24. A read-only emulator used an isolated LOCAL Laravel demo with all 20 migrations. No mock or media edits. AZ, EN and RU each show discovery, main courses and a two-item guest cart (2701 − 250 = 2451 qəpik estimate). [P21 checks and limits](../design/ALIGNMENT.md). These replace the older captures below; retake on approved release builds before submission.
+
+## Historical local checks · 2026-12-19
 
 Source e7fce52a6f43c0d00270a7dcf67a28126270e62d. Android API 36 x86_64, ordinary lib/main.dart, no mock override. The debug APK SHA-256 was 32a68dfbf8607b77193e975f8535d70e967b05ce0d47c256f92d046b76190e27. Android packaging metadata confirms Resto, az.resto.customer, version 1.0.0+1. Installed on a dedicated read-only/no-snapshot emulator, verified cold splash and normal startup, AZ/EN/RU guest discovery, menu and cart with the local backend, including an English and Russian relaunch. Each localized cart showed 27.01 minus 2.50 = 24.51 AZN (estimate only). Nine distinct 1080×2160 captures inspected. No account login, payment, order submission, webcam or physical phone. Temporary display size reset and emulator stopped. Earlier API 36 instance left alone. Android debug badge hidden for capture; that does not change the build mode.
 

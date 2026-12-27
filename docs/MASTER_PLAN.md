@@ -122,7 +122,7 @@ Task checklist (tick when merged into develop with all done-criteria met):
 - [x] P19 Reproducible AZ/EN/RU review table
 - [x] P20 Device protocol and blank result sheet
   - [ ] P20 acceptance: Murad records a real run on at least one Android device.
-- [ ] P21 Approved design alignment and refreshed screenshots
+- [x] P21 Approved design alignment and refreshed screenshots
 
 - [ ] FREEZE 18 Jan: no new features, only fixes
 

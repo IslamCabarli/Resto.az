@@ -1,6 +1,6 @@
-# Resto — week 1 mobile design proposal
+# Resto — mobile visual system
 
-**Status: proposal for Islam's review. Not approved branding or shipped screens.**
+**Status: approved by Islam, 2026-12-26** (logo, palette and eight-screen direction).
 Date: 1 December 2026. These are static mobile mockups; no web app is included.
 
 ![Eight mobile screens](overview.png)
@@ -53,8 +53,23 @@ buttons and sheets after the provider contract is agreed, not a custom copy of a
 native wallet. Do not infer a provider payload or new API from this mockup.
 
 AZ copy is shown for visual review; shipped UI strings must exist in AZ/EN/RU ARB.
-The working foundation/auth screenshots are separate under apps/customer/verification
-in their feature branches. Week 2–7 screens here are designs, not completed features.
+## Flutter implementation — P21
+
+The PNGs above remain references. [Screen comparison and exceptions](ALIGNMENT.md)
+includes restaurant tablet screens, which have no dedicated mockup.
+
+| Mockup | Implemented counterpart |
+| --- | --- |
+| 01 | Phone sign-in + separate OTP. Guest browsing is already the default. |
+| 02 | Discovery list with search and a filter sheet. |
+| 03 | Restaurant details, reviews, map links and menu action. |
+| 04 | Menu, horizontal categories, availability and quantities. |
+| 05 | Cart estimate + checkout with coupon + server receipt. |
+| 06 | Payment screen, sandbox only. Native wallet flow is **not** live. |
+| 07 | Order receipt, progress, permitted cancellation and served-order review. |
+| 08 | Profile, loyalty, history, language and account actions. |
+
+[Current Android captures](../release/listing.md) are actual customer UI, not mockups.
 
 ## Reproduce
 
@@ -64,7 +79,7 @@ From repository root, with installed Segoe UI (Windows) or DejaVu Sans (Linux):
 uv run --with pillow docs/design/render.py
 ```
 
-## Review needed from Islam
+## Approval scope
 
-Approve or comment on the logo, palette, typography and eight-screen flow before
-later-week screen implementation. Design approval cannot be granted by the AI.
+[Q8 closed](../handoff/QUESTIONS.md) on the owner's decision. This approves the
+visual direction, not release builds, store submission or payment processing.
