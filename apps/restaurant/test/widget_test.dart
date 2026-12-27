@@ -281,18 +281,27 @@ void main() {
     });
   }
   for (final lang in ['az', 'en', 'ru']) {
-    testWidgets('$lang tablet at 200 percent with notes and three lanes', (
-      t,
-    ) async {
-      final fake = FakeHttp();
-      await launch(t, fake, language: lang, scale: 2);
-      for (final lane in Lane.values) {
-        expect(find.byKey(ValueKey(lane)), findsOneWidget);
-      }
-      expect(find.text('No onion'), findsOneWidget);
-      expect(t.takeException(), isNull);
-      await t.pumpWidget(const SizedBox());
-    });
+    for (final brightness in Brightness.values) {
+      testWidgets(
+        '$lang $brightness tablet at 200 percent with notes and three lanes',
+        (t) async {
+          final fake = FakeHttp();
+          t.platformDispatcher.platformBrightnessTestValue = brightness;
+          addTearDown(t.platformDispatcher.clearPlatformBrightnessTestValue);
+          await launch(t, fake, language: lang, scale: 2);
+          expect(
+            Theme.of(t.element(find.text('No onion'))).brightness,
+            brightness,
+          );
+          for (final lane in Lane.values) {
+            expect(find.byKey(ValueKey(lane)), findsOneWidget);
+          }
+          expect(find.text('No onion'), findsOneWidget);
+          expect(t.takeException(), isNull);
+          await t.pumpWidget(const SizedBox());
+        },
+      );
+    }
   }
   testWidgets('all four actions, no duplicate PATCH and remove on served', (
     t,

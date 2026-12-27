@@ -5,6 +5,7 @@ import 'package:resto_core/resto_core.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/l10n/error_message.dart';
+import '../../restaurants/presentation/restaurant_image.dart';
 
 class PhoneScreen extends ConsumerStatefulWidget {
   const PhoneScreen({super.key});
@@ -64,6 +65,14 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
           child: ListView(
             padding: const EdgeInsets.all(24),
             children: [
+              if (MediaQuery.sizeOf(context).height >= 640 &&
+                  MediaQuery.textScalerOf(context).scale(16) < 25)
+                const ExcludeSemantics(
+                  child: ClipRRect(
+                    borderRadius: AppTheme.cardRadius,
+                    child: RestaurantImage(url: null, height: 136),
+                  ),
+                ),
               const SizedBox(height: 24),
               Text(
                 l.phoneTitle,

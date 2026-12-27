@@ -14,15 +14,19 @@ void main() {
             ...GlobalMaterialLocalizations.delegates,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const RestaurantImage(
-            url: 'https://example.invalid/cover.jpg',
-            height: 150,
+          home: const Center(
+            child: RestaurantImage(
+              url: 'https://example.invalid/cover.jpg',
+              height: 150,
+            ),
           ),
         ),
       );
-      expect(find.byIcon(Icons.restaurant_outlined), findsOneWidget);
+      final plate = find.byKey(const ValueKey('resto-plate'));
+      expect(plate, findsOneWidget);
+      expect(tester.getSize(plate).height, 150);
       await tester.pumpAndSettle();
-      expect(find.byIcon(Icons.restaurant_outlined), findsOneWidget);
+      expect(plate, findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

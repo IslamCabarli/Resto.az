@@ -95,9 +95,17 @@ class _RestaurantDetailScreenState
             data: (r) => ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               children: [
-                RestaurantImage(url: r.imageUrl, height: 220),
                 Padding(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppTheme.margin,
+                  ),
+                  child: ClipRRect(
+                    borderRadius: AppTheme.cardRadius,
+                    child: RestaurantImage(url: r.imageUrl, height: 200),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(AppTheme.margin),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

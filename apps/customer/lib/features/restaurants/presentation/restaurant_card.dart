@@ -30,7 +30,37 @@ class RestaurantCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            RestaurantImage(url: r.imageUrl, height: 156),
+            Stack(
+              children: [
+                RestaurantImage(url: r.imageUrl, height: 156),
+                if (r.hasDiscounts)
+                  Positioned.fill(
+                    child: Align(
+                      alignment: Alignment.bottomRight,
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: DecoratedBox(
+                          decoration: const BoxDecoration(
+                            color: AppTheme.forest,
+                            borderRadius: AppTheme.cardRadius,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 8,
+                              horizontal: 14,
+                            ),
+                            child: Text(
+                              l.hasDiscount,
+                              style: Theme.of(context).textTheme.labelLarge
+                                  ?.copyWith(color: AppTheme.white),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -69,17 +99,6 @@ class RestaurantCard extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  if (r.hasDiscounts)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: Chip(
-                        avatar: const Icon(
-                          Icons.local_offer_outlined,
-                          size: 18,
-                        ),
-                        label: Text(l.hasDiscount),
-                      ),
-                    ),
                 ],
               ),
             ),

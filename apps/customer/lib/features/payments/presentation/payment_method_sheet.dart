@@ -31,7 +31,7 @@ class PaymentMethodSheet extends StatelessWidget {
     final blocked =
         error is AppError && const [401, 403, 404].contains(error.status);
     return ListView(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(AppTheme.margin),
       children: [
         if (!blocked) ...[
           Text(
@@ -41,7 +41,10 @@ class PaymentMethodSheet extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             formatMoney(order.totalMinor, locale: l.localeName),
-            style: Theme.of(context).textTheme.headlineMedium,
+            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 24),
           if (walletPreview case final preview?) ...[

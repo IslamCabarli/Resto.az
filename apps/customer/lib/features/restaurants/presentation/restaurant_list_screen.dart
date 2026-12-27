@@ -161,13 +161,17 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
     final signedIn = ref.watch(sessionProvider).asData?.value != null;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.appName),
+        title: Text(
+          l.appName,
+          style: Theme.of(context).textTheme.headlineSmall
+              ?.copyWith(color: Theme.of(context).colorScheme.primary),
+        ),
         actions: [
           if (ref.watch(cartProvider.select((cart) => cart.lines.isNotEmpty)))
             IconButton(
               tooltip: l.cart,
               onPressed: () => context.pushNamed('cart'),
-              icon: const Icon(Icons.shopping_bag_outlined),
+              icon: const Icon(AppTheme.cartIcon),
             ),
           if (!signedIn)
             TextButton(
@@ -188,7 +192,12 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+                padding: const EdgeInsets.fromLTRB(
+                  AppTheme.margin,
+                  12,
+                  AppTheme.margin,
+                  12,
+                ),
                 sliver: SliverToBoxAdapter(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -208,7 +217,7 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
                             key: const ValueKey('scan-table'),
                             tooltip: l.scanTable,
                             onPressed: () => context.pushNamed('scan'),
-                            icon: const Icon(Icons.qr_code_scanner),
+                            icon: const Icon(AppTheme.scanIcon),
                           ),
                         ],
                       ),
@@ -360,7 +369,9 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
                           ),
                         ),
                         SliverPadding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppTheme.margin,
+                          ),
                           sliver: SliverList.builder(
                             itemCount: data.page.items.length,
                             itemBuilder: (_, index) => Padding(

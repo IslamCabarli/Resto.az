@@ -30,7 +30,7 @@ class DiningContext extends ConsumerWidget {
         DecoratedBox(
           decoration: BoxDecoration(
             color: colors.primaryContainer,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: AppTheme.cardRadius,
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 14),
@@ -105,7 +105,7 @@ class QuantityControls extends ConsumerWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colors.primaryContainer,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: AppTheme.controlRadius,
       ),
       child: Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,

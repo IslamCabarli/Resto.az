@@ -24,6 +24,7 @@ class LoyaltyCard extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final provider = loyaltyProvider(owner);
     return Card(
+      color: Theme.of(context).colorScheme.primaryContainer,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -59,6 +60,9 @@ class LoyaltyCard extends ConsumerWidget {
                       const SizedBox(height: 8),
                       LinearProgressIndicator(
                         value: loyalty.count / loyalty.requiredCount,
+                        minHeight: 8,
+                        borderRadius: AppTheme.controlRadius,
+                        backgroundColor: Theme.of(context).colorScheme.surface,
                       ),
                       const SizedBox(height: 12),
                       Text(
