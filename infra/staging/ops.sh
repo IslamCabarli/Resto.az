@@ -3,8 +3,9 @@
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")/../.."
+branch=${RESTO_BRANCH:-develop}
 ref=$(git rev-parse HEAD)
-[ "$(git branch --show-current)" = develop ] && [ -z "$(git status --porcelain)" ] || { echo 'Clean develop checkout required.' >&2; exit 1; }
+[ "$(git branch --show-current)" = "$branch" ] && [ -z "$(git status --porcelain)" ] || { echo "Clean $branch checkout required." >&2; exit 1; }
 conf=/etc/resto/staging.env
 [ -f "$conf" ] && [ ! -L "$conf" ] && [ "$(stat -c %a "$conf")" = 600 ] || { echo 'Missing private mode-600 staging file.' >&2; exit 1; }
 exec 9> /etc/resto/operations.lock
@@ -54,7 +55,7 @@ case "${1:-}" in
     echo 'Internal HTTPS passed. Verify the renewed leaf and expiry externally.'
     ;;
   deploy)
-    [ "$(git rev-parse origin/develop)" = "$ref" ] || { echo 'Update to the approved origin/develop commit first.' >&2; exit 1; }
+    [ "$(git rev-parse "origin/$branch")" = "$ref" ] || { echo "Update to the approved origin/$branch commit first." >&2; exit 1; }
     rollout /var/backups/resto
     echo "Staging HTTPS internal check passed at $ref. Verify the external URL."
     ;;
