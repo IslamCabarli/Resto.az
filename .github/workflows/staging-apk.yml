@@ -1,0 +1,95 @@
+name: Build Staging APKs
+
+on:
+  push:
+    branches: [islamcabarli]
+    paths:
+      - .github/workflows/staging-apk.yml
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: "Staging API base URL"
+        required: true
+        default: "https://189.49.88.237/api/v1"
+      reverb_url:
+        description: "Staging Reverb WebSocket URL"
+        required: true
+        default: "wss://189.49.88.237"
+      reverb_app_key:
+        description: "Staging public Reverb app key"
+        required: true
+        default: "54d29fa2acd4ce3cb7cd67d927aa2e5e"
+      qr_host:
+        description: "Staging QR host"
+        required: true
+        default: "189.49.88.237"
+
+permissions:
+  contents: read
+
+jobs:
+  build-apks:
+    name: Build Customer & Kitchen Staging APKs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CI: "true"
+      FLUTTER_SUPPRESS_ANALYTICS: "true"
+      DART_SUPPRESS_ANALYTICS: "true"
+      API_BASE_URL: ${{ inputs.api_base_url || 'https://189.49.88.237/api/v1' }}
+      REVERB_URL: ${{ inputs.reverb_url || 'wss://189.49.88.237' }}
+      REVERB_APP_KEY: ${{ inputs.reverb_app_key || '54d29fa2acd4ce3cb7cd67d927aa2e5e' }}
+      QR_HOST: ${{ inputs.qr_host || '189.49.88.237' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install official Flutter 3.50.1
+        env:
+          FLUTTER_ARCHIVE_SHA256: 4ad17fc8462fbcef2ba19ff4a78c0a16b7147fde1add8578e267ea62cdb92678
+        run: |
+          archive="$RUNNER_TEMP/flutter-linux.tar.xz"
+          curl --fail --show-error --silent --location --retry 3 --proto '=https' --tlsv1.2 \
+            https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.1-stable.tar.xz \
+            --output "$archive"
+          printf '%s  %s\n' "$FLUTTER_ARCHIVE_SHA256" "$archive" | sha256sum --check --strict
+          tar --extract --xz --file "$archive" --directory "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Build Resto Customer staging APK
+        working-directory: apps/customer
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter gen-l10n
+          flutter build apk --debug \
+            --dart-define=API_BASE_URL="$API_BASE_URL" \
+            --dart-define=QR_HOST="$QR_HOST"
+          cp build/app/outputs/flutter-apk/app-debug.apk "$RUNNER_TEMP/resto-customer-staging.apk"
+
+      - name: Build Resto Kitchen staging APK
+        working-directory: apps/restaurant
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter gen-l10n
+          flutter build apk --debug \
+            --dart-define=API_BASE_URL="$API_BASE_URL" \
+            --dart-define=REVERB_URL="$REVERB_URL" \
+            --dart-define=REVERB_APP_KEY="$REVERB_APP_KEY"
+          cp build/app/outputs/flutter-apk/app-debug.apk "$RUNNER_TEMP/resto-kitchen-staging.apk"
+
+      - name: Upload staging APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: resto-staging-apks
+          path: |
+            ${{ runner.temp }}/resto-customer-staging.apk
+            ${{ runner.temp }}/resto-kitchen-staging.apk
+          retention-days: 14
