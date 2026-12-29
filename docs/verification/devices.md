@@ -4,7 +4,7 @@
 
 ## Başlamazdan əvvəl
 
-- A: müştəri telefonu, B: mətbəx telefonu (üfüqi), C: varsa daha kiçik ekranlı və ya fərqli Android versiyalı telefon. Sonra A və B-ni dəyişin; C ilə müştəri addımlarını təkrarlayın. Mətbəx tərəfini digər telefonda açıq saxlayın.
+- A: müştəri telefonu, B: mətbəx telefonu (şaquli; əlavə planşet sınağında üfüqi), C: varsa daha kiçik ekranlı və ya fərqli Android versiyalı telefon. Sonra A və B-ni dəyişin; C ilə müştəri addımlarını təkrarlayın. Mətbəx tərəfini digər telefonda açıq saxlayın.
 - Hər iki tətbiq üçün eyni yoxlanmış commit-dən lokal **debug** APK və eyni təcrid edilmiş demo mühiti istifadə edin. [Pilot hazırlığı](../runbook/PILOT.md): ayrıca boş bazada son miqrasiyalar, uydurma restoran və masalar, sintetik müştəri və həmin restorana təyin olunmuş mətbəx hesabı. Yalnız icazəli ayrıca menecer hesabı varsa qiymət addımını da sınayın. Mövcud işçinin rolunu dəyişməyin.
 - Kompüterdə yerli API, Redis, worker və Reverb işləsin. Telefonlardan yalnız icazəli test bağlantısı ilə eyni API-yə giriş və sağlamlıq cavabını yoxlayın. Emulyatorun 10.0.2.2 ünvanı real telefona aid deyil. QR hostu tətbiq və backend-də eyni qalmalıdır. Portları internetə açmayın. Bağlantı yoxdursa nəticəyə “bloklandı” yazın.
 - LOCAL sınaq girişindən və yalnız fake sandbox ödənişindən istifadə edin. Canlı SMS, real kart, pul, mağaza build-i və çap yoxdur. Test masalarının şəxsi QR sənədini **başqa ekranda** göstərin. Kod, QR məzmunu, telefon nömrəsi, token, müştəri adı və sifariş qeydini hesabatda və ya şəkillərdə saxlamayın.

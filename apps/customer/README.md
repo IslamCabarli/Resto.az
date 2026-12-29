@@ -1,6 +1,6 @@
 # Resto.az customer app
 
-Android/iOS only. Flutter 3.50.1 stable, Dart 3.14.0. Application ID: az.resto.customer.
+Android/iOS only. Flutter 3.50.1 stable, Dart 3.14.0. Application ID: az.resto.customer. On Android phones (shortest display side below 600 dp) the app requests upright portrait at startup. Tablets and iOS retain their system orientation policy.
 
 ## T03 acceptance
 
