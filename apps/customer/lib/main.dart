@@ -7,6 +7,7 @@ import 'app.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SentrySignal.install(MobileApp.customer);
+  await MobileApp.customer.applyStartupOrientation();
   String locale = 'az';
   try {
     locale = await const SecureAppStorage().read(StorageKeys.locale) ?? 'az';
