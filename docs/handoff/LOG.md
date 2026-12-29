@@ -409,3 +409,8 @@
 - Nə edildi: Hər iki tətbiqdə ortaq açıq/qaranlıq tema, rəng, tipoqrafiya və ikonlar; müştəri kartları, QR, menyu, səbət, ödəniş, status, profil və mətbəx görünüşü yeniləndi. Q8 bağlandı; docs/design/ALIGNMENT.md və 9 yeni Android PNG əlavə edildi.
 - Necə yoxlandı: Backend 927/13046, Pint, Composer validate/audit (installed + locked), stack, Flutter analyze və 269+37+11 test, Node 26, Python 6, i18n və release statik yoxlamaları keçdi. AZ/EN/RU, 200% mətn, iki tema; API 36 emulyatorunda 9 fərqli 1080×2160 kadr və RU gecə görünüşü yoxlandı.
 - Sərhəd: LOCAL sınaq bazası və qonaq səbəti; ödəniş, real cihaz, iOS build, imzalama və mağaza təsdiqi yoxdur. P20 cihaz qəbulunu Murad qeyd edəcək.
+
+## 2026-12-29 — Android telefonlarında şaquli açılış
+- Nə edildi: Qısa tərəfi 600 dp-dən kiçik Android ekranlarında hər iki tətbiq şaquli açılır. Planşetdə mətbəxin üfüqi rejim sorğusu saxlanır. Dar ekranda bağlantı sətri və iri mətnli menyu düyməsi uyğunlaşdırıldı.
+- Necə yoxlandı: 265e386 mənbəyindən eyni imzalı staging debug APK-ları S26 Ultra / Android 16-da yeniləndi. Mətbəx → müştəri keçidi əvvəl 2340×1080 idi; yeniləmədən sonra ardıcıl dörd açılışda 1080×2340, 0° oldu. Flutter analyze, 269+46+17 test, 320×700 AZ/EN/RU, 600 dp sərhədi, Node 26, Python 6, i18n və statik release yoxlamaları keçdi.
+- Sərhəd: Fiziki planşet və iOS yoxlanmadı. P20-nin tam insan qəbulu açıqdır. Backend və asılılıqlar dəyişməyib; lokal Docker əlçatan deyildi, #84 audit nəticəsi ayrıca həll tələb edir.

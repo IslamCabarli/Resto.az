@@ -156,38 +156,61 @@ class _KitchenBoardState extends ConsumerState<KitchenBoard>
             ),
           );
         }
+        final compact = MediaQuery.sizeOf(context).width < 600;
+        final largeText = MediaQuery.textScalerOf(context).scale(16) > 23;
+        final toggleLabel = showMenu ? l.ordersTab : l.menu;
+        final toggleIcon = Icon(
+          showMenu ? Icons.receipt_long : Icons.restaurant_menu,
+        );
+        void toggleMenu() => setState(() => showMenu = !showMenu);
+        final connection = Row(
+          children: [
+            Icon(
+              board.live ? Icons.sensors : Icons.wifi_off,
+              size: 20,
+              color: board.live
+                  ? Theme.of(context).colorScheme.primary
+                  : Theme.of(context).colorScheme.error,
+            ),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  board.live ? l.live : l.polling,
+                  key: const ValueKey('connection'),
+                ),
+              ),
+            ),
+          ],
+        );
         return Column(
           children: [
+            if (compact)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: connection,
+              ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14),
               child: Row(
                 children: [
-                  Icon(
-                    board.live ? Icons.sensors : Icons.wifi_off,
-                    size: 20,
-                    color: board.live
-                        ? Theme.of(context).colorScheme.primary
-                        : Theme.of(context).colorScheme.error,
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Semantics(
-                      liveRegion: true,
-                      child: Text(
-                        board.live ? l.live : l.polling,
-                        key: const ValueKey('connection'),
-                      ),
+                  if (!compact) Expanded(child: connection),
+                  Expanded(child: Text(l.venue(widget.venue))),
+                  if (compact && largeText)
+                    IconButton(
+                      key: const ValueKey('toggle-menu'),
+                      tooltip: toggleLabel,
+                      onPressed: toggleMenu,
+                      icon: toggleIcon,
+                    )
+                  else
+                    TextButton.icon(
+                      key: const ValueKey('toggle-menu'),
+                      onPressed: toggleMenu,
+                      icon: toggleIcon,
+                      label: Text(toggleLabel),
                     ),
-                  ),
-                  Flexible(child: Text(l.venue(widget.venue))),
-                  TextButton.icon(
-                    key: const ValueKey('toggle-menu'),
-                    onPressed: () => setState(() => showMenu = !showMenu),
-                    icon: Icon(
-                      showMenu ? Icons.receipt_long : Icons.restaurant_menu,
-                    ),
-                    label: Text(showMenu ? l.ordersTab : l.menu),
-                  ),
                   IconButton(
                     tooltip: l.refresh,
                     onPressed: board.refresh,
@@ -240,10 +263,7 @@ class _KitchenBoardState extends ConsumerState<KitchenBoard>
                     )
                   : LayoutBuilder(
                       builder: (context, box) {
-                        final min =
-                            MediaQuery.textScalerOf(context).scale(16) > 23
-                            ? 1080.0
-                            : 780.0;
+                        final min = largeText ? 1080.0 : 780.0;
                         final row = Row(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [

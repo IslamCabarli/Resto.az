@@ -1,6 +1,6 @@
 # Resto Kitchen
 
-Landscape Android/iOS staff client (`az.resto.restaurant`). Uses [resto_core](../../packages/resto_core), a separate native sandbox and its own staff session. Sign in using a staff account with a matching membership and restaurant assignment. Never copy customer credentials.
+Android/iOS staff client (`az.resto.restaurant`). Android phones (shortest display side below 600 dp) request upright portrait; swipe horizontally to reach the other ticket lanes. Tablets and iOS keep the landscape request where the OS allows it. Uses [resto_core](../../packages/resto_core), a separate native sandbox and its own staff session. Sign in using a staff account with a matching membership and restaurant assignment. Never copy customer credentials.
 
 ## Run
 

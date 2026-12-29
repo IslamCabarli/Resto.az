@@ -142,6 +142,23 @@ void main() {
     expect(() => StaffMenu.parse(7, h.response), throwsA(isA<AppError>()));
   });
   for (final lang in ['az', 'ru', 'en']) {
+    for (final scale in [1.0, 2.0]) {
+      testWidgets('$lang portrait phone menu round trip at ${scale}x', (
+        t,
+      ) async {
+        final h = MenuHttp()..member = 'kitchen';
+        await launch(t, h, language: lang, scale: scale);
+        t.view.physicalSize = const Size(320, 700);
+        await t.pumpAndSettle();
+        await tap(t, 'toggle-menu');
+        expect(key('menu-toggle-31'), findsOneWidget);
+        expect(key('menu-edit-31'), findsNothing);
+        await tap(t, 'toggle-menu');
+        expect(key('advance-1'), findsOneWidget);
+        expect(t.takeException(), isNull);
+        await t.pumpWidget(const SizedBox());
+      });
+    }
     testWidgets('kitchen has a single versioned switch in $lang', (t) async {
       final h = MenuHttp()..member = 'kitchen';
       await start(t, h, lang: lang);

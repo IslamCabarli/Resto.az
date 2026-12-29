@@ -474,6 +474,32 @@ void main() {
       expect(t.takeException(), isNull);
     },
   );
+  for (final language in ['az', 'en', 'ru']) {
+    testWidgets('$language portrait phone can advance through every lane', (
+      t,
+    ) async {
+      final fake = FakeHttp();
+      await launch(t, fake, language: language, scale: 2);
+      t.view.physicalSize = const Size(320, 700);
+      await t.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('toggle-menu')).hitTestable(),
+        findsOneWidget,
+      );
+      final action = find.byKey(const ValueKey('advance-1'));
+      for (final status in ['accepted', 'preparing', 'ready', 'served']) {
+        await t.ensureVisible(action);
+        await t.pumpAndSettle();
+        expect(action.hitTestable(), findsOneWidget);
+        await t.tap(action);
+        await t.pumpAndSettle();
+        expect(fake.requests.last.data, {'status': status});
+      }
+      expect(action, findsNothing);
+      expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox());
+    });
+  }
   testWidgets('narrow landscape keeps ticket reachable', (t) async {
     final fake = FakeHttp();
     await launch(t, fake);

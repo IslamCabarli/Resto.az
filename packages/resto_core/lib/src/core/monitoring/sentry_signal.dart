@@ -5,7 +5,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
-enum MobileApp { customer, kitchen }
+import '../config/mobile_app.dart';
 
 enum Incident { framework, platform }
 
