@@ -97,6 +97,10 @@ def exercise(work):
                ANDROID_PACKAGE_ID='', ANDROID_SIGNING_SHA256='', IOS_TEAM_ID='', IOS_BUNDLE_ID='')
     override = work / 'local.yml'
     override.write_text(f'''services:
+  api-a:
+    networks: !override [private]
+  api-b:
+    networks: !override [private]
   gateway:
     ports: !reset []
     networks: !override [private]
