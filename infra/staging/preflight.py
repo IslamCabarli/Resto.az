@@ -39,6 +39,25 @@ def verify_tls(host, tls):
     ).returncode == 0
 
 
+def valid_sms(app):
+    driver = app['SMS_DRIVER']
+    if driver == 'none':
+        return True
+    if driver != 'telegram':
+        return False
+    token = app.get('SMS_API_KEY', '')
+    chat_id = app.get('SMS_SENDER_ID', '')
+    allowlist = app.get('SMS_ALLOWLIST', '').strip()
+    if not (re.fullmatch(r'[0-9]+:[A-Za-z0-9_-]{20,}', token)
+            and re.fullmatch(r'-?[1-9][0-9]{4,19}', chat_id)):
+        return False
+    if allowlist:
+        phones = [p.strip() for p in allowlist.split(',') if p.strip()]
+        if not phones or not all(re.fullmatch(r'\+994[1-9][0-9]{8}', p) for p in phones):
+            return False
+    return True
+
+
 def valid(services, check_tls=False):
     app = services['api-a']['environment']
     monitor = services['monitor']['environment']
@@ -51,7 +70,7 @@ def valid(services, check_tls=False):
     tls = next(Path(v['source']) for v in gateway['volumes'] if v['target'] == '/etc/resto-tls')
     return (
         app['APP_ENV'] == 'staging' and app['APP_DEBUG'] == 'false'
-        and app['PAYMENT_DRIVER'] == 'fake' and app['SMS_DRIVER'] == 'none'
+        and app['PAYMENT_DRIVER'] == 'fake' and valid_sms(app)
         and app['PUSH_DRIVER'] == 'none'
         and app['APP_KEY'].startswith('base64:') and len(base64.b64decode(app['APP_KEY'][7:], validate=True)) == 32
         and len(set(passwords)) == len(passwords)

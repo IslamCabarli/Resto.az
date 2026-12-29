@@ -34,7 +34,10 @@ x-runtime: &runtime
     QUEUE_FAILED_DRIVER: database-uuids
     PAYMENT_DRIVER: fake
     PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?set sandbox signing secret}
-    SMS_DRIVER: none
+    SMS_DRIVER: ${SMS_DRIVER:-none}
+    SMS_API_KEY: ${SMS_API_KEY:-}
+    SMS_SENDER_ID: ${SMS_SENDER_ID:-}
+    SMS_ALLOWLIST: ${SMS_ALLOWLIST:-}
     PUSH_DRIVER: none
     BROADCAST_CONNECTION: reverb
     REVERB_APP_ID: resto-staging
@@ -60,6 +63,7 @@ x-runtime: &runtime
 
 x-api: &api
   <<: *runtime
+  networks: [private, edge]
   healthcheck:
     test: [CMD, php, -r, "exit(@fsockopen('127.0.0.1',9000) ? 0 : 1);"]
     interval: 10s
