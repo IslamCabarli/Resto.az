@@ -742,6 +742,18 @@ abstract class AppLocalizations {
   /// **'Daxil etdiyiniz məlumatı yoxlayın.'**
   String get errorValidation;
 
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In az, this message translates to:
+  /// **'Məxfilik siyasəti'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In az, this message translates to:
+  /// **'İstifadə şərtləri'**
+  String get termsOfUse;
+
   /// No description provided for @phoneTitle.
   ///
   /// In az, this message translates to:

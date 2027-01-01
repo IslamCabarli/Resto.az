@@ -170,6 +170,8 @@
   "errorSession": "Sessiya bitib. Yenidən daxil olun.",
   "errorRateLimit": "Çox cəhd etdiniz. Bir az sonra yenidən yoxlayın.",
   "errorValidation": "Daxil etdiyiniz məlumatı yoxlayın.",
+  "privacyPolicy": "Məxfilik siyasəti",
+  "termsOfUse": "İstifadə şərtləri",
   "phoneTitle": "Telefon nömrəniz",
   "phoneBody": "Giriş üçün sizə SMS təsdiq kodu göndərəcəyik.",
   "phoneLabel": "Telefon nömrəsi",

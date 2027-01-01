@@ -6,6 +6,7 @@ import 'package:resto_core/resto_core.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/l10n/error_message.dart';
 import '../../restaurants/presentation/restaurant_image.dart';
+import '../../settings/presentation/legal_links.dart';
 
 class PhoneScreen extends ConsumerStatefulWidget {
   const PhoneScreen({super.key});
@@ -121,6 +122,7 @@ class _PhoneScreenState extends ConsumerState<PhoneScreen> {
                 onPressed: _busy ? null : () => context.goNamed('restaurants'),
                 child: Text(l.continueGuest),
               ),
+              LegalLinks(enabled: !_busy),
             ],
           ),
         ),

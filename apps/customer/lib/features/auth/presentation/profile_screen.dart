@@ -5,8 +5,9 @@ import 'package:resto_core/resto_core.dart';
 
 import '../../../core/l10n/error_message.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../settings/presentation/language_picker.dart';
 import '../../profile/presentation/profile_options.dart';
+import '../../settings/presentation/language_picker.dart';
+import '../../settings/presentation/legal_links.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -183,6 +184,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   child: Text(l.deleteAccount),
                 ),
             ],
+            LegalLinks(enabled: !_busy),
           ],
         ),
       ),

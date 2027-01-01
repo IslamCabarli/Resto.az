@@ -363,6 +363,12 @@ class AppLocalizationsAz extends AppLocalizations {
   String get errorValidation => 'Daxil etdiyiniz məlumatı yoxlayın.';
 
   @override
+  String get privacyPolicy => 'Məxfilik siyasəti';
+
+  @override
+  String get termsOfUse => 'İstifadə şərtləri';
+
+  @override
   String get phoneTitle => 'Telefon nömrəniz';
 
   @override
