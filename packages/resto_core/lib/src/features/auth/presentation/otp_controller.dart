@@ -54,7 +54,7 @@ class OtpController extends Notifier<OtpChallenge?> {
     }
   }
 
-  Future<void> verify(String code) async {
+  Future<void> verify(String code, {bool Function()? isCurrent}) async {
     if (_busy) throw const AppError('busy');
     final challenge = state;
     if (challenge == null || !validOtp(code)) {
@@ -62,11 +62,16 @@ class OtpController extends Notifier<OtpChallenge?> {
     }
     _busy = true;
     try {
-      final result = await ref
-          .read(authRepositoryProvider)
-          .verifyOtp(challenge.phone, code);
-      if (!ref.mounted) return;
-      await ref.read(sessionProvider.notifier).accept(result);
+      await ref
+          .read(sessionProvider.notifier)
+          .verifyLogin(
+            challenge.phone,
+            code,
+            isCurrent: () =>
+                ref.mounted &&
+                identical(state, challenge) &&
+                (isCurrent?.call() ?? true),
+          );
       if (ref.mounted) state = null;
     } finally {
       _busy = false;

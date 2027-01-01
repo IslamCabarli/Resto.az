@@ -14,6 +14,7 @@ final sessionProvider = AsyncNotifierProvider<SessionController, AuthUser?>(
 class SessionController extends AsyncNotifier<AuthUser?> {
   Future<void> _tail = Future<void>.value();
   Future<void>? _logoutFuture;
+  int _sessionEpoch = 0;
 
   @override
   Future<AuthUser?> build() => _restore();
@@ -61,16 +62,39 @@ class SessionController extends AsyncNotifier<AuthUser?> {
     return next;
   }
 
-  Future<void> accept(({String token, AuthUser user}) result) => _serialize(
-    () async {
-      try {
-        await ref.read(storageProvider).write(StorageKeys.token, result.token);
-      } catch (_) {
-        throw const AppError('storage');
-      }
-      if (ref.mounted) state = AsyncData(result.user);
-    },
-  );
+  // Verification can outlive the OTP route or a completely different login.
+  // Keep the network outside the queue so logout never waits for verification;
+  // check again INSIDE it, immediately before committing the credential.
+  Future<void> verifyLogin(
+    String phone,
+    String code, {
+    required bool Function() isCurrent,
+  }) async {
+    final epoch = _sessionEpoch;
+    final result = await ref
+        .read(authRepositoryProvider)
+        .verifyOtp(phone, code);
+    if (!ref.mounted) throw const AppError('cancelled');
+    await accept(
+      result,
+      isCurrent: () =>
+          epoch == _sessionEpoch && state.asData?.value == null && isCurrent(),
+    );
+  }
+
+  Future<void> accept(
+    ({String token, AuthUser user}) result, {
+    bool Function()? isCurrent,
+  }) => _serialize(() async {
+    if (isCurrent != null && !isCurrent()) throw const AppError('cancelled');
+    try {
+      await ref.read(storageProvider).write(StorageKeys.token, result.token);
+    } catch (_) {
+      throw const AppError('storage');
+    }
+    _sessionEpoch++;
+    if (ref.mounted) state = AsyncData(result.user);
+  });
 
   Future<void> updateProfile(int owner, {String? name, String? locale}) =>
       _serialize(() async {
@@ -112,6 +136,7 @@ class SessionController extends AsyncNotifier<AuthUser?> {
       throw const AppError('storage');
     } finally {
       // Even if secure storage fails, never leave a revoked profile on screen.
+      _sessionEpoch++;
       if (ref.mounted) state = const AsyncData(null);
     }
     if (expired != null) throw expired;
@@ -145,6 +170,7 @@ class SessionController extends AsyncNotifier<AuthUser?> {
           throw const AppError('storage');
         }
       }
+      _sessionEpoch++;
       if (ref.mounted) state = const AsyncData(null);
     }).whenComplete(() => _logoutFuture = null);
   }

@@ -25,6 +25,7 @@ class ProfileRepository {
       await api.request(
         'me',
         method: 'PATCH',
+        expectedStatus: 200,
         data: {'name': ?trimmed, 'locale': ?locale},
       ),
     );

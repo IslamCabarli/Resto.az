@@ -414,3 +414,8 @@
 - Nə edildi: Yalnız dörd paket yeniləndi: egulias/email-validator 4.0.7, league/commonmark 2.12.2, nette/utils 4.1.7, predis/predis 3.9.0. Audit və CI qaydaları dəyişmədi.
 - Necə yoxlandı: Composer validate --strict, keşsiz audit (installed, locked, no-dev): 5 xəbərdarlıqdan 0-a; PHP 8.4.28-də 940 test/13098 təsdiq, Pint, ayrıca PostgreSQL/PostGIS-də 20 miqrasiya, health 200 və Redis yoxlaması keçdi. Flutter 269+37+11, Node 26, Python 6 keçdi.
 - Sərhəd: Dörd paket PHP 8.3-ü dəstəkləyir, amma mövcud 16 Symfony paketi PHP ≥8.4.1 tələb edir. PHP 8.3 runtime və VPS-də yerləşdirmə yoxlanmadı.
+
+## 2027-01-01 — QA: login, profile and logout lifecycle
+- Nə edildi: Geri qayıdışdan, çıxışdan və ya başqa girişdən sonra gecikmiş təsdiq cavabı yeni sessiya yaratmır. Giriş və profil üçün dəqiq HTTP statusu, telefon uyğunluğu və token formatı yoxlanır; statusu dəqiq tələb edən sorğular yönləndirməni izləmir.
+- Necə yoxlandı: Əvvəl 14 reqressiya sınağı uğursuz oldu, düzəlişdən sonra hamısı keçdi. 75 hədəfli sınaq, Flutter 283+37+11, üç analiz, offline lock, lokalizasiya generasiyası, format və git diff --check keçdi. Mətbəx testində çıxış cavabı müqaviləyə uyğun 204 oldu.
+- Sərhəd: Sintetik cavablar və yaddaş sınaqlarıdır. Serverə çatmış təsdiq geri çağırılmır; artıq başlanmış cihaz yaddaşı yazısı kəsilmir. Real cihaz, canlı giriş və provayderlər yoxlanmadı.

@@ -120,7 +120,11 @@ class ApiClient {
         cancelToken: cancelToken,
         options: Options(
           method: method,
-          followRedirects: method == 'DELETE' ? false : null,
+          // A strict status must belong to the requested endpoint, not a
+          // redirect target that happens to return the same status.
+          followRedirects: expectedStatus != null || method == 'DELETE'
+              ? false
+              : null,
           headers: {
             'Idempotency-Key': ?idempotencyKey,
             if (ifMatchVersion != null) 'If-Match': '"$ifMatchVersion"',

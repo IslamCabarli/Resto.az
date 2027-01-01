@@ -25,6 +25,7 @@ class ApiAuthRepository implements AuthRepository {
       method: 'POST',
       data: {'phone': phone},
       authenticated: false,
+      expectedStatus: 204,
     );
   }
 
@@ -38,28 +39,32 @@ class ApiAuthRepository implements AuthRepository {
       method: 'POST',
       data: {'phone': phone, 'code': code},
       authenticated: false,
+      expectedStatus: 200,
     );
     // AuthToken is NOT wrapped in data in OpenAPI v0.
-    if (body is! Map ||
-        body['token'] is! String ||
-        (body['token'] as String).isEmpty) {
+    if (body is! Map) throw const AppError('invalid_response');
+    final token = body['token'];
+    final user = AuthUser.fromJson(body['user']);
+    // Keep the bearer opaque, but never persist an unusable header or a
+    // response for a different challenge identity.
+    if (token is! String ||
+        token.isEmpty ||
+        RegExp(r'[^\x21-\x7e]').hasMatch(token) ||
+        user.phone != phone) {
       throw const AppError('invalid_response');
     }
-    return (
-      token: body['token'] as String,
-      user: AuthUser.fromJson(body['user']),
-    );
+    return (token: token, user: user);
   }
 
   @override
   Future<AuthUser> me() async {
-    final body = await api.request('me');
+    final body = await api.request('me', expectedStatus: 200);
     if (body is! Map) throw const AppError('invalid_response');
     return AuthUser.fromJson(body['data']);
   }
 
   @override
   Future<void> logout() async {
-    await api.request('auth/logout', method: 'POST');
+    await api.request('auth/logout', method: 'POST', expectedStatus: 204);
   }
 }

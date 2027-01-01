@@ -66,6 +66,9 @@ class FakeHttp implements HttpClientAdapter {
     Future<void>? cancel,
   ) async {
     requests.add(o);
+    if (o.method == 'POST' && o.path == 'auth/logout' && status == 200) {
+      return ResponseBody.fromString('', 204);
+    }
     if (o.path == 'staff/orders' && pause != null) await pause!.future;
     Object? body;
     if (o.path == 'me') {
@@ -492,6 +495,7 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 100));
     await logout;
+    expect(fake.requests.where((r) => r.path == 'auth/logout'), hasLength(1));
     await t.pumpAndSettle();
     feed.send!(ticket('paid'));
     await t.pump();

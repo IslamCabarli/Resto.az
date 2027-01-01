@@ -52,8 +52,14 @@ class _OtpScreenState extends ConsumerState<OtpScreen>
       _error = null;
     });
     try {
-      await ref.read(otpProvider.notifier).verify(_code.text);
-      if (mounted) {
+      final route = ModalRoute.of(context);
+      await ref
+          .read(otpProvider.notifier)
+          .verify(
+            _code.text,
+            isCurrent: () => mounted && route?.isCurrent == true,
+          );
+      if (mounted && route?.isCurrent == true) {
         context.goNamed(
           GoRouterState.of(context).extra == 'checkout'
               ? 'checkout'
@@ -79,7 +85,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen>
     });
     try {
       await ref.read(otpProvider.notifier).request(phone);
-      _code.clear();
+      if (mounted) _code.clear();
     } catch (error) {
       if (mounted) {
         setState(
