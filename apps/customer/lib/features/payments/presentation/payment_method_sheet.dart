@@ -77,7 +77,10 @@ class PaymentMethodSheet extends StatelessWidget {
               ),
             ),
         ],
-        TextButton(onPressed: onStatus, child: Text(l.orderStatus)),
+        TextButton(
+          onPressed: sending ? null : onStatus,
+          child: Text(l.orderStatus),
+        ),
       ],
     );
   }

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -59,19 +60,54 @@ class _Payment extends ConsumerStatefulWidget {
 
 class _PaymentState extends ConsumerState<_Payment> {
   CancelToken? pending;
+  Timer? deadline;
   Object? failure;
+  bool? statusResult;
+
   @override
   void dispose() {
+    deadline?.cancel();
     pending?.cancel();
     super.dispose();
   }
 
+  void showStatus({bool accepted = false}) {
+    // Never pop an unrelated route. A temporary overlay may have opened
+    // during the request; keep a status-only exit when it is dismissed.
+    if (ModalRoute.of(context)?.isCurrent != true) {
+      setState(() {
+        pending = null;
+        statusResult = accepted;
+      });
+      return;
+    }
+    if (context.canPop()) {
+      context.pop(accepted);
+    } else {
+      context.goNamed(
+        'order',
+        pathParameters: {'id': widget.order.id.toString()},
+      );
+    }
+  }
+
   Future<void> simulate() async {
-    if (!kDebugMode || pending != null) return;
+    if (!kDebugMode ||
+        pending != null ||
+        statusResult != null ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
     final cancel = CancelToken();
     setState(() {
       pending = cancel;
       failure = null;
+    });
+    // Also bound storage waits and the combined two-request chain. Stopping
+    // our wait cannot undo a request the server has already accepted.
+    deadline = Timer(const Duration(seconds: 30), () {
+      cancel.cancel();
+      if (mounted) showStatus();
     });
     try {
       await ref
@@ -84,21 +120,22 @@ class _PaymentState extends ConsumerState<_Payment> {
           );
       if (!mounted || cancel.isCancelled) return;
       // 202 is only an acknowledgement. The order tracker polls the server.
-      if (context.canPop()) {
-        context.pop(true);
-      } else {
-        context.goNamed(
-          'order',
-          pathParameters: {'id': widget.order.id.toString()},
-        );
-      }
+      showStatus(accepted: true);
     } catch (error) {
       if (mounted && !cancel.isCancelled) {
+        // A conflict is not a payment result. Re-read the order rather than
+        // offering another POST against a possibly stale receipt.
+        if (error is AppError && error.status == 409) {
+          showStatus();
+          return;
+        }
         setState(() {
           pending = null;
           failure = error;
         });
       }
+    } finally {
+      deadline?.cancel();
     }
   }
 
@@ -106,16 +143,27 @@ class _PaymentState extends ConsumerState<_Payment> {
   Widget build(BuildContext context) {
     const settings = WalletConfig.fromEnvironment();
     final wallet = Platform.isIOS ? Wallet.apple : Wallet.google;
-    return PaymentMethodSheet(
-      order: widget.order,
-      sending: pending != null,
-      error: failure,
-      onSimulate: simulate,
-      onStatus: () =>
-          context.canPop() ? context.pop() : context.goNamed('history'),
-      walletPreview: settings.canPreview(wallet)
-          ? const _WalletPreview()
-          : null,
+    return PopScope<bool>(
+      canPop: pending == null,
+      child: statusResult != null
+          ? Center(
+              child: TextButton(
+                onPressed: () => showStatus(accepted: statusResult!),
+                child: Text(AppLocalizations.of(context).orderStatus),
+              ),
+            )
+          : PaymentMethodSheet(
+              order: widget.order,
+              sending: pending != null,
+              error: failure,
+              onSimulate: simulate,
+              onStatus: () {
+                if (pending == null) showStatus();
+              },
+              walletPreview: settings.canPreview(wallet)
+                  ? const _WalletPreview()
+                  : null,
+            ),
     );
   }
 }
