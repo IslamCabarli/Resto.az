@@ -17,9 +17,9 @@ class BoardController extends ChangeNotifier {
   final _tickets = <int, CustomerOrder>{};
   final _closed = <int>{};
   final _updates = <int, CancelToken>{};
+  final _uncertain = <int>{};
   CancelToken? _request, _channel;
   Timer? _timer;
-  int _revision = 0;
   Timer? _reconnect;
   bool loaded = false,
       live = false,
@@ -27,7 +27,7 @@ class BoardController extends ChangeNotifier {
       actionFailed = false;
   int? accessError;
 
-  bool busy(int id) => _updates.containsKey(id);
+  bool busy(int id) => _updates.containsKey(id) || _uncertain.contains(id);
   bool get active => _timer != null;
   List<CustomerOrder> lane(Lane lane) =>
       _tickets.values.where((o) => o.lane == lane).toList()..sort((a, b) {
@@ -54,6 +54,7 @@ class BoardController extends ChangeNotifier {
       c.cancel();
     }
     _updates.clear();
+    _uncertain.clear();
     // Never re-display staff data after backgrounding until access is checked.
     _tickets.clear();
     loaded = false;
@@ -100,19 +101,23 @@ class BoardController extends ChangeNotifier {
     if (!active || _request != null) return;
     final request = CancelToken();
     _request = request;
-    final revision = _revision;
+    final before = Map.of(_tickets);
+    final reconciling = Set.of(_uncertain);
     try {
       final data = await orders.list(venue, request);
       if (request.isCancelled) return;
-      if (revision == _revision) {
-        final ids = data.map((o) => o.id).toSet();
-        _tickets.removeWhere((id, _) => !ids.contains(id));
-        for (final order in data) {
-          _merge(order, announce: loaded);
-        }
-        loaded = true;
-        refreshFailed = false;
+      // Reconcile each immutable ticket independently. An older list cannot
+      // remove an arrival or advancement during the GET. _merge rejects
+      // regressions, so unrelated socket traffic never starves REST updates.
+      final ids = data.map((o) => o.id).toSet();
+      _tickets.removeWhere(
+        (id, ticket) => !ids.contains(id) && identical(before[id], ticket),
+      );
+      for (final order in data) {
+        _merge(order, announce: loaded);
       }
+      loaded = true;
+      refreshFailed = false;
       if (_channel == null && _reconnect == null) {
         unawaited(_connect());
       }
@@ -122,6 +127,10 @@ class BoardController extends ChangeNotifier {
     } finally {
       if (identical(_request, request)) {
         _request = null;
+        // A failed GET already locks the whole board via refreshFailed.
+        // Only PATCH failures newer than this GET need a follow-up read.
+        _uncertain.removeAll(reconciling);
+        if (_uncertain.isNotEmpty) unawaited(refresh());
         notifyListeners();
       }
     }
@@ -142,7 +151,6 @@ class BoardController extends ChangeNotifier {
         },
         (order) {
           if (token.isCancelled) return;
-          _revision++;
           _merge(order, announce: true);
           notifyListeners();
         },
@@ -179,12 +187,12 @@ class BoardController extends ChangeNotifier {
     try {
       final result = await orders.advance(current, token);
       if (token.isCancelled) return;
-      _revision++;
       _merge(result, announce: false);
     } catch (error) {
       if (token.isCancelled || denyAccess(error)) return;
       actionFailed = true;
-      refresh();
+      _uncertain.add(current.id);
+      unawaited(refresh());
     } finally {
       if (identical(_updates[current.id], token)) {
         _updates.remove(current.id);
