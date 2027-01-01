@@ -414,3 +414,8 @@
 - Nə edildi: Yalnız dörd paket yeniləndi: egulias/email-validator 4.0.7, league/commonmark 2.12.2, nette/utils 4.1.7, predis/predis 3.9.0. Audit və CI qaydaları dəyişmədi.
 - Necə yoxlandı: Composer validate --strict, keşsiz audit (installed, locked, no-dev): 5 xəbərdarlıqdan 0-a; PHP 8.4.28-də 940 test/13098 təsdiq, Pint, ayrıca PostgreSQL/PostGIS-də 20 miqrasiya, health 200 və Redis yoxlaması keçdi. Flutter 269+37+11, Node 26, Python 6 keçdi.
 - Sərhəd: Dörd paket PHP 8.3-ü dəstəkləyir, amma mövcud 16 Symfony paketi PHP ≥8.4.1 tələb edir. PHP 8.3 runtime və VPS-də yerləşdirmə yoxlanmadı.
+
+## 2027-01-01 — Customer: keep order actions usable during polling
+- Nə edildi: Adi 5 saniyəlik status yoxlaması zamanı ödəniş ekranını seçmək və ləğv sorğusunu açmaq olur. Təsdiq serveri gözləyir; məbləğ, masa və ya status dəyişsə ödəniş ekranı avtomatik açılmır.
+- Necə yoxlandı: Köhnə kodda gecikən GET zamanı hər iki düymənin deaktivliyi təkrarlandı. 12 yeni sınaq daxil olmaqla Flutter 281+37+11, üç analiz, Node 26, Python 6, i18n, release statik yoxlaması və git diff --check keçdi.
+- Sərhəd: Yalnız müştəri tətbiqi; maliyyə əməliyyatını avtomatik göndərmir. Ləğvin son təsdiqi, sessiya bərpası və qeyri-müəyyən nəticələr üçün bloklama saxlanıldı. Fiziki cihazda yeni versiya və real ödəniş yoxlanmadı.

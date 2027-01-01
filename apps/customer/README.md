@@ -250,7 +250,12 @@ prompted. Review the notes and estimated amounts; optionally select one active
 coupon. After confirmation the receipt shows the server's frozen prices and
 final total. A created order is **not paid**. The app checks its status every
 five seconds while active, skipping slow requests and stopping at a terminal
-status. An uncertain submission is never retried automatically: check with the
+status. During an ordinary background check, you can open the cancellation
+prompt, but final confirmation waits for the server. Tapping Pay waits for
+the current check and opens only the payment sheet if the same order is still
+unpaid with the same table and total. It never submits a payment automatically.
+A failed check, leaving the screen or pausing discards the pending choice.
+An uncertain submission is never retried automatically: check with the
 restaurant before submitting again. See [Android evidence](verification/t12-checkout.md).
 
 ## T13 — Profile, history and reviews

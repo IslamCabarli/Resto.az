@@ -83,6 +83,10 @@ class _OrderTracker extends ConsumerStatefulWidget {
 
 enum _Cancellation { idle, confirming, sending, blocked, unknown }
 
+// Only an ordinary timer tick may accept a choice while reading. Resume,
+// payment reconciliation, cancellation and retries remain blocking.
+enum _ReadMode { blocking, background, waitingForPaymentSheet }
+
 class _OrderTrackerState extends ConsumerState<_OrderTracker>
     with WidgetsBindingObserver {
   CustomerOrder? order;
@@ -91,6 +95,7 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
   CancelToken? pending;
   bool foreground = true;
   bool paying = false;
+  _ReadMode readMode = _ReadMode.blocking;
   int confirmationsLeft = 0;
   _Cancellation cancellation = _Cancellation.idle;
 
@@ -105,16 +110,30 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
       issue == null &&
       order?.status == OrderStatus.created;
 
+  bool get canChoose =>
+      cancellation != _Cancellation.confirming &&
+      (canAct || readMode == _ReadMode.background);
+
   void beginCancellation() {
-    if (!ownsOrder || !canAct || cancellation == _Cancellation.blocked) return;
+    if (!ownsOrder || !canChoose || cancellation == _Cancellation.blocked) {
+      return;
+    }
     setState(() => cancellation = _Cancellation.confirming);
   }
 
-  Future<void> pay(CustomerOrder current) async {
+  Future<void> pay(CustomerOrder displayed) async {
+    final current = order;
     if (!ownsOrder ||
-        !canAct ||
-        current != order ||
-        cancellation == _Cancellation.confirming) {
+        !canChoose ||
+        current == null ||
+        current.id != displayed.id ||
+        current.createdAt != displayed.createdAt ||
+        current.totalMinor != displayed.totalMinor ||
+        current.table != displayed.table) {
+      return;
+    }
+    if (readMode == _ReadMode.background) {
+      setState(() => readMode = _ReadMode.waitingForPaymentSheet);
       return;
     }
     setState(() => paying = true);
@@ -157,7 +176,10 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
       timer = null;
     } else {
       // Keep the five-second cadence; skip ticks during slow requests.
-      timer ??= Timer.periodic(const Duration(seconds: 5), (_) => fetch());
+      timer ??= Timer.periodic(
+        const Duration(seconds: 5),
+        (_) => _request(periodic: true),
+      );
     }
   }
 
@@ -166,6 +188,7 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
     timer = null;
     pending?.cancel();
     pending = null;
+    readMode = _ReadMode.blocking;
   }
 
   @override
@@ -202,13 +225,20 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
       identical(request, pending) &&
       !request.isCancelled;
 
-  Future<void> _request({bool submitCancel = false}) async {
+  Future<void> _request({
+    bool submitCancel = false,
+    bool periodic = false,
+  }) async {
     if (!ownsOrder || pending != null || !foreground || paying) return;
     if (submitCancel && (!canAct || cancellation != _Cancellation.confirming)) {
       return;
     }
     final request = CancelToken();
+    CustomerOrder? paymentChoice;
     setState(() {
+      if (periodic && canAct && cancellation == _Cancellation.idle) {
+        readMode = _ReadMode.background;
+      }
       pending = request;
       if (submitCancel) cancellation = _Cancellation.sending;
     });
@@ -229,6 +259,11 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
         unawaited(
           ref.read(paymentRepositoryProvider).forget(widget.owner, latest.id),
         );
+      }
+      // Remember only the displayed receipt, never a financial operation.
+      // After the read, pay() rechecks ownership, status, table and amount.
+      if (readMode == _ReadMode.waitingForPaymentSheet) {
+        paymentChoice = order;
       }
       setState(() {
         if (confirmationsLeft > 0) confirmationsLeft--;
@@ -260,8 +295,14 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
     } finally {
       if (_active(request)) {
         pending = null;
+        readMode = _ReadMode.blocking;
         schedule();
       }
+    }
+    if (paymentChoice != null &&
+        mounted &&
+        ModalRoute.of(context)?.isCurrent == true) {
+      await pay(paymentChoice);
     }
     // Never replay a POST. Only a fresh detail response can unlock actions.
     if (reconcile) await fetch();
@@ -325,6 +366,10 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
                   !paying)
                 if (confirmationsLeft > 0)
                   Text(l.paymentPending, key: const ValueKey('payment-pending'))
+                else if (readMode == _ReadMode.waitingForPaymentSheet)
+                  const LinearProgressIndicator(
+                    key: ValueKey('waiting-for-order'),
+                  )
                 else if (cancellation == _Cancellation.sending)
                   const LinearProgressIndicator()
                 else if (cancellation == _Cancellation.confirming) ...[
@@ -347,13 +392,13 @@ class _OrderTrackerState extends ConsumerState<_OrderTracker>
                 ] else ...[
                   FilledButton(
                     key: const ValueKey('pay-order'),
-                    onPressed: canAct ? () => pay(current) : null,
+                    onPressed: canChoose ? () => pay(current) : null,
                     child: Text(l.payment),
                   ),
                   if (cancellation != _Cancellation.blocked)
                     TextButton(
                       key: const ValueKey('cancel-order'),
-                      onPressed: canAct ? beginCancellation : null,
+                      onPressed: canChoose ? beginCancellation : null,
                       child: Text(l.cancelOrder),
                     ),
                 ],
