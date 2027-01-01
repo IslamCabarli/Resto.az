@@ -14,6 +14,21 @@ php artisan pilot:demo
 - Nəticə restoran nömrəsi və `storage/app/restaurant-print/` altında yeni şəxsi PDF yoludur. Faylı yalnız səlahiyyətli şəxsə verin. Repozitoriyaya, PR-a, ictimai linkə, loga və ya ümumi diskə qoymayın. QR host dəyişəndə köhnə kartları yığın və yenidən çap edin.
 - Təkrar icra uyğun məlumatı və tokenləri saxlayır, yeni PDF yaradır. Uyğunsuz qeydləri əvəz etmir. PDF yazılması məlumatların yaradılmasından sonrakı addımdır: ixrac alınmasa ayarları və qovluq icazələrini düzəldib yenidən işlədin. Endirimlər ilk yaradılmadan təxminən 30 gün sonra bitir. Köhnə məlumatı silməyin və tarixi dəyişməyin; yeni, ayrıca sınaq bazası hazırlayın.
 
+## Qapalı staging: mətbəx əməkdaşı
+
+Yalnız səlahiyyətli operator, etibarlı interaktiv terminal və **ayrıca ayrılmış sintetik nömrə**. Telegram test qrupu və `SMS_ALLOWLIST` məhdudlaşdırılmalı, hər iki API nüsxəsində eyni olmalıdır. `APP_ENV=staging`, `PAYMENT_DRIVER=fake`, `SMS_DRIVER=telegram` tələb olunur. Nömrəni arqumentə, əmr tarixçəsinə, biletlərə və ya jurnala yazmayın. Əmrlər SMS və OTP göndərmir.
+
+```sh
+# API konteynerinin daxilində. 1-i təsdiqlənən aktiv restoranın ID-si ilə əvəz edin.
+php artisan pilot:kitchen 1
+# Yalnız əvvəlcədən təsdiqlənmiş YENİ işçi, etibarlı backup və ayrıca icazə ilə:
+php artisan pilot:kitchen 1 --create
+```
+
+Birinci əmr yalnız təyinatı yoxlayır. Nömrəni gizli sorğuda tam `+994…` formatında daxil edin. Yaradılma əmri nömrə artıq istifadədədirsə (hətta `guest` + `kitchen` uyğunsuzluğunda), aktiv OTP varsa və ya təsdiq verilməyibsə imtina edir. O, yeni `staff` istifadəçisini, onun restoranını və yeganə `kitchen` üzvlüyünü bir tranzaksiyada yazıb yenidən yoxlayır. Mövcud hesabı dəyişmir. `User::create` ilə `role` və `restaurant_id` toplu təyinatına güvənməyin: bu sahələr `Fillable` siyahısında deyil. İcazələri zəiflətməyin, uyğunsuzluğu ayrıca araşdırın.
+
+Yoxlamanı təkrar edin. Tətbiqdə həmin test hesabının öz OTP-si ilə daxil olub canlı sifarişin görünməsi və status dəyişikliklərini ayrıca sınayın. Uğurlu konsol yoxlaması telefonda giriş və ya canlı bildiriş sübutu deyil.
+
 ## Mühasibat CSV-si
 
 ```sh

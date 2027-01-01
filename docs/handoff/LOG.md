@@ -414,3 +414,8 @@
 - Nə edildi: Yalnız dörd paket yeniləndi: egulias/email-validator 4.0.7, league/commonmark 2.12.2, nette/utils 4.1.7, predis/predis 3.9.0. Audit və CI qaydaları dəyişmədi.
 - Necə yoxlandı: Composer validate --strict, keşsiz audit (installed, locked, no-dev): 5 xəbərdarlıqdan 0-a; PHP 8.4.28-də 940 test/13098 təsdiq, Pint, ayrıca PostgreSQL/PostGIS-də 20 miqrasiya, health 200 və Redis yoxlaması keçdi. Flutter 269+37+11, Node 26, Python 6 keçdi.
 - Sərhəd: Dörd paket PHP 8.3-ü dəstəkləyir, amma mövcud 16 Symfony paketi PHP ≥8.4.1 tələb edir. PHP 8.3 runtime və VPS-də yerləşdirmə yoxlanmadı.
+
+## 2027-01-01 — Pilot: verify or provision a new synthetic kitchen identity
+- Nə edildi: pilot:kitchen mövcud təyinatı yoxlayır; yalnız --create və ayrıca təsdiqlə yeni test hesabı, staff təyinatı və kitchen üzvlüyünü bir tranzaksiyada yaradır. Nömrə gizli soruşulur; təlimat PILOT.md-dədir.
+- Necə yoxlandı: 7 yeni test/124 təsdiq, ümumi 947/13222; ayrıca PostgreSQL/Redis mühitində 20 miqrasiya və 6 CLI ssenarisi. Pint 222 fayl, Composer strict və iki keşsiz audit, Node 26, Python 6, statik release və i18n yoxlamaları keçdi.
+- Sərhəd: Yalnız məhdud Telegram staging və saxta ödəniş. Mövcud qonaq hesabını dəyişmir, sessiya yaratmır. VPS-ə yerləşdirmə, telefonla OTP və canlı sifariş bu PR-da yoxlanmadı.
