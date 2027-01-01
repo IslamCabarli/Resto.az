@@ -16,7 +16,7 @@ class AttemptController extends Notifier<CheckoutAttempt?> {
   @override
   CheckoutAttempt? build() {
     ref.watch(sessionProvider.select((s) => s.asData?.value?.id));
-    ref.watch(cartProvider);
+    ref.watch(cartProvider.select((cart) => cart.checkoutRevision));
     return null;
   }
 

@@ -49,7 +49,7 @@ class OrderRepository {
               {
                 'menu_item_id': line.item.id,
                 'quantity': line.quantity,
-                if (line.note.trim().isNotEmpty) 'note': line.note.trim(),
+                if (line.orderNote.isNotEmpty) 'note': line.orderNote,
               },
           ],
           'coupon_id': ?couponId,

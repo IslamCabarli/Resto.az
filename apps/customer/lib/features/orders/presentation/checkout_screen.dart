@@ -20,11 +20,14 @@ final checkoutCouponsProvider = FutureProvider.autoDispose
       return ref.watch(orderRepositoryProvider).coupons(cancel);
     }, retry: (_, _) => null);
 
-class CheckoutScreen extends StatelessWidget {
+class CheckoutScreen extends ConsumerWidget {
   const CheckoutScreen({super.key});
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final revision = ref.watch(
+      cartProvider.select((cart) => cart.checkoutRevision),
+    );
     return Scaffold(
       appBar: AppBar(
         title: Text(l.checkout),
@@ -38,7 +41,7 @@ class CheckoutScreen extends StatelessWidget {
       body: SafeArea(
         child: SignedInOrder(
           checkout: true,
-          builder: (id) => _CheckoutForm(id),
+          builder: (id) => _CheckoutForm(id, key: ObjectKey(revision)),
         ),
       ),
     );
@@ -46,7 +49,7 @@ class CheckoutScreen extends StatelessWidget {
 }
 
 class _CheckoutForm extends ConsumerStatefulWidget {
-  const _CheckoutForm(this.userId);
+  const _CheckoutForm(this.userId, {super.key});
   final int userId;
   @override
   ConsumerState<_CheckoutForm> createState() => _CheckoutFormState();
@@ -56,6 +59,11 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
   int? selectedId;
   bool busy = false;
   AppError? issue;
+
+  // A QR link can replace the cart before this route has been disposed.
+  bool isCurrent(CheckoutAttempt attempt) =>
+      ref.read(sessionProvider).asData?.value?.id == widget.userId &&
+      ref.read(checkoutAttemptProvider) == attempt;
 
   Future<void> submit(Cart cart, Coupon? selected) async {
     if (busy ||
@@ -83,20 +91,16 @@ class _CheckoutFormState extends ConsumerState<_CheckoutForm> {
       final order = await ref
           .read(orderRepositoryProvider)
           .create(cart, attempt.coupon?.id, attemptKey: attempt.key);
-      if (!mounted ||
-          ref.read(sessionProvider).asData?.value?.id != widget.userId) {
-        return;
-      }
-      if (identical(cart, ref.read(cartProvider))) {
-        ref.read(cartProvider.notifier).clear();
-      }
+      if (!mounted || !isCurrent(attempt)) return;
+      ref.read(cartProvider.notifier).clear();
+      if (ModalRoute.of(context)?.isCurrent != true) return;
       context.goNamed(
         'order',
         pathParameters: {'id': order.id.toString()},
         extra: (owner: widget.userId, order: order),
       );
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted || !isCurrent(attempt)) return;
       final failure = error is AppError ? error : const AppError('unexpected');
       // A retry may hit a rate limit even though the first call committed.
       if (failure.status == 422 ||

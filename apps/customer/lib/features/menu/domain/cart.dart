@@ -6,13 +6,27 @@ class CartLine {
   final int quantity;
   final String note;
   int get totalMinor => item.unitMinor * quantity;
+  String get orderNote => note.trim();
 }
 
 /// In-memory preview only. Server prices are authoritative at checkout.
 class Cart {
-  const Cart.empty() : restaurantId = null, table = null, lines = const {};
-  Cart._(this.restaurantId, this.table, Map<int, CartLine> values)
-    : lines = Map.unmodifiable(values);
+  const Cart.empty()
+    : restaurantId = null,
+      table = null,
+      lines = const {},
+      checkoutRevision = const Object();
+  Cart._(
+    this.restaurantId,
+    this.table,
+    Map<int, CartLine> values, {
+    Object? revision,
+  }) : lines = Map.unmodifiable(values),
+       checkoutRevision = revision ?? Object();
+
+  // In memory only. A meaningful edit starts a new checkout, even if later
+  // undone. Display-only changes never invalidate a possibly committed POST.
+  final Object checkoutRevision;
   final int? restaurantId;
   final MenuTable? table;
   final Map<int, CartLine> lines;
@@ -58,7 +72,13 @@ class Cart {
         !accepts(target.restaurantId, target)) {
       return this;
     }
-    return Cart._(restaurantId, target, lines);
+    if (target == table) return this;
+    return Cart._(
+      restaurantId,
+      target,
+      lines,
+      revision: table?.id == target.id ? checkoutRevision : null,
+    );
   }
 
   Cart decrement(int id) {
@@ -77,10 +97,11 @@ class Cart {
 
   Cart withNote(int id, String note) {
     final line = lines[id];
-    if (line == null) return this;
+    if (line == null || line.note == note) return this;
+    final updated = CartLine(line.item, line.quantity, note);
     return Cart._(restaurantId, table, {
       ...lines,
-      id: CartLine(line.item, line.quantity, note),
-    });
+      id: updated,
+    }, revision: updated.orderNote == line.orderNote ? checkoutRevision : null);
   }
 }

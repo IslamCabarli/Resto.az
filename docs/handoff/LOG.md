@@ -414,3 +414,8 @@
 - Nə edildi: Yalnız dörd paket yeniləndi: egulias/email-validator 4.0.7, league/commonmark 2.12.2, nette/utils 4.1.7, predis/predis 3.9.0. Audit və CI qaydaları dəyişmədi.
 - Necə yoxlandı: Composer validate --strict, keşsiz audit (installed, locked, no-dev): 5 xəbərdarlıqdan 0-a; PHP 8.4.28-də 940 test/13098 təsdiq, Pint, ayrıca PostgreSQL/PostGIS-də 20 miqrasiya, health 200 və Redis yoxlaması keçdi. Flutter 269+37+11, Node 26, Python 6 keçdi.
 - Sərhəd: Dörd paket PHP 8.3-ü dəstəkləyir, amma mövcud 16 Symfony paketi PHP ≥8.4.1 tələb edir. PHP 8.3 runtime və VPS-də yerləşdirmə yoxlanmadı.
+
+## 2027-01-01 — Customer: preserve checkout identity through QR rescans
+- Nə edildi: Eyni masa QR-ı, masa nömrəsinin dəyişməsi (eyni ID) və qeydin kənar boşluqları sifarişin təkrar açarını və kuponunu artıq sıfırlamır. Köhnə cavab yeni səbətə, hesaba və aktiv menyuya təsir etmir.
+- Necə yoxlandı: Əvvəl 5 xəta təkrarlandı (3 itmiş cavab, restoran dəyişdikdən sonra gecikən 201 və 422). 9 yeni sınaqla 109 hədəfli və 278 ümumi müştəri testi, analiz, format, Node 26, Python 6, i18n və statik buraxılış yoxlamaları keçdi.
+- Sərhəd: Yalnız yaddaşdakı cari səbət və hesab; həqiqi redaktə yeni cəhddir. Serverdə əvvəlki sifariş ləğv edilmir. Fiziki QR, canlı sifariş və proses bağlandıqdan sonra bərpa yoxlanmadı.
