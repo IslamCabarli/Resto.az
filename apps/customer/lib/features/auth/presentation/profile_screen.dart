@@ -158,7 +158,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           await ref.read(sessionProvider.notifier).logout();
                           if (context.mounted) context.goNamed('restaurants');
                         } catch (error) {
-                          if (context.mounted) {
+                          // Cleanup failures already have an inline retry.
+                          if (context.mounted &&
+                              !identical(
+                                ref.read(sessionProvider).error,
+                                error,
+                              )) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(content: Text(errorMessage(l, error))),
                             );

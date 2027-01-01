@@ -130,7 +130,9 @@ a transient network/server failure preserves it and allows retry. Logout calls
 the server FIRST and deletes the secure local token only after success, or after
 401 confirms it is already invalid. Network/5xx failures retain the session/token
 and show the existing localized error, never a false successful logout. Secure
-deletion failure is surfaced and is retryable, including a subsequent server 401.
+deletion failure after 204/401 never leaves a signed-in profile or kitchen board
+visible. The inline retry repeats local cleanup without restoring the rejected
+token; repeating logout also handles a subsequent server 401.
 Restoration, acceptance and the whole revoke/delete operation are serialized;
 a delayed logout cannot send or delete a later login's token. Android backup is
 disabled to avoid restoring encrypted preferences without their keys. No token,

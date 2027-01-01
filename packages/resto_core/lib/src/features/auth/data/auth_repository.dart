@@ -60,6 +60,6 @@ class ApiAuthRepository implements AuthRepository {
 
   @override
   Future<void> logout() async {
-    await api.request('auth/logout', method: 'POST');
+    await api.request('auth/logout', method: 'POST', expectedStatus: 204);
   }
 }

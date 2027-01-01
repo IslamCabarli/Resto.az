@@ -11,6 +11,12 @@ final sessionProvider = AsyncNotifierProvider<SessionController, AuthUser?>(
   retry: (_, _) => null,
 );
 
+// Distinguish a revoked token from a storage read failure: retry must
+// finish local cleanup, not attempt to restore the rejected credential.
+class _CleanupPending extends AppError {
+  const _CleanupPending() : super('storage');
+}
+
 class SessionController extends AsyncNotifier<AuthUser?> {
   Future<void> _tail = Future<void>.value();
   Future<void>? _logoutFuture;
@@ -31,17 +37,19 @@ class SessionController extends AsyncNotifier<AuthUser?> {
     try {
       return await ref.read(authRepositoryProvider).me();
     } on AppError catch (error) {
-      if (error.status == 401) {
-        try {
-          await storage.delete(StorageKeys.token);
-        } catch (_) {
-          throw const AppError('storage');
-        }
-        return null;
-      }
+      if (error.status == 401) return _removeRevokedToken(storage);
       // A network/server failure must not erase the saved session.
       rethrow;
     }
+  }
+
+  Future<AuthUser?> _removeRevokedToken(AppStorage storage) async {
+    try {
+      await storage.delete(StorageKeys.token);
+    } catch (_) {
+      throw const _CleanupPending();
+    }
+    return null;
   }
 
   // Serialize restoration, acceptance and the ENTIRE revoke/delete operation.
@@ -84,8 +92,11 @@ class SessionController extends AsyncNotifier<AuthUser?> {
       });
 
   Future<void> retry() => _serialize(() async {
+    final cleanup = state.error is _CleanupPending;
     state = const AsyncLoading();
-    final result = await AsyncValue.guard(_restore);
+    final result = await AsyncValue.guard(
+      cleanup ? () => _removeRevokedToken(ref.read(storageProvider)) : _restore,
+    );
     if (ref.mounted) state = result;
   });
 
@@ -128,7 +139,8 @@ class SessionController extends AsyncNotifier<AuthUser?> {
       } catch (_) {
         throw const AppError('storage');
       }
-      if (token != null && token.isNotEmpty) {
+      final hasToken = token != null && token.isNotEmpty;
+      if (hasToken) {
         try {
           // No body. Revoke on the server BEFORE deleting the local credential.
           await ref.read(authRepositoryProvider).logout();
@@ -137,15 +149,18 @@ class SessionController extends AsyncNotifier<AuthUser?> {
           // any other failure) must leave both token and current state intact.
           if (error.status != 401) rethrow;
         }
+      }
+      // Publish sign-out before awaiting storage so private views and their
+      // owner-scoped state are cleared even if deletion stalls or fails.
+      if (ref.mounted) state = const AsyncData(null);
+      if (hasToken) {
         try {
-          await storage.delete(StorageKeys.token);
-        } catch (_) {
-          // Retain the session presentation and allow retry: the next revoke
-          // may return 401, after which secure deletion is attempted again.
-          throw const AppError('storage');
+          await _removeRevokedToken(storage);
+        } on _CleanupPending catch (error, stack) {
+          if (ref.mounted) state = AsyncError(error, stack);
+          rethrow;
         }
       }
-      if (ref.mounted) state = const AsyncData(null);
     }).whenComplete(() => _logoutFuture = null);
   }
 }
