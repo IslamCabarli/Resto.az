@@ -5,6 +5,16 @@ import 'package:resto_core/resto_core.dart';
 import '../data/restaurant_repository.dart';
 import '../domain/restaurant_filters.dart';
 
+// A failed logout retains the same owner. A restore retry, however, can
+// pass through loading before resolving to a different account or guest.
+bool leftDiscoveryOwner(
+  AsyncValue<AuthUser?>? before,
+  AsyncValue<AuthUser?> after,
+) {
+  final owner = before?.asData?.value?.id;
+  return owner != null && after.asData?.value?.id != owner;
+}
+
 class FiltersController extends Notifier<RestaurantFilters> {
   @override
   RestaurantFilters build() => const RestaurantFilters();

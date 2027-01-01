@@ -31,6 +31,27 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
   int _locationRequest = 0;
   int _sortRevision = 0;
   LocationIssue? _locationIssue;
+  int _ownerRevision = 0;
+  ModalRoute<dynamic>? _filterRoute;
+
+  @override
+  void initState() {
+    super.initState();
+    ref.listenManual(sessionProvider, (before, after) {
+      if (!leftDiscoveryOwner(before, after)) return;
+      _ownerRevision++;
+      _debounce?.cancel();
+      _query.clear();
+      _locationRequest++;
+      _locating = false;
+      _locationIssue = null;
+      // Dismiss only our own sheet, never an unrelated covering route.
+      final sheet = _filterRoute;
+      if (sheet != null && sheet.isActive) sheet.navigator?.removeRoute(sheet);
+      setState(() {});
+    });
+  }
+
   @override
   void dispose() {
     _locationRequest++;
@@ -70,16 +91,31 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
         .expand((restaurant) => restaurant.cuisines)
         .where((code) => code.trim().isNotEmpty)
         .toSet();
+    final revision = _ownerRevision;
+    final filters = ref.read(restaurantFiltersProvider);
     final result = await showModalBottomSheet<RestaurantFilterSelection>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => RestaurantFiltersSheet(
-        filters: ref.read(restaurantFiltersProvider),
-        cuisineCodes: cuisines ?? const {},
-      ),
+      builder: (sheetContext) {
+        final route = ModalRoute.of(sheetContext);
+        if (!mounted || revision != _ownerRevision) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (route != null && route.isActive) {
+              route.navigator?.removeRoute(route);
+            }
+          });
+          return const SizedBox.shrink();
+        }
+        _filterRoute = route;
+        return RestaurantFiltersSheet(
+          filters: filters,
+          cuisineCodes: cuisines ?? const {},
+        );
+      },
     );
-    if (result != null && mounted) {
+    _filterRoute = null;
+    if (result != null && mounted && revision == _ownerRevision) {
       // Neither a pending search nor a completed location lookup belongs to
       // the sheet snapshot. Merge only the fields the sheet actually edits.
       _debounce?.cancel();
@@ -223,6 +259,8 @@ class _RestaurantListScreenState extends ConsumerState<RestaurantListScreen> {
                       ),
                       const SizedBox(height: 16),
                       Row(
+                        // Recreate editing state (including undo history).
+                        key: ValueKey(_ownerRevision),
                         children: [
                           Expanded(
                             child: TextField(
