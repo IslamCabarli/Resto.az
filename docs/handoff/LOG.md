@@ -414,3 +414,8 @@
 - Nə edildi: Yalnız dörd paket yeniləndi: egulias/email-validator 4.0.7, league/commonmark 2.12.2, nette/utils 4.1.7, predis/predis 3.9.0. Audit və CI qaydaları dəyişmədi.
 - Necə yoxlandı: Composer validate --strict, keşsiz audit (installed, locked, no-dev): 5 xəbərdarlıqdan 0-a; PHP 8.4.28-də 940 test/13098 təsdiq, Pint, ayrıca PostgreSQL/PostGIS-də 20 miqrasiya, health 200 və Redis yoxlaması keçdi. Flutter 269+37+11, Node 26, Python 6 keçdi.
 - Sərhəd: Dörd paket PHP 8.3-ü dəstəkləyir, amma mövcud 16 Symfony paketi PHP ≥8.4.1 tələb edir. PHP 8.3 runtime və VPS-də yerləşdirmə yoxlanmadı.
+
+## 2027-01-01 — Kitchen: reconcile concurrent updates per ticket
+- Nə edildi: Canlı hadisə və ya uğurlu status dəyişikliyi artıq digər sifarişlərin REST cavabını itirmir. Nəticəsi qeyri-müəyyən PATCH-dən sonra həmin sifariş yenidən oxunana qədər təkrar əməliyyat bağlanır.
+- Necə yoxlandı: Əvvəl 8 sınaqdan 7-si xətanı təkrarladı. Düzəlişdən sonra 10 yeni sınaq daxil olmaqla 47 restoran testi, Flutter analiz, oflayn kilid, lokalizasiya və format yoxlamaları keçdi. Paralel GET/PATCH, gecikən cavab, təkrar hadisələr, imtina və bərpa sınaqdan keçirildi.
+- Sərhəd: Yalnız restoran tətbiqi, sintetik HTTP və hadisələr. Fiziki cihaz, canlı kanal və serverdə mətbəx hesabı yoxlanmadı. API, ödəniş, menyu və ekran quruluşu dəyişməyib.
