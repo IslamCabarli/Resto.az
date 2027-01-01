@@ -120,7 +120,10 @@ class ApiClient {
         cancelToken: cancelToken,
         options: Options(
           method: method,
-          followRedirects: method == 'DELETE' ? false : null,
+          // A redirected response cannot confirm a revocation or erasure.
+          followRedirects: path == 'auth/logout' || method == 'DELETE'
+              ? false
+              : null,
           headers: {
             'Idempotency-Key': ?idempotencyKey,
             if (ifMatchVersion != null) 'If-Match': '"$ifMatchVersion"',

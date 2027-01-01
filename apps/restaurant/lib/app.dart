@@ -34,7 +34,8 @@ class _Home extends ConsumerWidget {
       try {
         await action();
       } catch (error) {
-        if (context.mounted) {
+        if (context.mounted &&
+            !identical(ref.read(sessionProvider).error, error)) {
           ScaffoldMessenger.of(context)
               .showSnackBar(SnackBar(content: Text(safeError(l, error))));
         }

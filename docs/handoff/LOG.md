@@ -414,3 +414,8 @@
 - Nə edildi: Yalnız dörd paket yeniləndi: egulias/email-validator 4.0.7, league/commonmark 2.12.2, nette/utils 4.1.7, predis/predis 3.9.0. Audit və CI qaydaları dəyişmədi.
 - Necə yoxlandı: Composer validate --strict, keşsiz audit (installed, locked, no-dev): 5 xəbərdarlıqdan 0-a; PHP 8.4.28-də 940 test/13098 təsdiq, Pint, ayrıca PostgreSQL/PostGIS-də 20 miqrasiya, health 200 və Redis yoxlaması keçdi. Flutter 269+37+11, Node 26, Python 6 keçdi.
 - Sərhəd: Dörd paket PHP 8.3-ü dəstəkləyir, amma mövcud 16 Symfony paketi PHP ≥8.4.1 tələb edir. PHP 8.3 runtime və VPS-də yerləşdirmə yoxlanmadı.
+
+## 2027-01-01 — QA: ləğv edilmiş sessiyanın məxfi görünüşlərini bağla
+- Nə edildi: Logout 204/401 cavabından dərhal sonra profil və mətbəx bağlanır. Təhlükəsiz yaddaşdan silinmə alınmasa, xəta göstərilir və təkrar cəhd yalnız yerli silinməni tamamlayır.
+- Necə yoxlandı: Əvvəl 8 müştəri və 2 mətbəx yoxlaması uğursuz oldu. Düzəlişdən sonra offline Flutter analyze təmiz, customer 276, restaurant 40, resto_core 11 test keçdi.
+- Sərhəd: Şəbəkə, yaddaşdan oxuma və təsdiqlənməmiş çıxış xətalarında sessiya və yenidən çıxış imkanı saxlanır. Cihaz və canlı xidmət sınağı aparılmadı.

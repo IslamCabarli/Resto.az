@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:resto_core/resto_core.dart';
 
-import 'auth_test.dart' show FakeAuth;
+import 'auth_test.dart' show FakeAuth, user;
 import 'support/fakes.dart';
 import 'support/restaurant_fakes.dart';
 
@@ -59,15 +59,19 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
   });
-  for (final failure in ['network', 'server', 'storage']) {
+  for (final failure in ['network', 'server', 'storage', 'expired']) {
     testWidgets(
-      'Logout $failure stays signed in, shows localized error and permits retry',
+      'Logout $failure shows localized retry and hides only revoked profiles',
       (tester) async {
         final storage = MemoryStorage()
           ..values[StorageKeys.token] = 'saved-token';
         final repo = FakeAuth()..logoutGate = Completer<void>();
-        if (failure == 'storage') {
+        final revoked = failure == 'storage' || failure == 'expired';
+        if (revoked) {
           storage.failDeletes = true;
+          if (failure == 'expired') {
+            repo.logoutError = const AppError('unauthenticated', status: 401);
+          }
         } else {
           repo.logoutError = failure == 'network'
               ? const AppError('network')
@@ -102,11 +106,16 @@ void main() {
         );
         final message = switch (failure) {
           'network' => l.errorNetwork,
-          'storage' => l.errorStorage,
+          'storage' || 'expired' => l.errorStorage,
           _ => l.errorGeneric,
         };
         expect(find.text(message), findsOneWidget);
-        expect(find.text('Murad'), findsOneWidget);
+        expect(find.text('Murad'), revoked ? findsNothing : findsOneWidget);
+        expect(find.text(user.phone), revoked ? findsNothing : findsOneWidget);
+        expect(
+          find.byKey(const Key('history')),
+          revoked ? findsNothing : findsOneWidget,
+        );
         expect(storage.values[StorageKeys.token] == 'saved-token', isTrue);
         expect(
           tester

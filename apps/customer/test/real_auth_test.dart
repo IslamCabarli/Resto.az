@@ -54,6 +54,7 @@ void main() {
     await c.read(authRepositoryProvider).logout();
     final request = adapter.requests.single;
     expect(request.method, 'POST');
+    expect(request.followRedirects, isFalse);
     expect(
       request.uri.toString(),
       'http://main.example:8000/api/v1/auth/logout',
@@ -192,7 +193,7 @@ void main() {
     },
   );
 
-  for (final failure in ['network', '500', '503']) {
+  for (final failure in ['network', '200', '202', '403', '429', '500', '503']) {
     test(
       'Logout $failure retains current session and token, restart restores, retry revokes',
       () async {
@@ -250,7 +251,8 @@ void main() {
       c.read(sessionProvider.notifier).logout(),
       throwsA(isA<AppError>().having((e) => e.code, 'code', 'storage')),
     );
-    expect(c.read(sessionProvider).value?.id, user.id);
+    expect(c.read(sessionProvider).value, isNull);
+    expect(c.read(sessionProvider).hasError, isTrue);
     expect(storage.values[StorageKeys.token] == 'saved-token', isTrue);
     storage.failDeletes = false;
     await c.read(sessionProvider.notifier).logout();
@@ -258,6 +260,49 @@ void main() {
     expect(storage.deletes.length, 2);
     expect(storage.values.containsKey(StorageKeys.token), isFalse);
     expect(c.read(sessionProvider).value, isNull);
+  });
+
+  test('Logout 401 cleanup retry never restores the revoked user', () async {
+    final storage = MemoryStorage()..values[StorageKeys.token] = 'saved-token';
+    final repo = FakeAuth()
+      ..logoutError = const AppError('unauthenticated', status: 401);
+    final c = makeContainer(storage, repo);
+    addTearDown(c.dispose);
+    await c.read(sessionProvider.future);
+    final session = c.read(sessionProvider.notifier);
+    storage.failDeletes = true;
+    await expectLater(session.logout(), throwsA(isA<AppError>()));
+    expect(c.read(sessionProvider).value, isNull);
+    await session.retry();
+    expect(c.read(sessionProvider).hasError, isTrue);
+    expect(c.read(sessionProvider).value, isNull);
+    storage.failDeletes = false;
+    await session.retry();
+    expect(c.read(sessionProvider).requireValue, isNull);
+    expect(storage.values.containsKey(StorageKeys.token), isFalse);
+    expect(repo.meCalls, 1);
+    expect(repo.logouts, 1);
+  });
+
+  test('/me 401 with failed deletion retries only local cleanup', () async {
+    final storage = MemoryStorage()
+      ..values[StorageKeys.token] = 'saved-token'
+      ..failDeletes = true;
+    final repo = FakeAuth()
+      ..restoreError = const AppError('unauthenticated', status: 401);
+    final c = makeContainer(storage, repo);
+    addTearDown(c.dispose);
+    await expectLater(
+      c.read(sessionProvider.future),
+      throwsA(isA<AppError>().having((e) => e.code, 'code', 'storage')),
+    );
+    expect(c.read(sessionProvider).value, isNull);
+    repo.restoreError = null;
+    storage.failDeletes = false;
+    await c.read(sessionProvider.notifier).retry();
+    expect(c.read(sessionProvider).requireValue, isNull);
+    expect(storage.values.containsKey(StorageKeys.token), isFalse);
+    expect(repo.meCalls, 1);
   });
 
   test(
@@ -390,6 +435,7 @@ void main() {
     expect(storage.values[StorageKeys.token] == 'old-token', isTrue);
     response.complete((204, null));
     await storage.deleteStarted.future;
+    expect(c.read(sessionProvider).value, isNull);
     expect(storage.writeStarted.isCompleted, isFalse);
     expect(storage.values[StorageKeys.token] == 'old-token', isTrue);
     storage.deleteGate!.complete();

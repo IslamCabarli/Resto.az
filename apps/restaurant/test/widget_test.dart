@@ -39,11 +39,13 @@ CustomerOrder ticket(String status) =>
 
 class Storage implements AppStorage {
   String? token = 'fixture';
+  bool failDeletes = false;
   @override
   Future<String?> read(String key) async =>
       key == StorageKeys.token ? token : null;
   @override
   Future<void> delete(String key) async {
+    if (failDeletes) throw StateError('Simulated storage failure');
     token = null;
   }
 
@@ -56,6 +58,7 @@ class Storage implements AppStorage {
 class FakeHttp implements HttpClientAdapter {
   String role = 'staff';
   int status = 200;
+  int logoutStatus = 204;
   List<Map<String, dynamic>> rows = [row];
   final requests = <RequestOptions>[];
   Completer<void>? pause;
@@ -66,6 +69,9 @@ class FakeHttp implements HttpClientAdapter {
     Future<void>? cancel,
   ) async {
     requests.add(o);
+    if (o.path == 'auth/logout') {
+      return ResponseBody.fromString('', logoutStatus);
+    }
     if (o.path == 'staff/orders' && pause != null) await pause!.future;
     Object? body;
     if (o.path == 'me') {
@@ -483,6 +489,53 @@ void main() {
     expect(t.takeException(), isNull);
     await t.pumpWidget(const SizedBox());
   });
+  testWidgets('failed revocation keeps the kitchen and sign-out retry', (
+    t,
+  ) async {
+    final fake = FakeHttp()..logoutStatus = 503;
+    final c = await launch(t, fake);
+    final storage = c.read(storageProvider) as Storage;
+    await t.tap(find.byTooltip('Sign out'));
+    await t.pumpAndSettle();
+    expect(find.text('Could not complete the request.'), findsOneWidget);
+    expect(find.text('No onion'), findsOneWidget);
+    expect(storage.token != null, isTrue);
+    fake.logoutStatus = 204;
+    await t.tap(find.byTooltip('Sign out'));
+    await t.pumpAndSettle();
+    expect(storage.token, isNull);
+    expect(find.text('No onion'), findsNothing);
+    expect(find.byKey(const ValueKey('phone')), findsOneWidget);
+  });
+  for (final status in [204, 401]) {
+    testWidgets('logout $status hides kitchen on failed secure delete', (
+      t,
+    ) async {
+      final feed = Feed();
+      final fake = FakeHttp();
+      final c = await launch(t, fake, feed: feed);
+      final storage = c.read(storageProvider) as Storage;
+      storage.failDeletes = true;
+      fake.logoutStatus = status;
+      expect(find.text('No onion'), findsOneWidget);
+      await t.tap(find.byTooltip('Sign out'));
+      await t.pumpAndSettle();
+      expect(find.text('No onion'), findsNothing);
+      expect(c.read(sessionProvider).value, isNull);
+      expect(storage.token != null, isTrue);
+      final requests = fake.requests.length;
+      feed.send!(ticket('paid'));
+      await t.pump(const Duration(seconds: 35));
+      expect(fake.requests, hasLength(requests));
+      expect(find.text('No onion'), findsNothing);
+      storage.failDeletes = false;
+      await t.tap(find.textContaining('Try again'));
+      await t.pumpAndSettle();
+      expect(storage.token, isNull);
+      expect(find.byKey(const ValueKey('phone')), findsOneWidget);
+      expect(fake.requests, hasLength(requests));
+    });
+  }
   testWidgets('logout hides orders and stops old connection', (t) async {
     final feed = Feed();
     final fake = FakeHttp();
