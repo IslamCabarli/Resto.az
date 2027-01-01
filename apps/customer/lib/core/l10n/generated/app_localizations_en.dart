@@ -365,6 +365,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorValidation => 'Check the information you entered.';
 
   @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get termsOfUse => 'Terms of use';
+
+  @override
   String get phoneTitle => 'Your phone number';
 
   @override

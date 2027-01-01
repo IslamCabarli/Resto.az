@@ -10,7 +10,7 @@ Mənbə: hər iki tətbiqin `lib/core/l10n/arb/app_{az,en,ru}.arb` faylları. Ye
 
 ## Müştəri · `customer`
 
-**194 açar** · çatışmır: 0 · EN ilə eyni: 10 · uzunluq: 13
+**196 açar** · çatışmır: 0 · EN ilə eyni: 10 · uzunluq: 13
 
 | Açar | AZ | EN | RU | Yoxlama |
 |---|---|---|---|---|
@@ -150,6 +150,7 @@ Mənbə: hər iki tətbiqin `lib/core/l10n/arb/app_{az,en,ru}.arb` faylları. Ye
 | `pleaseWait` | Gözləyin… | Please wait… | Подождите… | — |
 | `previewNotice` | Yekun qiymət sifariş yaradılarkən hesablanır. | The final price is calculated when you place the order. | Итоговая сумма рассчитывается при оформлении заказа. | — |
 | `priceUnavailable` | Büdcə məlumatı yoxdur | Budget unavailable | Бюджет не указан | — |
+| `privacyPolicy` | Məxfilik siyasəti | Privacy policy | Политика конфиденциальности | — |
 | `profile` | Profil | Profile | Профиль | — |
 | `profileEdit` | Adı dəyiş | Edit name | Изменить имя | — |
 | `profileName` | Adınız | Your name | Ваше имя | — |
@@ -201,6 +202,7 @@ Mənbə: hər iki tətbiqin `lib/core/l10n/arb/app_{az,en,ru}.arb` faylları. Ye
 | `sortPriceDesc` | Bahadan ucuza | Price: high to low | Сначала дороже | — |
 | `sortRating` | Reytinqə görə | Top rated | По рейтингу | — |
 | `tableNumber` | Masa {number} | Table {number} | Столик {number} | — |
+| `termsOfUse` | İstifadə şərtləri | Terms of use | Условия использования | — |
 | `unboundCart` | Masa seçilməyib | No table selected | Столик не выбран | — |
 | `verifyCode` | Kodu təsdiqlə | Verify code | Подтвердить код | — |
 | `viewMenu` | Menyuya bax | View menu | Посмотреть меню | — |

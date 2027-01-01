@@ -5,6 +5,10 @@
 - [App icon](icon-512.png) · original forest, cream and apricot fork monogram. Native rasters plus the 512 px store master can be regenerated from the repository root with `uv run --no-project --with pillow python docs/release/render_icon.py` (developer tooling only).
 - [Listing drafts and nine screenshot links](listing.md) · [Privacy notice drafts and review gates](privacy.md). Review each language with the owner. The screenshots use local fictional data and do not show QR contents, credentials, phone numbers or real orders. Confirm store-specific requirements and capture new screenshots on approved final builds. No iOS screenshot is claimed.
 
+## In-app access to notices
+
+On the phone sign-in page and in Profile (guest and signed in), open both notices before release. The links target the HTTPS origin of API_BASE_URL, not a discovery override: /privacy and /terms with #az, #en or #ru. The app requests an external handler only on tap, without session headers or form data. HTTP-only local builds show the unavailable-link message instead. Verify each locale on both platforms and confirm public access, approved text and a separate working external account-deletion channel. Opening a page does not establish consent or legal approval.
+
 ## P12 · Customer release preflight (no signing)
 
 From the checkout root, with no RESTO_UPLOAD_PROPERTIES set and dependencies already resolved:

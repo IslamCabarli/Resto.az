@@ -410,6 +410,11 @@
 - Necə yoxlandı: Backend 927/13046, Pint, Composer validate/audit (installed + locked), stack, Flutter analyze və 269+37+11 test, Node 26, Python 6, i18n və release statik yoxlamaları keçdi. AZ/EN/RU, 200% mətn, iki tema; API 36 emulyatorunda 9 fərqli 1080×2160 kadr və RU gecə görünüşü yoxlandı.
 - Sərhəd: LOCAL sınaq bazası və qonaq səbəti; ödəniş, real cihaz, iOS build, imzalama və mağaza təsdiqi yoxdur. P20 cihaz qəbulunu Murad qeyd edəcək.
 
+## 2027-01-01 — Customer: public privacy and terms links
+- Nə edildi: Giriş və profil ekranlarına üç dildə məxfilik və istifadə şərtləri keçidləri əlavə olundu. Yalnız API-nin HTTPS ünvanı, sabit səhifə yolu və dil fraqmenti ötürülür.
+- Necə yoxlandı: 13 yeni sınaq (320 px/200%, AZ/EN/RU, qonaq və hesab, xəta və təkrar toxunuş) daxil olmaqla 282 müştəri testi, analiz, format, Node 26, Python 6, i18n və statik buraxılış yoxlaması keçdi. Staging-də hər iki səhifə HTTPS 200 və üç dil lövbəri qaytardı.
+- Sərhəd: Cihazda xarici brauzerə keçid yoxlanmadı. Hüquqi təsdiq, ictimai domen, ayrıca xarici hesab silmə kanalı və mağaza nəşri daxil deyil.
+
 ## 2027-01-01 — Pilot: resolve five Composer security advisories
 - Nə edildi: Yalnız dörd paket yeniləndi: egulias/email-validator 4.0.7, league/commonmark 2.12.2, nette/utils 4.1.7, predis/predis 3.9.0. Audit və CI qaydaları dəyişmədi.
 - Necə yoxlandı: Composer validate --strict, keşsiz audit (installed, locked, no-dev): 5 xəbərdarlıqdan 0-a; PHP 8.4.28-də 940 test/13098 təsdiq, Pint, ayrıca PostgreSQL/PostGIS-də 20 miqrasiya, health 200 və Redis yoxlaması keçdi. Flutter 269+37+11, Node 26, Python 6 keçdi.

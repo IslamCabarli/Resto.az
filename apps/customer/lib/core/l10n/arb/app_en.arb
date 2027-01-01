@@ -170,6 +170,8 @@
   "errorSession": "Your session expired. Please sign in again.",
   "errorRateLimit": "Too many attempts. Please try again later.",
   "errorValidation": "Check the information you entered.",
+  "privacyPolicy": "Privacy policy",
+  "termsOfUse": "Terms of use",
   "phoneTitle": "Your phone number",
   "phoneBody": "We will send you a verification code by SMS.",
   "phoneLabel": "Phone number",

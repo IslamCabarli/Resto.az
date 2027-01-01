@@ -366,6 +366,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errorValidation => 'Проверьте введённые данные.';
 
   @override
+  String get privacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get termsOfUse => 'Условия использования';
+
+  @override
   String get phoneTitle => 'Ваш номер телефона';
 
   @override
