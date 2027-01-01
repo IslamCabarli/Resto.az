@@ -1,4 +1,5 @@
 import 'package:customer/app.dart';
+import 'package:customer/core/l10n/generated/app_localizations.dart';
 import 'package:customer/features/restaurants/data/location_service.dart';
 import 'package:customer/features/restaurants/data/restaurant_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -103,6 +104,63 @@ void main() {
     await tester.pumpAndSettle();
     expect(repo.calls.last.filters.query, '');
   });
+  for (final invalid in ['-20', '1e2', '12 34', '1234567.899', ' 1234567.89']) {
+    testWidgets('pasting $invalid cannot silently apply a different budget', (
+      t,
+    ) async {
+      final repo = FakeRestaurants();
+      await mount(t, repo, locale: 'en');
+      await t.tap(find.byKey(const ValueKey('open-filters')));
+      await t.pumpAndSettle();
+      final field = find.byKey(const ValueKey('min-budget'));
+      await t.enterText(field, invalid);
+      await t.tap(find.byKey(const ValueKey('apply-filters')));
+      await t.pumpAndSettle();
+      expect(repo.calls, hasLength(1));
+      expect(find.text('Enter an amount, e.g. 20.50.'), findsOneWidget);
+      await t.enterText(field, '20.50');
+      await t.pumpAndSettle();
+      expect(find.text('Enter an amount, e.g. 20.50.'), findsNothing);
+      await t.tap(find.byKey(const ValueKey('apply-filters')));
+      await t.pumpAndSettle();
+      expect(repo.calls.last.filters.minMinor, 2050);
+    });
+  }
+
+  for (final locale in ['az', 'en', 'ru']) {
+    testWidgets(
+      'invalid maximum returns to view on a small screen in $locale',
+      (t) async {
+        t.view.physicalSize = const Size(320, 700);
+        t.view.devicePixelRatio = 1;
+        t.platformDispatcher.textScaleFactorTestValue = 2;
+        addTearDown(t.view.resetPhysicalSize);
+        addTearDown(t.view.resetDevicePixelRatio);
+        addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+        final repo = FakeRestaurants();
+        await mount(t, repo, locale: locale);
+        final open = find.byKey(const ValueKey('open-filters'));
+        await Scrollable.ensureVisible(t.element(open), alignment: 0.5);
+        await t.pumpAndSettle();
+        await t.tap(open.hitTestable());
+        await t.pumpAndSettle();
+        final field = find.byKey(const ValueKey('max-budget'));
+        final l = AppLocalizations.of(t.element(field));
+        await t.enterText(field, '2,333');
+        FocusManager.instance.primaryFocus?.unfocus();
+        await t.pumpAndSettle();
+        final apply = find.byKey(const ValueKey('apply-filters'));
+        await Scrollable.ensureVisible(t.element(apply), alignment: 0.5);
+        await t.pumpAndSettle();
+        await t.tap(apply.hitTestable());
+        await t.pumpAndSettle();
+        expect(repo.calls, hasLength(1));
+        expect(find.text(l.budgetInvalid).hitTestable(), findsOneWidget);
+        expect(t.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets(
     'Budget validation and chips send integer minor fields and reset page',
     (tester) async {
@@ -121,6 +179,8 @@ void main() {
       expect(repo.calls.length, 1);
       await tester.enterText(find.byKey(const ValueKey('min-budget')), '20,50');
       await tester.enterText(find.byKey(const ValueKey('max-budget')), '50');
+      await tester.pumpAndSettle();
+      expect(find.text('Minimum maksimumdan böyük ola bilməz.'), findsNothing);
       await tester.tap(find.widgetWithText(ChoiceChip, 'Azərbaycan'));
       await tester.tap(find.byType(SwitchListTile));
       await tester.tap(find.byKey(const ValueKey('apply-filters')));

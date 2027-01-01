@@ -41,6 +41,27 @@ Future<ProviderContainer> mountList(
   return c;
 }
 
+// The location indicator animates until the deferred GPS result. Pump the
+// route first, then its transition, and tap the actual visible popup label.
+Future<void> selectPrice(WidgetTester tester) async {
+  final dropdown = find.byType(DropdownButtonFormField<RestaurantSort>);
+  await tester.ensureVisible(dropdown);
+  await tester.pump(const Duration(milliseconds: 500));
+  await tester.tap(dropdown);
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
+  final l = AppLocalizations.of(tester.element(dropdown));
+  final label = find.text(l.sortPriceAsc).hitTestable();
+  expect(label, findsOneWidget);
+  await tester.tap(label);
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
+  expect(
+    tester.state<FormFieldState<RestaurantSort>>(dropdown).value,
+    RestaurantSort.priceAsc,
+  );
+}
+
 void main() {
   for (final editSort in [false, true]) {
     testWidgets(
@@ -63,18 +84,7 @@ void main() {
           '20,50',
         );
         if (editSort) {
-          final dropdown = find.byType(DropdownButtonFormField<RestaurantSort>);
-          await tester.ensureVisible(dropdown);
-          await tester.pump(const Duration(milliseconds: 500));
-          await tester.tap(dropdown);
-          await tester.pump(const Duration(milliseconds: 500));
-          final choice = find
-              .byKey(const ValueKey('sort-option-priceAsc'))
-              .last;
-          await tester.ensureVisible(choice);
-          await tester.pump(const Duration(milliseconds: 500));
-          await tester.tap(choice);
-          await tester.pump(const Duration(milliseconds: 500));
+          await selectPrice(tester);
         }
         location.result.complete(Coordinates(40.3777, 49.892));
         await tester.pumpAndSettle();
@@ -109,16 +119,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('open-filters')));
       await tester.pump(const Duration(milliseconds: 500));
-      final dropdown = find.byType(DropdownButtonFormField<RestaurantSort>);
-      await tester.ensureVisible(dropdown);
-      await tester.pump(const Duration(milliseconds: 500));
-      await tester.tap(dropdown);
-      await tester.pump(const Duration(milliseconds: 500));
-      final choice = find.byKey(const ValueKey('sort-option-priceAsc')).last;
-      await tester.ensureVisible(choice);
-      await tester.pump(const Duration(milliseconds: 500));
-      await tester.tap(choice);
-      await tester.pump(const Duration(milliseconds: 500));
+      await selectPrice(tester);
       await tester.ensureVisible(find.byKey(const ValueKey('apply-filters')));
       await tester.pump(const Duration(milliseconds: 500));
       await tester.tap(find.byKey(const ValueKey('apply-filters')));

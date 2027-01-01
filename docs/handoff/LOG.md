@@ -410,6 +410,11 @@
 - Necə yoxlandı: Backend 927/13046, Pint, Composer validate/audit (installed + locked), stack, Flutter analyze və 269+37+11 test, Node 26, Python 6, i18n və release statik yoxlamaları keçdi. AZ/EN/RU, 200% mətn, iki tema; API 36 emulyatorunda 9 fərqli 1080×2160 kadr və RU gecə görünüşü yoxlandı.
 - Sərhəd: LOCAL sınaq bazası və qonaq səbəti; ödəniş, real cihaz, iOS build, imzalama və mağaza təsdiqi yoxdur. P20 cihaz qəbulunu Murad qeyd edəcək.
 
+## 2027-01-01 — Discovery: validate pasted budgets without rewriting prices
+- Nə edildi: Büdcəyə yapışdırılan səhv məbləğ artıq dəyişdirilərək qəbul edilmir. İstifadəçi ilk səhv sahəyə qaytarılır, düzəlişdə interval xətası yenilənir, dar ekranda sahələr alt-alta göstərilir.
+- Necə yoxlandı: Yanlış işarə, eksponent, boşluq, həddən artıq uzun kəsr və 320 px/200% üç dildə yoxlandı. Qiymət sıralamasında həqiqətən toxunulan yazı seçildi. 277 müştəri testi toxunuş xəbərdarlığı olmadan, analiz, Node 26, Python 6, i18n və statik buraxılış yoxlamaları keçdi.
+- Sərhəd: Yalnız restoran axtarış filtri və testlər. Qiymət hesablama qaydası və API dəyişməyib. Fiziki cihazda klaviatura və yapışdırma yoxlanmadı.
+
 ## 2027-01-01 — Pilot: resolve five Composer security advisories
 - Nə edildi: Yalnız dörd paket yeniləndi: egulias/email-validator 4.0.7, league/commonmark 2.12.2, nette/utils 4.1.7, predis/predis 3.9.0. Audit və CI qaydaları dəyişmədi.
 - Necə yoxlandı: Composer validate --strict, keşsiz audit (installed, locked, no-dev): 5 xəbərdarlıqdan 0-a; PHP 8.4.28-də 940 test/13098 təsdiq, Pint, ayrıca PostgreSQL/PostGIS-də 20 miqrasiya, health 200 və Redis yoxlaması keçdi. Flutter 269+37+11, Node 26, Python 6 keçdi.
