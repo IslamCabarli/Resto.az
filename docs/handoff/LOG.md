@@ -414,3 +414,8 @@
 - Nə edildi: Yalnız dörd paket yeniləndi: egulias/email-validator 4.0.7, league/commonmark 2.12.2, nette/utils 4.1.7, predis/predis 3.9.0. Audit və CI qaydaları dəyişmədi.
 - Necə yoxlandı: Composer validate --strict, keşsiz audit (installed, locked, no-dev): 5 xəbərdarlıqdan 0-a; PHP 8.4.28-də 940 test/13098 təsdiq, Pint, ayrıca PostgreSQL/PostGIS-də 20 miqrasiya, health 200 və Redis yoxlaması keçdi. Flutter 269+37+11, Node 26, Python 6 keçdi.
 - Sərhəd: Dörd paket PHP 8.3-ü dəstəkləyir, amma mövcud 16 Symfony paketi PHP ≥8.4.1 tələb edir. PHP 8.3 runtime və VPS-də yerləşdirmə yoxlanmadı.
+
+## 2027-01-01 — Customer: isolate discovery state across account changes
+- Nə edildi: Hesabdan çıxış, silinmə və sahib dəyişikliyi axtarış mətnini, büdcəni, filtrləri, yeri və siyahını sıfırlayır. Gecikmiş GPS, taymer və köhnə siyahı nəticələri yeni sessiyaya keçmir; əvvəlki filtr pəncərəsi bağlanır.
+- Necə yoxlandı: Əvvəl 6 uğursuz ssenari təkrarlandı. Düzəlişdən sonra 10 yeni test (profil arxasında GPS, hesab silinməsi və müddəti bitmiş sessiya daxil) və ümumilikdə 279 müştəri testi, analiz, format və git diff --check keçdi.
+- Sərhəd: Yalnız tətbiqdaxili vəziyyət və sintetik sınaqlar. Əvvəl göndərilmiş sorğu geri çağırılmır; cihazın GPS icazəsi dəyişmir. Uğursuz çıxışdan sonra eyni sessiya qalır. Fiziki cihaz yoxlanmadı.
