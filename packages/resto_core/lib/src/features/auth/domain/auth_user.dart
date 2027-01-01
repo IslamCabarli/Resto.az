@@ -19,6 +19,7 @@ class AuthUser {
   factory AuthUser.fromJson(dynamic value) {
     if (value is! Map<String, dynamic> ||
         value['id'] is! int ||
+        (value['id'] as int) <= 0 ||
         value['phone'] is! String ||
         !['az', 'en', 'ru'].contains(value['locale']) ||
         !['guest', 'staff', 'admin'].contains(value['role']) ||
