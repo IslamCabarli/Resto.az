@@ -414,3 +414,8 @@
 - Nə edildi: Yalnız dörd paket yeniləndi: egulias/email-validator 4.0.7, league/commonmark 2.12.2, nette/utils 4.1.7, predis/predis 3.9.0. Audit və CI qaydaları dəyişmədi.
 - Necə yoxlandı: Composer validate --strict, keşsiz audit (installed, locked, no-dev): 5 xəbərdarlıqdan 0-a; PHP 8.4.28-də 940 test/13098 təsdiq, Pint, ayrıca PostgreSQL/PostGIS-də 20 miqrasiya, health 200 və Redis yoxlaması keçdi. Flutter 269+37+11, Node 26, Python 6 keçdi.
 - Sərhəd: Dörd paket PHP 8.3-ü dəstəkləyir, amma mövcud 16 Symfony paketi PHP ≥8.4.1 tələb edir. PHP 8.3 runtime və VPS-də yerləşdirmə yoxlanmadı.
+
+## 2027-01-01 — Sandbox payment navigation and reconciliation
+- Nə edildi: Ödəniş açılarkən və tamamlanarkən təsadüfi geri çıxış bloklanır. 409 və ya 30 saniyəlik ümumi gözləmə həddi sifariş statusunu yenidən oxudur; maliyyə sorğusu avtomatik təkrarlanmır. Gecikmiş cavab başqa dialoqu bağlamır.
+- Necə yoxlandı: 12 yeni sınaq daxil olmaqla müştəri 281, analiz, 940 backend testi, 2 təmiz audit; ayrıca PostgreSQL-də təkrar ödəniş, ləğv yarışı, mətbəx, servis və rəy. İki Android 16 emulyatorunda itmiş cavabdan sonra 1 sifariş/ödəniş/hesablaşma və qəbul təsdiqləndi (30 s həddindən əvvəlki variant).
+- Sərhəd: LOCAL, sintetik hesablar və fake provayder. Gözləməni dayandırmaq server işini ləğv etmir. Real pul, cihaz, iOS və canlı mətbəx hesabı yoxlanmadı.
