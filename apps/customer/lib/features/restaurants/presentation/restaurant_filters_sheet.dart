@@ -1,4 +1,4 @@
-import 'package:flutter/services.dart';
+import 'package:flutter/services.dart' show MaxLengthEnforcement;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
@@ -79,6 +79,7 @@ class _RestaurantFiltersSheetState extends State<RestaurantFiltersSheet> {
 
   String? _validate(String? value) {
     final l = AppLocalizations.of(context);
+    if (value != null && value.length > 10) return l.budgetInvalid;
     try {
       parseBudgetMinor(value ?? '');
       return null;
@@ -87,13 +88,50 @@ class _RestaurantFiltersSheetState extends State<RestaurantFiltersSheet> {
     }
   }
 
-  void _apply() {
-    if (!_form.currentState!.validate()) return;
-    final min = parseBudgetMinor(_min.text), max = parseBudgetMinor(_max.text);
+  bool _submitted = false;
+
+  String? _validateMax(String? value) {
+    final issue = _validate(value);
+    if (issue != null || _validate(_min.text) != null) return issue;
+    final min = parseBudgetMinor(_min.text),
+        max = parseBudgetMinor(value ?? '');
     if (min != null && max != null && min > max) {
-      setState(() => _rangeError = true);
+      return AppLocalizations.of(context).budgetRangeInvalid;
+    }
+    return null;
+  }
+
+  Widget _budget({required bool minimum}) {
+    final l = AppLocalizations.of(context);
+    return TextFormField(
+      key: ValueKey(minimum ? 'min-budget' : 'max-budget'),
+      controller: minimum ? _min : _max,
+      decoration: InputDecoration(
+        labelText: minimum ? l.budgetMin : l.budgetMax,
+        errorMaxLines: 5,
+      ),
+      validator: minimum ? _validate : _validateMax,
+      // Preserve pasted text for validation: stripping a sign or silently
+      // truncating fractions would turn invalid input into a different price.
+      maxLength: 10,
+      maxLengthEnforcement: MaxLengthEnforcement.none,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+    );
+  }
+
+  void _apply() {
+    final invalid = _form.currentState!.validateGranularly();
+    if (invalid.isNotEmpty) {
+      setState(() => _submitted = true);
+      final first = invalid.first;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (first.mounted) {
+          Scrollable.ensureVisible(first.context, alignment: 0.25);
+        }
+      });
       return;
     }
+    final min = parseBudgetMinor(_min.text), max = parseBudgetMinor(_max.text);
     Navigator.pop(
       context,
       RestaurantFilterSelection(
@@ -106,7 +144,6 @@ class _RestaurantFiltersSheetState extends State<RestaurantFiltersSheet> {
     );
   }
 
-  bool _rangeError = false;
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -119,6 +156,9 @@ class _RestaurantFiltersSheetState extends State<RestaurantFiltersSheet> {
           padding: const EdgeInsets.all(24),
           child: Form(
             key: _form,
+            autovalidateMode: _submitted
+                ? AutovalidateMode.always
+                : AutovalidateMode.disabled,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,48 +181,19 @@ class _RestaurantFiltersSheetState extends State<RestaurantFiltersSheet> {
                 const SizedBox(height: 16),
                 Text(l.budgetPerPerson),
                 const SizedBox(height: 12),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: TextFormField(
-                        key: const ValueKey('min-budget'),
-                        controller: _min,
-                        decoration: InputDecoration(labelText: l.budgetMin),
-                        validator: _validate,
-                        maxLength: 10,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: TextFormField(
-                        key: const ValueKey('max-budget'),
-                        controller: _max,
-                        decoration: InputDecoration(labelText: l.budgetMax),
-                        validator: _validate,
-                        maxLength: 10,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                if (_rangeError)
-                  Text(
-                    l.budgetRangeInvalid,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
+                if (MediaQuery.textScalerOf(context).scale(16) > 22 ||
+                    MediaQuery.sizeOf(context).width < 360) ...[
+                  _budget(minimum: true),
+                  const SizedBox(height: 12),
+                  _budget(minimum: false),
+                ] else
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: _budget(minimum: true)),
+                      const SizedBox(width: 12),
+                      Expanded(child: _budget(minimum: false)),
+                    ],
                   ),
                 Text(l.cuisine, style: Theme.of(context).textTheme.titleMedium),
                 Wrap(
