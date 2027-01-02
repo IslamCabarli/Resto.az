@@ -636,6 +636,48 @@ class AuthOtpTest extends TestCase
         ];
     }
 
+    public function test_configured_review_account_works_in_production_without_sms_and_preserves_limits(): void
+    {
+        $reviewPhone = '+994509999999';
+        $reviewCode = '482910';
+        $this->app['env'] = 'production';
+        config([
+            'app.debug' => false,
+            'otp.sms_driver' => 'none',
+            'otp.review_phone' => $reviewPhone,
+            'otp.review_code' => $reviewCode,
+        ]);
+        $this->app->forgetInstance(SmsSender::class);
+
+        $this->requestOtp($reviewPhone)->assertNoContent();
+        $this->assertInvalidOtp($this->verifyOtp('000000', [], $reviewPhone));
+        $this->verifyOtp($reviewCode, [], $reviewPhone)
+            ->assertOk()
+            ->assertJsonPath('user.phone', $reviewPhone);
+
+        // Single-use: replaying the same consumed challenge must fail.
+        $this->assertInvalidOtp($this->verifyOtp($reviewCode, [], $reviewPhone));
+
+        // Non-review numbers still require a real SMS driver and fail closed with 503.
+        $this->requestOtp(self::PHONE, '192.0.2.11')->assertStatus(503)->assertJsonPath('code', 'service_unavailable');
+    }
+
+    public function test_review_account_rejects_local_code_or_malformed_configuration(): void
+    {
+        $reviewPhone = '+994509999999';
+        $this->app['env'] = 'production';
+        config([
+            'app.debug' => false,
+            'otp.sms_driver' => 'none',
+            'otp.review_phone' => $reviewPhone,
+            'otp.review_code' => '123456',
+        ]);
+        $this->app->forgetInstance(SmsSender::class);
+
+        $this->requestOtp($reviewPhone)->assertStatus(503)->assertJsonPath('code', 'service_unavailable');
+        $this->assertDatabaseCount('otp_codes', 0);
+    }
+
     private function requestOtp(string $phone = self::PHONE, string $ip = '192.0.2.10'): TestResponse
     {
         return $this->withServerVariables(['REMOTE_ADDR' => $ip])->postJson('/api/v1/auth/otp/request', ['phone' => $phone]);
