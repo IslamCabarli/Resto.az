@@ -5,4 +5,6 @@ return [
     'sender_id' => env('SMS_SENDER_ID'),
     'api_key' => env('SMS_API_KEY'),
     'allowlist' => env('SMS_ALLOWLIST'),
+    'review_phone' => env('REVIEW_OTP_PHONE'),
+    'review_code' => env('REVIEW_OTP_CODE'),
 ];
